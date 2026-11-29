@@ -1,0 +1,11 @@
+{
+  "label_order": [
+    "not_informative",
+    "informative"
+  ],
+  "training_class_probabilities": [
+    0.314453125,
+    0.685546875
+  ],
+  "majority_label": "informative"
+}

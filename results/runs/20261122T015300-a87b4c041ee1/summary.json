@@ -1,0 +1,43 @@
+{
+  "experiment_id": "20261122T015300-a87b4c041ee1",
+  "run_directory": "H:\\UCL\\Year3Term1\\Deep Learning\\Coursework\\results\\runs\\20261122T015300-a87b4c041ee1",
+  "task": "A",
+  "model": "fusion_cnn",
+  "seed": 0,
+  "run_type": "final",
+  "selected_epoch": 2,
+  "epochs_completed": 5,
+  "trainable_parameters": 2020674,
+  "training_seconds": 20.758635599864647,
+  "validation_seconds": 1.0643914000829682,
+  "epoch_training_seconds": [
+    3.5838397999759763,
+    3.628861599951051,
+    4.721892399946228,
+    4.638519000029191,
+    4.1855227999622
+  ],
+  "epoch_validation_seconds": [
+    0.19167189998552203,
+    0.2052784999832511,
+    0.2417340000392869,
+    0.20248600002378225,
+    0.22322100005112588
+  ],
+  "validation_macro_f1": 0.844074174994988,
+  "test_evaluated": true,
+  "runtime_seconds": 22.148778400034644,
+  "environment": {
+    "energy_kwh": 0.00023071644166702753,
+    "energy_kwh_low": 0.00011535822083351376,
+    "energy_kwh_high": 0.0003460746625005413,
+    "emissions_kgco2e": 3.0214625200713925e-05,
+    "measurement_method": "engineering_estimate",
+    "measurement_status": "estimated"
+  },
+  "test_macro_f1": 0.8533465590514792,
+  "test_runtime_seconds": 0.41114380001090467,
+  "test_experiment_id": "20261122T015523-1c1818bc381f",
+  "test_evaluation_directory": "H:\\UCL\\Year3Term1\\Deep Learning\\Coursework\\results\\runs\\20261122T015300-a87b4c041ee1\\test_evaluations\\20261122T015523-1c1818bc381f",
+  "evaluated_artifact_sha256": "b1208d3bf0114ab7402833c8f4bbb22c76267421775eea61abf15f272978bd1c"
+}

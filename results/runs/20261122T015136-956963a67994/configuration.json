@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "experiment_id": "20261122T015136-956963a67994",
+  "task": "B",
+  "model": "text_cnn",
+  "seed": 0,
+  "loss": "ce",
+  "run_type": "debug",
+  "epochs": 2,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "patience": 3,
+  "device": "cpu",
+  "threads": 4,
+  "defaults": {
+    "embedding_dim": 128,
+    "text_feature_dim": 128,
+    "image_feature_dim": 512,
+    "max_length": 64,
+    "max_vocab_size": 20000,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "max_epochs": 20,
+    "patience": 3,
+    "dropout": 0.2,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "threads": 4,
+    "num_workers": 0
+  },
+  "model_kwargs": {
+    "architecture": "text",
+    "text_encoder": "cnn",
+    "vocab_size": 11646,
+    "num_classes": 5,
+    "embedding_dim": 128,
+    "text_feature_dim": 128,
+    "image_feature_dim": 512,
+    "dropout": 0.2
+  },
+  "label_order": [
+    "affected_individuals",
+    "infrastructure_and_utility_damage",
+    "rescue_volunteering_or_donation_effort",
+    "other_relevant_information",
+    "not_humanitarian"
+  ],
+  "train_examples": 512,
+  "validation_examples": 256,
+  "full_train_examples": 6126,
+  "full_validation_examples": 998,
+  "train_manifest_sha256": "e94245f8f7d8a0dd1d4f020a1aeb1d15df58d8986fb1b8b9e49b406f1e519378",
+  "validation_manifest_sha256": "0b5d1dda7388f80f3c28c37564cf3db584eb4e04e8126969e5e76fdd744ec48a",
+  "vocabulary_sha256": "811355c6f675191c02e9186b816d84d73849d58a06e89decefbb847dc2f3711f",
+  "feature_cache_metadata": null,
+  "class_counts": {
+    "affected_individuals": 5,
+    "infrastructure_and_utility_damage": 62,
+    "rescue_volunteering_or_donation_effort": 73,
+    "other_relevant_information": 98,
+    "not_humanitarian": 274
+  },
+  "class_weights": null,
+  "class_weight_missing_class_policy": "zero weight; class remains included in macro-F1",
+  "validation_selection": "highest validation macro-F1, earliest epoch breaks ties",
+  "test_evaluation_requested": false,
+  "torch_version": "2.15.0+cpu",
+  "numpy_version": "2.5.4"
+}

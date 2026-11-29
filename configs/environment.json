@@ -1,0 +1,13 @@
+{
+  "cpu_power_w": 65.0,
+  "cpu_utilization": 0.5,
+  "ram_power_w": 5.0,
+  "pue": 1.0,
+  "energy_low_factor": 0.5,
+  "energy_high_factor": 1.5,
+  "carbon_intensity_g_per_kwh": 130.96,
+  "carbon_intensity_low_g_per_kwh": 130.96,
+  "carbon_intensity_high_g_per_kwh": 130.96,
+  "carbon_intensity_source": "UK DESNZ 2026 Government GHG Conversion Factors, methodology Table 9, 2025 data-year generation including imports: 0.13096 kgCO2e/kWh. Annual location-based factor, not real-time. https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026 . Generation only; excludes transmission/distribution, upstream fuel and hardware embodied emissions. User confirmed UK execution.",
+  "assumption_source": "CPU-only engineering estimate. Generic assumed power and utilization, not hardware telemetry. Range is a scenario sensitivity envelope, not a statistical confidence interval. Dataset downloads and dependency installation excluded. Group-generated image features included."
+}

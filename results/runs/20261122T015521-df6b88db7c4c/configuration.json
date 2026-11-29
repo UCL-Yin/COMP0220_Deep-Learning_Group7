@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "experiment_id": "20261122T015521-df6b88db7c4c",
+  "task": "A",
+  "model": "majority",
+  "seed": 0,
+  "loss": "ce",
+  "run_type": "final",
+  "epochs": 20,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "patience": 3,
+  "device": "cpu",
+  "threads": 4,
+  "defaults": {
+    "embedding_dim": 128,
+    "text_feature_dim": 128,
+    "image_feature_dim": 512,
+    "max_length": 64,
+    "max_vocab_size": 20000,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "max_epochs": 20,
+    "patience": 3,
+    "dropout": 0.2,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "threads": 4,
+    "num_workers": 0
+  },
+  "model_kwargs": {
+    "architecture": "majority",
+    "text_encoder": "cnn",
+    "vocab_size": 14181,
+    "num_classes": 2,
+    "embedding_dim": 128,
+    "text_feature_dim": 128,
+    "image_feature_dim": 512,
+    "dropout": 0.2
+  },
+  "label_order": [
+    "not_informative",
+    "informative"
+  ],
+  "train_examples": 9601,
+  "validation_examples": 1573,
+  "full_train_examples": 9601,
+  "full_validation_examples": 1573,
+  "train_manifest_sha256": "9f7445d5877a6ff5768e50251cba82c0eda43b8cc1bbcce21588b58d7c7917f1",
+  "validation_manifest_sha256": "d9745f398ab176fd41208fe75e22ec1bb63612df85d3be5581ab4f55c3ba00a0",
+  "vocabulary_sha256": "a178005eab8a4858d28063546db5f8c224b88cce29bfdfce499da67ef1cd4ea3",
+  "feature_cache_metadata": null,
+  "class_counts": {
+    "not_informative": 3256,
+    "informative": 6345
+  },
+  "class_weights": null,
+  "class_weight_missing_class_policy": "zero weight; class remains included in macro-F1",
+  "validation_selection": "highest validation macro-F1, earliest epoch breaks ties",
+  "test_evaluation_requested": false,
+  "torch_version": "2.15.0+cpu",
+  "numpy_version": "2.5.4"
+}

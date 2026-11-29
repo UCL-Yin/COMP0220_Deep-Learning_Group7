@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "source": "author-published agreed-label TSVs",
+  "humanitarian_label_mapping": {
+    "injured_or_dead_people": "affected_individuals",
+    "missing_or_found_people": "affected_individuals",
+    "vehicle_damage": "infrastructure_and_utility_damage"
+  },
+  "exclusion_policy": "Exclude unreadable images for every modality in the same task; preserve all official memberships and row order. Missing downloads block preparation.",
+  "unique_source_images": 12708,
+  "valid_unique_images": 12708,
+  "excluded_sample_rows": 0,
+  "tasks": {
+    "A": {
+      "train": {
+        "source_count": 9601,
+        "retained_count": 9601,
+        "excluded_count": 0,
+        "labels": {
+          "informative": 6345,
+          "not_informative": 3256
+        },
+        "manifest_sha256": "9f7445d5877a6ff5768e50251cba82c0eda43b8cc1bbcce21588b58d7c7917f1"
+      },
+      "vocabulary_size": 14181,
+      "dev": {
+        "source_count": 1573,
+        "retained_count": 1573,
+        "excluded_count": 0,
+        "labels": {
+          "informative": 1056,
+          "not_informative": 517
+        },
+        "manifest_sha256": "d9745f398ab176fd41208fe75e22ec1bb63612df85d3be5581ab4f55c3ba00a0"
+      },
+      "test": {
+        "source_count": 1534,
+        "retained_count": 1534,
+        "excluded_count": 0,
+        "labels": {
+          "not_informative": 504,
+          "informative": 1030
+        },
+        "manifest_sha256": "d32074c3ecde218bc00c075abf540d78073d454b5fdca2f9560bfff077a310d4"
+      }
+    },
+    "B": {
+      "train": {
+        "source_count": 6126,
+        "retained_count": 6126,
+        "excluded_count": 0,
+        "labels": {
+          "infrastructure_and_utility_damage": 612,
+          "other_relevant_information": 1279,
+          "not_humanitarian": 3252,
+          "rescue_volunteering_or_donation_effort": 912,
+          "affected_individuals": 71
+        },
+        "manifest_sha256": "e94245f8f7d8a0dd1d4f020a1aeb1d15df58d8986fb1b8b9e49b406f1e519378"
+      },
+      "vocabulary_size": 11646,
+      "dev": {
+        "source_count": 998,
+        "retained_count": 998,
+        "excluded_count": 0,
+        "labels": {
+          "not_humanitarian": 521,
+          "other_relevant_information": 239,
+          "rescue_volunteering_or_donation_effort": 149,
+          "infrastructure_and_utility_damage": 80,
+          "affected_individuals": 9
+        },
+        "manifest_sha256": "0b5d1dda7388f80f3c28c37564cf3db584eb4e04e8126969e5e76fdd744ec48a"
+      },
+      "test": {
+        "source_count": 955,
+        "retained_count": 955,
+        "excluded_count": 0,
+        "labels": {
+          "rescue_volunteering_or_donation_effort": 126,
+          "not_humanitarian": 504,
+          "infrastructure_and_utility_damage": 81,
+          "other_relevant_information": 235,
+          "affected_individuals": 9
+        },
+        "manifest_sha256": "b58ba6abf3b49007da90b50a38d44f029ea76fe636c4d0f2bf9a622ca96d5e6e"
+      }
+    }
+  },
+  "source_sha256": {
+    "task_informative_text_img_agreed_lab_train.tsv": "e87dae90a02ec96143e52d035346fc0bf0b960dc3560885983fd01b4a961891d",
+    "task_informative_text_img_agreed_lab_dev.tsv": "34f70342ec8d71c9ac39385c05e891cc7fa46f245105bb20263720450987cf77",
+    "task_informative_text_img_agreed_lab_test.tsv": "5937b90fc5459fbbb63ea3da7877768d14248d00f5d7b2f9d648cbebe5b21faf",
+    "task_humanitarian_text_img_agreed_lab_train.tsv": "d4a1f6acc4a70355a23932c1b5a3ea16d26875a2f22bb12da9888045efd06b61",
+    "task_humanitarian_text_img_agreed_lab_dev.tsv": "419808df9078bf62d0ca0ef8118e7b983c4366c6afe8ce7bd16556a79f7e29a8",
+    "task_humanitarian_text_img_agreed_lab_test.tsv": "9261417c712da9de927ea33e4a361c5647b33ef091dc87284ec905b62fadbfc5"
+  },
+  "overlap_policy": "Audit and disclose existing official split overlap; do not silently re-split or de-duplicate.",
+  "split_overlap": {
+    "A": {
+      "train__dev": {
+        "tweet_id": {
+          "count": 0,
+          "ids": []
+        },
+        "image_id": {
+          "count": 0,
+          "ids": []
+        },
+        "exact_image_sha256": {
+          "count": 26,
+          "hashes": [
+            "04eea1623a14cd046e1d11fd263005fcf848fafa6436cfa79b9767f15db73219",
+            "1aae0cc02b039e34e7a5af51ff69710c9240f2af2b0f86c1dbfd474d53ce02e2",
+            "1bb1c599bab8647aa88f3b1fcbe9b901e185338bae6111fccbfb1a47fc3bb220",
+            "322adbc4284b2df93ddf667412077d19b1312e76bc7b90e5989051b4a1811ed6",
+            "3ccad179395fb75e0c6e963a275d885fdc110481b5a454599fc55294f2e36fbd",
+            "3d81fb9013679a8337d1c96b2285b1f0600c44bf92025bf24540ed0fe796eed3",
+            "426073ef37c37b6d170064aa60c4867c7300dd329f6c9dbee7a7b7fea17d0957",
+            "4b3b5f6d7d8e29e0fe9eef1937d8270fb52ea1818669206881f9abb7ce25b194",
+            "4c800fd0a6b7a5eebcd3d3d3c9e8ec465e1552acd210d46f8694e00651f29e00",
+            "4cfb232fc7c3d68f78ff9fdb3a8cc9d1581a1ccea237cbc865c4d7044b597193",
+            "5c328c7de4aa801c3c16ef319b8dff8589e0f92ac0cf882f70c66cfde8a5fd55",
+            "5c366f317fd02f561d2b808c55bf56f100843ea3c1526dc728d90b257755ea3b",
+            "63e1c24e8e40e40d73a887029508d9ed7f02b20012246e04fbf7657464616e04",
+            "67a43c47346e276a04250fe56bee2e2b4ac28106433977dc680a455d991c50f3",
+            "69b6b7816ed59563b453320b2cb3cd01eb67c66c9b61fc64512fbacea117d57e",
+            "6e1dc86664df0f89cd13f46a055e61239801031d15500ae5e42861ca23257de8",
+            "85f4d9fa4b491fc7f6810128c517454bbaf820134436b2387c10caf2bcb65f38",
+            "8e42e606b72be1b3b7d7f6108330bfae2182ad967c387457dd73fe5625c83463",
+            "97ec66a767bf04974cc33807356833f3ae7828ee917131df6cf68396bd17edf8",
+            "aa3b1fff9b881a9ce62442f3063ae5dbd718b618dc58a7f9e84678ef0568b362",
+            "ac32e9243279acdb711a51ab3eeac80c7dd370a3193db692bf119115c30ddbcb",
+            "c6fbbc7243772f22ae6b358e9c103d37bdaa624953b98d8e6cb9d23b6883cce4",
+            "decce0cf1e6978634ff426f14915807309c546305c7d865269d00ec109d7fd24",
+            "f05aa7d2a908a8546d365cfa3c3795b26d7d3cb5c8cf18dd051e967d37e68160",
+            "f3d56384e9a932488f339558408873a28484e93da4d3767667275fbf3c039096",
+            "fd9d3d5deba8fc123889b7459133b43453986239904d78c10e62d2f365bb5892"
+          ]
+        }
+      },
+      "train__test": {
+        "tweet_id": {
+          "count": 0,
+          "ids": []
+        },
+        "image_id": {
+          "count": 0,
+          "ids": []
+        },
+        "exact_image_sha256": {
+          "count": 25,
+          "hashes": [
+            "0063d26d48c585a956efa9e40265129acfed070967508bf9bbc1d0e77503e17d",
+            "048d8b0e439aa83875e145e6eb9899999e0c43bff9db218e8a1a2161196a1de7",
+            "166149b66e715670e5b9b420a79a1420db2a436b23e2cb849008e8a531beedb1",
+            "1a78574347c1ec4a709f193010905461329710c0c95c61300fc80f041e3d7c94",
+            "1c73b138b59e60f1dd07de90e3118628fd0b8de108b1c42d99c0edfe342e53ae",
+            "2153666b5586e2144406e164ffe2c27dcaef594e62198dc16e57d15cc9d11176",
+            "28c0a628320c1cde18d8a558ea1a0a81b15ba19771c69ea9bd9a2ee0aab56558",
+            "2d19238ed29d770ce83ddad0d2519a7898fd5b7cb1fbbe1e0d7eb68b50e6bf15",
+            "2e99e4389101a888d84e56e9cf44dd01144ee167581a14c32fab92cf6931699b",
+            "379043a692fb338a076b5c150a21fa7c87307cafec78852b357f344f360ca0a0",
+            "39929814d7405c69c2439fc95a8031fd4dbb499cecd87b7de236a7838e842af7",
+            "3a0ee4a56cde9b628657daf18a135f89c9cd55a41c46143d6226febf0c06fc8d",
+            "3e2b29d160758ae9b3d8aadc95c58043ef2e4e23bdb8329decada67a4fa18121",
+            "4405d7d92ee1e3b6dc3e05e244be416aeb41fc1e465f67ee97cdcd4279424bad",
+            "60e71e2fa58e2e3517707de033ca14678a936495798b693d72627e8dbd7893c0",
+            "69bee673f201d9c2755e385415dfed6c154ed90706158f4fa86fbd30e5a1377f",
+            "8bb1869293e3f00abe22f39c40cd416a6a006b6fee40e74f59fabf9cc0ae7491",
+            "94597ca51675989f5d5a308187ec2c14cc7bd33f7a7978bb016adbc3a13da470",
+            "a7d36a1afb7497de90dc93cdbfe39c2da99bc1c0242cd148cfcf40b23753fb68",
+            "abd69afef6e2701982231efffcb499a9778db93d8d08c41ad10cb0ceda6c3322",
+            "b26b131c502f9c3c3ebebcfad6fe49233928c68ab8b76066d43cf93616eb743f",
+            "c3f945222cb8801d94612aa8529bcbffe5b04ce07c1d20a192ffac4cf8b5b32f",
+            "ca69a0519277552dcd0bca3b8adb2af78bba42b5205ac1089619b8117ff4a84a",
+            "f05aa7d2a908a8546d365cfa3c3795b26d7d3cb5c8cf18dd051e967d37e68160",
+            "fd9d3d5deba8fc123889b7459133b43453986239904d78c10e62d2f365bb5892"
+          ]
+        }
+      },
+      "dev__test": {
+        "tweet_id": {
+          "count": 0,
+          "ids": []
+        },
+        "image_id": {
+          "count": 0,
+          "ids": []
+        },
+        "exact_image_sha256": {
+          "count": 3,
+          "hashes": [
+            "c43118856fbe83e16343bf01fbe7f2062e356d0d74d8e7285c943461800e836a",
+            "f05aa7d2a908a8546d365cfa3c3795b26d7d3cb5c8cf18dd051e967d37e68160",
+            "fd9d3d5deba8fc123889b7459133b43453986239904d78c10e62d2f365bb5892"
+          ]
+        }
+      }
+    },
+    "B": {
+      "train__dev": {
+        "tweet_id": {
+          "count": 0,
+          "ids": []
+        },
+        "image_id": {
+          "count": 0,
+          "ids": []
+        },
+        "exact_image_sha256": {
+          "count": 11,
+          "hashes": [
+            "0d8cfc481ed625eae0ecb4b777c7e20a54bdb424542b7f7f586885f80fff2e1e",
+            "24664a0ce4f71a2dd70d7bd0b4fc2cf6ba52b1ae6b3f550533bfd1c976034512",
+            "28c0a628320c1cde18d8a558ea1a0a81b15ba19771c69ea9bd9a2ee0aab56558",
+            "2b7255a38ccac5dac22c4219d0113c202b964fbbddf83005bafefef1c1580293",
+            "322adbc4284b2df93ddf667412077d19b1312e76bc7b90e5989051b4a1811ed6",
+            "3e2b29d160758ae9b3d8aadc95c58043ef2e4e23bdb8329decada67a4fa18121",
+            "569ed7a8f04e2700d63e7f2f855ec639b52c38113cc6823ec85683aac188fcaa",
+            "8691cb02ebfc9160bd00c0ea97112216a7b423a6b73b85db71934026a1187213",
+            "9b23d23479091fb5ed69bbcf89b7967a3200692c7c8332ccd509ee44f4468f7d",
+            "b750612dd40b8bf467cdd0009fb833e2b7e1b2d73c0f25e7c0df67cbac209438",
+            "f05aa7d2a908a8546d365cfa3c3795b26d7d3cb5c8cf18dd051e967d37e68160"
+          ]
+        }
+      },
+      "train__test": {
+        "tweet_id": {
+          "count": 0,
+          "ids": []
+        },
+        "image_id": {
+          "count": 0,
+          "ids": []
+        },
+        "exact_image_sha256": {
+          "count": 6,
+          "hashes": [
+            "2153666b5586e2144406e164ffe2c27dcaef594e62198dc16e57d15cc9d11176",
+            "3e2b29d160758ae9b3d8aadc95c58043ef2e4e23bdb8329decada67a4fa18121",
+            "85f4d9fa4b491fc7f6810128c517454bbaf820134436b2387c10caf2bcb65f38",
+            "8e42e606b72be1b3b7d7f6108330bfae2182ad967c387457dd73fe5625c83463",
+            "ef77b6d02667fe6789598d29188172da47ad88ba321d970a0139a8bfb717685a",
+            "f05aa7d2a908a8546d365cfa3c3795b26d7d3cb5c8cf18dd051e967d37e68160"
+          ]
+        }
+      },
+      "dev__test": {
+        "tweet_id": {
+          "count": 0,
+          "ids": []
+        },
+        "image_id": {
+          "count": 0,
+          "ids": []
+        },
+        "exact_image_sha256": {
+          "count": 4,
+          "hashes": [
+            "3b1ecbee4c2add67db736ec6cdc5a82eb2179258986abd2b1d1abf822cc5f2ad",
+            "3e2b29d160758ae9b3d8aadc95c58043ef2e4e23bdb8329decada67a4fa18121",
+            "e316d3251af5ff555a4a9476f7e7a85e768616116d4d7a25a9dc1a8287118a0d",
+            "f05aa7d2a908a8546d365cfa3c3795b26d7d3cb5c8cf18dd051e967d37e68160"
+          ]
+        }
+      }
+    }
+  }
+}

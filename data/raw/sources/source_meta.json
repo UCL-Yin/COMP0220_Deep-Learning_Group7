@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-11-22T01:44:55.836722+00:00",
+  "author_repository": "https://github.com/firojalam/multimodal_social_media",
+  "author_revision": "8862149a36f485f980cfd6ac719cba65e296647c",
+  "image_repository": "https://huggingface.co/datasets/QCRI/CrisisMMD",
+  "image_revision": "10a5626ba112ab9c50369c473a2062bcf205d708",
+  "original_archive_url": "https://crisisnlp.qcri.org/data/crisismmd/CrisisMMD_v2.0.tar.gz",
+  "original_splits_url": "https://crisisnlp.qcri.org/data/crisismmd/crisismmd_datasplit_agreed_label.zip",
+  "annotations": {
+    "task_informative_text_img_agreed_lab_train.tsv": {
+      "url": "https://raw.githubusercontent.com/firojalam/multimodal_social_media/8862149a36f485f980cfd6ac719cba65e296647c/data/task_data/task_informative_text_img_agreed_lab_train.tsv",
+      "bytes": 2764293,
+      "sha256": "e87dae90a02ec96143e52d035346fc0bf0b960dc3560885983fd01b4a961891d",
+      "rows": 9601
+    },
+    "task_informative_text_img_agreed_lab_dev.tsv": {
+      "url": "https://raw.githubusercontent.com/firojalam/multimodal_social_media/8862149a36f485f980cfd6ac719cba65e296647c/data/task_data/task_informative_text_img_agreed_lab_dev.tsv",
+      "bytes": 454976,
+      "sha256": "34f70342ec8d71c9ac39385c05e891cc7fa46f245105bb20263720450987cf77",
+      "rows": 1573
+    },
+    "task_informative_text_img_agreed_lab_test.tsv": {
+      "url": "https://raw.githubusercontent.com/firojalam/multimodal_social_media/8862149a36f485f980cfd6ac719cba65e296647c/data/task_data/task_informative_text_img_agreed_lab_test.tsv",
+      "bytes": 443703,
+      "sha256": "5937b90fc5459fbbb63ea3da7877768d14248d00f5d7b2f9d648cbebe5b21faf",
+      "rows": 1534
+    },
+    "task_humanitarian_text_img_agreed_lab_train.tsv": {
+      "url": "https://raw.githubusercontent.com/firojalam/multimodal_social_media/8862149a36f485f980cfd6ac719cba65e296647c/data/task_data/task_humanitarian_text_img_agreed_lab_train.tsv",
+      "bytes": 1954073,
+      "sha256": "d4a1f6acc4a70355a23932c1b5a3ea16d26875a2f22bb12da9888045efd06b61",
+      "rows": 6126
+    },
+    "task_humanitarian_text_img_agreed_lab_dev.tsv": {
+      "url": "https://raw.githubusercontent.com/firojalam/multimodal_social_media/8862149a36f485f980cfd6ac719cba65e296647c/data/task_data/task_humanitarian_text_img_agreed_lab_dev.tsv",
+      "bytes": 318979,
+      "sha256": "419808df9078bf62d0ca0ef8118e7b983c4366c6afe8ce7bd16556a79f7e29a8",
+      "rows": 998
+    },
+    "task_humanitarian_text_img_agreed_lab_test.tsv": {
+      "url": "https://raw.githubusercontent.com/firojalam/multimodal_social_media/8862149a36f485f980cfd6ac719cba65e296647c/data/task_data/task_humanitarian_text_img_agreed_lab_test.tsv",
+      "bytes": 303843,
+      "sha256": "9261417c712da9de927ea33e4a361c5647b33ef091dc87284ec905b62fadbfc5",
+      "rows": 955
+    }
+  },
+  "complete": false,
+  "scope": "Unique images referenced by compulsory A/B agreed-label splits only",
+  "license": "cc-by-nc-sa-4.0 (QCRI dataset card)"
+}

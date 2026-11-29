@@ -1,0 +1,65 @@
+[
+  {
+    "epoch": 1,
+    "training_loss": 0.4709236295306922,
+    "validation_macro_f1": 0.7753305645359767,
+    "validation_accuracy": 0.8048315321042594,
+    "training_seconds": 0.40835620008874685,
+    "validation_seconds": 0.037225899985060096,
+    "selected_at_epoch": true
+  },
+  {
+    "epoch": 2,
+    "training_loss": 0.40771378064736663,
+    "validation_macro_f1": 0.7714983407795948,
+    "validation_accuracy": 0.8124602670057216,
+    "training_seconds": 0.38059039996005595,
+    "validation_seconds": 0.03888510004617274,
+    "selected_at_epoch": false
+  },
+  {
+    "epoch": 3,
+    "training_loss": 0.3997443027320212,
+    "validation_macro_f1": 0.7663655415166127,
+    "validation_accuracy": 0.8143674507310871,
+    "training_seconds": 0.3499629999278113,
+    "validation_seconds": 0.036274699959903955,
+    "selected_at_epoch": false
+  },
+  {
+    "epoch": 4,
+    "training_loss": 0.3822579641240846,
+    "validation_macro_f1": 0.7997952520613137,
+    "validation_accuracy": 0.82453909726637,
+    "training_seconds": 0.4021743000485003,
+    "validation_seconds": 0.046386700007133186,
+    "selected_at_epoch": true
+  },
+  {
+    "epoch": 5,
+    "training_loss": 0.3806698919273816,
+    "validation_macro_f1": 0.77035963280982,
+    "validation_accuracy": 0.8200890019071837,
+    "training_seconds": 0.4038349000038579,
+    "validation_seconds": 0.036540000000968575,
+    "selected_at_epoch": false
+  },
+  {
+    "epoch": 6,
+    "training_loss": 0.3774286434201819,
+    "validation_macro_f1": 0.7981357294583933,
+    "validation_accuracy": 0.8239033693579149,
+    "training_seconds": 0.3957586999749765,
+    "validation_seconds": 0.03355990001000464,
+    "selected_at_epoch": false
+  },
+  {
+    "epoch": 7,
+    "training_loss": 0.3639231470813448,
+    "validation_macro_f1": 0.7781635200499298,
+    "validation_accuracy": 0.8207247298156389,
+    "training_seconds": 0.38685490004718304,
+    "validation_seconds": 0.03591820003930479,
+    "selected_at_epoch": false
+  }
+]

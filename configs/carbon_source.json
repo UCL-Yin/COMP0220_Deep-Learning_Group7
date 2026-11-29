@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "source_id": "desnz-2026-uk-electricity-generation",
+  "publisher": "UK Department for Energy Security and Net Zero",
+  "publication_title": "Greenhouse gas reporting: conversion factors 2026",
+  "publication_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+  "publication_date": "2026-06-11",
+  "landing_page_last_updated": "2026-07-31",
+  "verified_date": "2026-11-22",
+  "verification_method": "Official methodology PDF Table 9, row and column headings cross-checked against the explanatory sections",
+  "methodology_url": "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf",
+  "evidence": {
+    "table": "Table 9",
+    "table_title": "Base electricity generation emissions factors (including imported electricity)",
+    "table_start_printed_page": 34,
+    "value_printed_page": 35,
+    "value_pdf_page_index_zero_based": 34,
+    "data_year": 2025,
+    "selected_component": "Electricity GENERATED (supplied to the grid, plus imports), Total",
+    "value_kgco2e_per_kwh": 0.13096,
+    "scope_explanation": "Section 3.1, printed page 25; Section 3.23, printed page 37",
+    "data_year_explanation": "Section 3.8, printed page 27"
+  },
+  "execution_country": "United Kingdom",
+  "execution_country_basis": "User confirmation",
+  "reporting_year": 2026,
+  "factor_type": "Annual national location-based electricity generation factor, including imports; not real-time intensity",
+  "carbon_intensity_g_per_kwh": 130.96,
+  "carbon_intensity_low_g_per_kwh": 130.96,
+  "carbon_intensity_high_g_per_kwh": 130.96,
+  "carbon_intensity_source": "DESNZ 2026 conversion factors methodology, Table 9, 2025 data-year generation Total; 0.13096 kgCO2e/kWh; annual UK generation factor including imports, excluding T&D and upstream fuel supply",
+  "boundary_excludes": [
+    "Transmission and distribution losses",
+    "Upstream fuel production and supply emissions",
+    "Equipment manufacture and other embodied emissions"
+  ],
+  "uncertainty_policy": {
+    "energy_low_factor": 0.5,
+    "energy_high_factor": 1.5,
+    "carbon_intensity_held_fixed": true,
+    "description": "Sensitivity range arises from assumed energy only. No official confidence interval for the factor is claimed; equal carbon bounds are a calculation convention, not proof of zero uncertainty."
+  },
+  "historical_recalculation": {
+    "preserve_raw_logs": true,
+    "original_generic_factor_g_per_kwh": 200.0,
+    "output_policy": "Separate derived UK-normalized table; retain experiment_id, original factor and original emissions",
+    "central_formula": "energy_kwh * 0.13096",
+    "low_formula": "energy_kwh_low * 0.13096",
+    "high_formula": "energy_kwh_high * 0.13096",
+    "missing_energy_policy": "Keep emissions null",
+    "aggregation_policy": "Count each run once under the declared normalized basis; do not add raw and recalculated emissions"
+  }
+}

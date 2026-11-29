@@ -1,0 +1,13 @@
+{
+  "seeds": [0, 1, 2],
+  "configurations": [
+    {"task": "A", "architecture": "text", "text_encoder": "cnn", "loss": "ce"},
+    {"task": "A", "architecture": "image", "text_encoder": "cnn", "loss": "ce"},
+    {"task": "A", "architecture": "fusion", "text_encoder": "cnn", "loss": "ce"},
+    {"task": "A", "architecture": "fusion", "text_encoder": "bilstm", "loss": "ce"},
+    {"task": "B", "architecture": "text", "text_encoder": "cnn", "loss": "ce"},
+    {"task": "B", "architecture": "image", "text_encoder": "cnn", "loss": "ce"},
+    {"task": "B", "architecture": "fusion", "text_encoder": "cnn", "loss": "ce"},
+    {"task": "B", "architecture": "fusion", "text_encoder": "cnn", "loss": "weighted"}
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "epoch": 1,
+    "training_loss": 0.6972231492400169,
+    "validation_macro_f1": 0.6845820845820846,
+    "validation_accuracy": 0.7109375,
+    "training_seconds": 0.1341998000862077,
+    "validation_seconds": 0.019917800091207027,
+    "selected_at_epoch": true
+  },
+  {
+    "epoch": 2,
+    "training_loss": 0.5475703813135624,
+    "validation_macro_f1": 0.5012111637704055,
+    "validation_accuracy": 0.7109375,
+    "training_seconds": 0.1295308000408113,
+    "validation_seconds": 0.025558199966326356,
+    "selected_at_epoch": false
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "training_experiment_id": "20261122T015357-10d94fac68ec",
+  "evaluation_experiment_id": "20261122T015525-cc601edbd3a2",
+  "model_artifact_sha256": "6dd9fc306bccb0744ae6618b94d63332054cdb3434fdc9f017f13cf533677dd9",
+  "test_manifest_sha256": "d32074c3ecde218bc00c075abf540d78073d454b5fdca2f9560bfff077a310d4",
+  "device": "cpu",
+  "threads": 4,
+  "batch_size": 64,
+  "reason_for_rerun": null,
+  "fitting_performed": false
+}

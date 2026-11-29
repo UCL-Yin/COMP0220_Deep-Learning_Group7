@@ -1,0 +1,19 @@
+{
+  "frozen_at_utc": "2026-11-22T01:55:21.507694+00:00",
+  "rule": "median validation macro-F1 separately per model; seed breaks ties",
+  "runs": {
+    "text_cnn": "20261122T015204-fe2cb467a52b",
+    "image": "20261122T015257-9cd4d341bc49",
+    "fusion_cnn": "20261122T015300-a87b4c041ee1",
+    "fusion_bilstm": "20261122T015450-4c66dba2a981",
+    "majority": "20261122T015521-df6b88db7c4c"
+  },
+  "selected_model": "fusion_bilstm",
+  "model_selection_rule": "highest mean validation macro-F1; median-validation seed checkpoint",
+  "validation_means": {
+    "text_cnn": 0.76479854798887,
+    "image": 0.8010363809934802,
+    "fusion_cnn": 0.8383329635212687,
+    "fusion_bilstm": 0.8418375350973412
+  }
+}

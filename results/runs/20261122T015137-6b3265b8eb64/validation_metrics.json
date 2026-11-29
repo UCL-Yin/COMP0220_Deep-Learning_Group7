@@ -1,0 +1,36 @@
+{
+  "examples": 256,
+  "accuracy": 0.6796875,
+  "macro_f1": 0.4046511627906977,
+  "weighted_f1": 0.5500726744186046,
+  "label_order": [
+    "not_informative",
+    "informative"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      82
+    ],
+    [
+      0,
+      174
+    ]
+  ],
+  "per_class": {
+    "not_informative": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 82,
+      "correct": 0
+    },
+    "informative": {
+      "precision": 0.6796875,
+      "recall": 1.0,
+      "f1": 0.8093023255813954,
+      "support": 174,
+      "correct": 174
+    }
+  }
+}

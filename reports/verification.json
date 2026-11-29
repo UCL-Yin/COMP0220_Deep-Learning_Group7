@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "test_files": [
+    "all"
+  ],
+  "tests_collected": 46,
+  "tests_failed": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2",
+    "pytest": "9.2.0"
+  },
+  "experiment_id": "20261122T015126-318b169f3f08"
+}

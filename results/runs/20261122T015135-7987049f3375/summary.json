@@ -1,0 +1,32 @@
+{
+  "experiment_id": "20261122T015135-7987049f3375",
+  "run_directory": "H:\\UCL\\Year3Term1\\Deep Learning\\Coursework\\results\\runs\\20261122T015135-7987049f3375",
+  "task": "A",
+  "model": "fusion_cnn",
+  "seed": 0,
+  "run_type": "debug",
+  "selected_epoch": 1,
+  "epochs_completed": 2,
+  "trainable_parameters": 2020674,
+  "training_seconds": 0.263730600127019,
+  "validation_seconds": 0.04547600005753338,
+  "epoch_training_seconds": [
+    0.1341998000862077,
+    0.1295308000408113
+  ],
+  "epoch_validation_seconds": [
+    0.019917800091207027,
+    0.025558199966326356
+  ],
+  "validation_macro_f1": 0.6845820845820846,
+  "test_evaluated": false,
+  "runtime_seconds": 0.4452113000443205,
+  "environment": {
+    "energy_kwh": 4.637617708795005e-06,
+    "energy_kwh_low": 2.3188088543975027e-06,
+    "energy_kwh_high": 6.956426563192508e-06,
+    "emissions_kgco2e": 6.07342415143794e-07,
+    "measurement_method": "engineering_estimate",
+    "measurement_status": "estimated"
+  }
+}
