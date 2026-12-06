@@ -1,0 +1,38 @@
+{
+ "experiment_id": "A_debug_text_lstm_lr0.001_do0.5_h128_t64_d128_ce_s0",
+ "config": {
+  "task": "informative",
+  "model": "text_lstm",
+  "lr": 0.001,
+  "dropout": 0.5,
+  "hidden": 128,
+  "text_size": 64,
+  "loss": "ce"
+ },
+ "seed": 0,
+ "run_type": "debug",
+ "history": {
+  "train_loss": [
+   0.6498227596282959,
+   0.6209826072057089
+  ],
+  "train_macro_f1": [
+   0.44177031174285253,
+   0.40104931552606876
+  ],
+  "val_loss": [
+   0.6184729626810785,
+   0.5969500612924604
+  ],
+  "val_macro_f1": [
+   0.401673640167364,
+   0.4099632574718947
+  ]
+ },
+ "best_epoch": 2,
+ "epochs_completed": 2,
+ "val_macro_f1": 0.4099632574718947,
+ "trainable_params": 842754,
+ "train_time_s": 0.456,
+ "train_energy_kwh": 7.561e-07
+}

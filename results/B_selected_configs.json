@@ -20,18 +20,18 @@
  "fusion_cnn": {
   "task": "humanitarian",
   "model": "fusion_cnn",
-  "lr": 0.001,
-  "dropout": 0.5,
-  "hidden": 128,
+  "lr": 0.003,
+  "dropout": 0.3,
+  "hidden": 256,
   "text_size": 50,
   "loss": "ce"
  },
  "fusion_cnn_weighted": {
   "task": "humanitarian",
   "model": "fusion_cnn",
-  "lr": 0.001,
-  "dropout": 0.5,
-  "hidden": 128,
+  "lr": 0.003,
+  "dropout": 0.3,
+  "hidden": 256,
   "text_size": 50,
   "loss": "weighted_ce"
  }

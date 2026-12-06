@@ -1,0 +1,38 @@
+{
+ "experiment_id": "B_debug_fusion_lstm_lr0.001_do0.5_h128_t64_d128_ce_s0",
+ "config": {
+  "task": "humanitarian",
+  "model": "fusion_lstm",
+  "lr": 0.001,
+  "dropout": 0.5,
+  "hidden": 128,
+  "text_size": 64,
+  "loss": "ce"
+ },
+ "seed": 0,
+ "run_type": "debug",
+ "history": {
+  "train_loss": [
+   1.365644626368105,
+   1.0840368637072495
+  ],
+  "train_macro_f1": [
+   0.1906258884257071,
+   0.3324572343548599
+  ],
+  "val_loss": [
+   1.1300346366389242,
+   0.9941356521331237
+  ],
+  "val_macro_f1": [
+   0.2680976191284154,
+   0.20297633223329817
+  ]
+ },
+ "best_epoch": 1,
+ "epochs_completed": 2,
+ "val_macro_f1": 0.2680976191284154,
+ "trainable_params": 748677,
+ "train_time_s": 0.286,
+ "train_energy_kwh": 4.729e-07
+}

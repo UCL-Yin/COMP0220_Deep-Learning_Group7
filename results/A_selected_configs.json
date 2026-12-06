@@ -11,36 +11,36 @@
  "text_cnn": {
   "task": "informative",
   "model": "text_cnn",
-  "lr": 0.003,
-  "dropout": 0.3,
+  "lr": 0.01,
+  "dropout": 0.2,
   "hidden": 128,
-  "text_size": 50,
+  "text_size": 100,
   "loss": "ce"
  },
  "text_lstm": {
   "task": "informative",
   "model": "text_lstm",
   "lr": 0.01,
-  "dropout": 0.5,
-  "hidden": 128,
+  "dropout": 0.2,
+  "hidden": 256,
   "text_size": 64,
   "loss": "ce"
  },
  "fusion_cnn": {
   "task": "informative",
   "model": "fusion_cnn",
-  "lr": 0.001,
-  "dropout": 0.5,
-  "hidden": 256,
-  "text_size": 50,
+  "lr": 0.003,
+  "dropout": 0.1,
+  "hidden": 128,
+  "text_size": 100,
   "loss": "ce"
  },
  "fusion_lstm": {
   "task": "informative",
   "model": "fusion_lstm",
-  "lr": 0.001,
-  "dropout": 0.5,
-  "hidden": 256,
+  "lr": 0.003,
+  "dropout": 0.1,
+  "hidden": 128,
   "text_size": 64,
   "loss": "ce"
  }
