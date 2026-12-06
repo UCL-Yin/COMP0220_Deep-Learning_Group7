@@ -1,0 +1,412 @@
+[
+  {
+    "section": "Study question",
+    "title": "What does a photograph add?",
+    "subtitle": "Two decisions on disaster-related posts from seven events in 2017.",
+    "cards": [
+      [
+        "Informativeness",
+        "Does this post contain information relevant to the disaster?"
+      ],
+      [
+        "Humanitarian category",
+        "What kind of information does the tweet–image pair provide?"
+      ],
+      [
+        "Missing inputs",
+        "What changes if some captions or images are unavailable?"
+      ]
+    ],
+    "source": "Source: CrisisMMD v2.0 · Alam, Ofli and Imran (2018)",
+    "points": [
+      {
+        "focus": "A photograph can settle one question and leave another open.",
+        "narration": "Imagine a photograph of a flooded street with a caption asking for volunteers. The water makes the event visible. The request explains what somebody is trying to do. A reviewer might need both pieces of information to interpret the post."
+      },
+      {
+        "focus": "One pair receives one decision in each applicable task.",
+        "narration": "This briefing examines that problem on Crisis M M D. The first task asks whether the pair is informative. The second asks which humanitarian category fits it. They are trained separately, so an error on the first task cannot filter an example out of the second."
+      },
+      {
+        "focus": "Three controlled comparisons connect the design choices to their costs.",
+        "narration": "The experiments compare separate and combined inputs, change the cost of mistakes on rare classes, and remove one input from a fixed set of posts. The findings apply to the published agreed-label evaluation, where annotators assigned the same category to both modalities."
+      }
+    ]
+  },
+  {
+    "section": "Data",
+    "title": "Which pairs enter the comparison?",
+    "subtitle": "Official agreed-label partitions. Each count is a tweet–image pair.",
+    "table": [
+      [
+        "Task",
+        "Train",
+        "Validation",
+        "Test"
+      ],
+      [
+        "Informativeness",
+        "9,601",
+        "1,573",
+        "1,534"
+      ],
+      [
+        "Humanitarian category",
+        "6,126",
+        "998",
+        "955"
+      ]
+    ],
+    "widths": [
+      450,
+      230,
+      230,
+      230
+    ],
+    "source": "Sources: authors’ agreed-label TSVs · results/data_audit.json",
+    "points": [
+      {
+        "focus": "Keep every official row, including the nine rare test cases.",
+        "narration": "A single tweet can contain several images. Keeping the tweet and image identifiers as strings preserves that relationship. There are nine thousand six hundred and one training pairs for informativeness and six thousand one hundred and twenty six for the humanitarian task."
+      },
+      {
+        "focus": "Five categories come from the published humanitarian mapping.",
+        "narration": "The humanitarian tables retain some finer labels. Injured, dead or missing people are included with affected individuals. Vehicle damage is included with infrastructure and utility damage. After these merges, the pair label agrees with both supplied modality labels on every row."
+      },
+      {
+        "focus": "Distinct identifiers can still point to identical picture bytes.",
+        "narration": "No tweet or image identifier crosses a split within either task. A byte-level check still finds twenty nine binary test rows and ten humanitarian test rows with a picture seen earlier. The report checks how the scores change when those rows are set aside."
+      }
+    ]
+  },
+  {
+    "section": "Model design",
+    "title": "How do the branches meet?",
+    "subtitle": "Each supervised model starts afresh. The frozen image features can be shared.",
+    "cards": [
+      [
+        "Text",
+        "128-dimensional embeddings → TextCNN or one-layer BiLSTM → 96 values"
+      ],
+      [
+        "Image",
+        "ImageNet ResNet18 → 512 cached values → 96 learned features"
+      ],
+      [
+        "Fusion",
+        "Concatenate the branches → 64 hidden units → class probabilities"
+      ]
+    ],
+    "source": "Sources: models.py · train.py · torchvision ResNet18 ImageNet-1K V1",
+    "points": [
+      {
+        "focus": "Fit the vocabulary on the training split for each task.",
+        "narration": "The text network learns word embeddings from the training tweets. A convolutional model can detect a short phrase anywhere in a caption. The alternative recurrent model processes a sequence in both directions. They each supply a vector of the same length to the fusion head."
+      },
+      {
+        "focus": "Swapping the text encoder leaves the image branch and head comparable.",
+        "narration": "The visual branch reads a cached vector from a frozen Image Net network. For the encoder comparison the image projection and classifier begin with identical weights at each matched seed. Both versions train those small components, while the expensive feature extraction is shared."
+      },
+      {
+        "focus": "Validation locks the epoch, model family and representative seed.",
+        "narration": "The optimiser is Adam with batches of sixty four. Training stops after three epochs without a validation improvement, up to twenty epochs. The reported means cover three seeds. The confusion matrix uses the middle validation run, selected before test predictions are examined."
+      }
+    ]
+  },
+  {
+    "section": "Part A",
+    "title": "Can both inputs improve informativeness?",
+    "subtitle": "Test macro-F1. Learned model bars show the mean of seeds 0, 1 and 2.",
+    "bars": [
+      [
+        "Majority",
+        0.4017160686427457
+      ],
+      [
+        "TextCNN",
+        0.773056361688408
+      ],
+      [
+        "Image",
+        0.8156417957928065
+      ],
+      [
+        "Fusion · TextCNN",
+        0.8588053707942179
+      ],
+      [
+        "Fusion · BiLSTM",
+        0.8546446093485421
+      ]
+    ],
+    "source": "Source: results/metrics/A__* · original test split, 1,534 pairs",
+    "points": [
+      {
+        "focus": "Read the majority score as a starting point.",
+        "narration": "A majority classifier calls every pair informative. It gets many decisions right because that class is common. Its macro F one is only 0.402, because it never identifies the other class. That is why accuracy alone does not explain the effect of either modality."
+      },
+      {
+        "focus": "Compare the two unimodal baselines with the same fusion family.",
+        "narration": "Text alone gives 0.773, and the image model gives 0.816. The convolutional fusion gives 0.859. The recurrent fusion gives 0.855. These are held-out macro F one scores from exactly the same test examples, using the checkpoint selected for each run on validation."
+      },
+      {
+        "focus": "The published comparison uses accuracy.",
+        "narration": "Ofli and colleagues reported eighty four point four percent binary accuracy for fusion. Here the comparable convolutional fusion reaches 87.5 percent. Their model used pretrained word vectors and a different vision network. The difference cannot be attributed to one architectural change in isolation."
+      }
+    ]
+  },
+  {
+    "section": "Part B",
+    "title": "Nine cases limit what one score can say",
+    "subtitle": "Test results for ordinary and class-weighted fusion. Hit counts follow seed order.",
+    "table": [
+      [
+        "Loss",
+        "Macro-F1",
+        "Accuracy",
+        "Affected correct / 9"
+      ],
+      [
+        "Ordinary CE",
+        "0.709",
+        "82.3%",
+        "4  /  1  /  2   (seeds 0, 1, 2)"
+      ],
+      [
+        "Class-weighted CE",
+        "0.724",
+        "82.7%",
+        "4  /  2  /  3   (seeds 0, 1, 2)"
+      ]
+    ],
+    "widths": [
+      310,
+      220,
+      230,
+      375
+    ],
+    "source": "Source: results/metrics/B__concat_* · test support for affected individuals = 9",
+    "points": [
+      {
+        "focus": "Weighting gives rare training examples more influence.",
+        "narration": "Only seventy one affected-individual examples appear among more than six thousand training pairs. The intervention weights each class by the inverse square root of its training count. The fusion network, optimiser and maximum training budget stay the same for both losses."
+      },
+      {
+        "focus": "Look at the numerator alongside rare-class F1.",
+        "narration": "With ordinary cross entropy the three runs classify 4, 1, and 2 of the nine affected individuals correctly. With weighting the counts are 4, 2, and 3. One additional correct case changes recall by more than eleven percentage points. A false positive also changes precision and therefore F one."
+      },
+      {
+        "focus": "Read common-class accuracy alongside equal-class performance.",
+        "narration": "Across all five categories the ordinary fusion reaches 0.709 macro F one and the weighted version reaches 0.724. Weighting improves the mean F one for affected individuals, while infrastructure and rescue scores fall slightly. The paired interval for the overall difference includes zero."
+      }
+    ]
+  },
+  {
+    "section": "Error analysis",
+    "title": "Two decisions behind the averages",
+    "subtitle": "Representative errors and recoveries use a seed chosen on validation.",
+    "cards": [
+      [
+        "Shop after an earthquake",
+        "Broken glass outside a shop. Image and fusion correctly recognised the post as informative."
+      ],
+      [
+        "People washing in a river",
+        "Caption reports a lack of power and drinking water. The weighted classifier predicted relief activity."
+      ]
+    ],
+    "source": "Source: report/cases.tex · per-pair predictions and reported image IDs",
+    "points": [
+      {
+        "focus": "Earthquake damage was easier to recognise with the photograph.",
+        "narration": "In one earthquake post, the caption describes material losses and the photograph shows broken glass outside a shop. The text-only model misses it, but the image and fusion models correctly call the pair informative. Inspecting the two separate predictions tells us which part of the pair already contained enough evidence for the correct classification. It does not identify the internal feature that caused the fusion model to switch."
+      },
+      {
+        "focus": "An account of people affected was read as a report of relief.",
+        "narration": "In the humanitarian example, the caption says that residents lack electricity and drinking water. The picture shows people washing clothes in a river. The reference is affected individuals. Fusion predicts rescue or volunteering. A photograph records objects or people at one moment, while a caption can name a different need. Assigning a single category forces a choice between themes that a human reviewer could keep together."
+      },
+      {
+        "focus": "Individual examples explain failure modes, not their frequency.",
+        "narration": "Fusion can also reverse two correct individual predictions. In a report about a hospital transferring patients, the picture shows a hangar and an empty stretcher. Both individual models called the pair informative. The fusion model missed it. The report gives the counts behind these deliberately contrasting examples."
+      }
+    ]
+  },
+  {
+    "section": "Part C1",
+    "title": "What if an input never arrives?",
+    "subtitle": "Macro-F1 on the same binary test posts and the same fixed masks.",
+    "table": [
+      [
+        "Test condition",
+        "Simple fusion",
+        "Gate",
+        "Gate + dropout"
+      ],
+      [
+        "Complete",
+        "0.853",
+        "0.860",
+        "0.855"
+      ],
+      [
+        "25% images missing",
+        "0.826",
+        "0.824",
+        "0.837"
+      ],
+      [
+        "50% images missing",
+        "0.796",
+        "0.793",
+        "0.816"
+      ],
+      [
+        "25% texts missing",
+        "0.846",
+        "0.849",
+        "0.846"
+      ],
+      [
+        "50% texts missing",
+        "0.832",
+        "0.831",
+        "0.827"
+      ]
+    ],
+    "widths": [
+      353,
+      240,
+      220,
+      330
+    ],
+    "source": "Source: saved Part C predictions and availability masks",
+    "points": [
+      {
+        "focus": "The baseline, gate and dropout-trained gate see the same missing posts.",
+        "narration": "The extension asks whether practising with missing inputs improves robustness. All models receive availability indicators. A missing branch is zeroed after encoding. The gate learns how strongly to weight each branch when both arrive and uses the available one when only one arrives."
+      },
+      {
+        "focus": "Adding dropout to the gate isolates the training intervention.",
+        "narration": "Twenty percent of training pairs lose text and another twenty percent lose the image, with both never removed together. At evaluation, a fixed hash of the image identifier selects the missing rows. The twenty five percent set is nested in the fifty percent set."
+      },
+      {
+        "focus": "Complete-input performance and incomplete-input performance answer different questions.",
+        "narration": "At fifty percent missing images the ordinary gate falls to 0.793, while the dropout-trained gate reaches 0.816. At fifty percent missing text they reach 0.831 and 0.827. Averaged across all four incomplete conditions, the gain is smaller, and its paired uncertainty interval includes zero."
+      }
+    ]
+  },
+  {
+    "section": "Review workload",
+    "title": "Which errors would reach a person?",
+    "subtitle": "A confidence threshold is set from the bottom quarter of the validation scores.",
+    "table": [
+      [
+        "Task",
+        "Posts reviewed",
+        "Errors captured",
+        "Kept accuracy"
+      ],
+      [
+        "Informativeness",
+        "22.1%",
+        "62.7%",
+        "94.0%"
+      ],
+      [
+        "Humanitarian",
+        "26.7%",
+        "64.9%",
+        "91.7%"
+      ]
+    ],
+    "widths": [
+      390,
+      252,
+      252,
+      250
+    ],
+    "source": "Source: results/evaluation/review_budget.csv · development-selected families",
+    "points": [
+      {
+        "focus": "Use the validation threshold without changing it on test.",
+        "narration": "A simple reviewer rule can make the errors easier to interpret. For each selected model and seed, set a threshold using the lower quartile of validation confidence. Send test examples below it for review, and count the errors included in that queue."
+      },
+      {
+        "focus": "A quarter of traffic need not contain a quarter of errors.",
+        "narration": "The binary queue contains 62.7 percent of all binary mistakes. The humanitarian queue contains 64.9 percent of its mistakes. These averages measure what a reviewer could inspect. A reviewer's own accuracy, response time and capacity would determine the practical benefit."
+      },
+      {
+        "focus": "A confident mistake stays outside this review rule.",
+        "narration": "A softmax value is a model score. Treating it as a probability of factual truth would require evidence the experiment cannot supply. A displaced population, a new disaster or a change in the kinds of posts being shared could shift the queue substantially."
+      }
+    ]
+  },
+  {
+    "section": "Environmental impact",
+    "title": "Where was computation spent?",
+    "subtitle": "Wall-clock activity is measured. Electricity and emissions are engineering estimates.",
+    "cards": [
+      [
+        "Reuse",
+        "One shared extraction. Reuse the cache across tasks, seeds and ablations."
+      ],
+      [
+        "Account",
+        "Retain historical trials and failed attempts in the project ledger."
+      ],
+      [
+        "Scale",
+        "Separate fixed and per-example work for 10× and 100× scenarios."
+      ]
+    ],
+    "source": "Sources: energy.py · results/runs · environmental impact tables",
+    "points": [
+      {
+        "focus": "Count the work that led to the final study.",
+        "narration": "The released models reused a frozen feature cache computed locally. Extracting the full image collection took about sixty seconds on the GPU and was estimated to use around 2.7 watt hours. The ledger counts this once and retains the earlier experiments that used a different release population."
+      },
+      {
+        "focus": "Uncertainty is larger than the last decimal place.",
+        "narration": "Energy follows elapsed time times an assumed active power envelope. The central scenario uses two hundred grams of carbon dioxide equivalent per kilowatt hour. Lower and upper assumptions change hardware use and carbon intensity. These are operational estimates, separate from the manufacture of the equipment."
+      },
+      {
+        "focus": "Larger datasets increase some costs much faster than others.",
+        "narration": "A larger dataset means more image decoding, more training batches and more predictions. It need not mean ten copies of the same chart or ten model initialisations per run. The report keeps these components separate and gives the assumptions behind each extrapolation."
+      }
+    ]
+  },
+  {
+    "section": "Reproduction and credits",
+    "title": "What can be checked locally?",
+    "subtitle": "The package links each released result to a checkpoint and its inputs.",
+    "cards": [
+      [
+        "Replay",
+        "Use a stored pair ID to reproduce a CPU prediction and inspect its probabilities."
+      ],
+      [
+        "Rebuild",
+        "Recompute metrics and figures from saved predictions. The report builds offline."
+      ],
+      [
+        "Credits",
+        "The brief came from Eric Muxin Li. Individual roles for the remaining members await confirmation."
+      ]
+    ],
+    "source": "Sources: README.md · results/selection.json · video/transcript.md",
+    "points": [
+      {
+        "focus": "Start with a single example before repeating the full training run.",
+        "narration": "The repository includes the six official split files, the derived features, selected weights and individual predictions. A stored pair identifier is enough to replay one decision on a CPU. The original photographs can be obtained separately from the dataset authors."
+      },
+      {
+        "focus": "A reviewer can trace from a reported cell to the source record.",
+        "narration": "To check a confusion cell, use the validation selection file to find its seed. Filter the prediction table by its reference and predicted labels, then match the image identifier back to the published split. Each step uses files included in the local package."
+      },
+      {
+        "focus": "Course allocation and recorded contributions",
+        "narration": "Moodle lists Edwin Redhead, Ethan Louis Pierre Hocquellet, Ian Qichen Yin, and Eric Muxin Li in group seven. Eric supplied the formal brief. Individual contributions from the other members await confirmation. OpenAI Codex implemented the experiments, analysed the results and drafted this synthetic narration."
+      }
+    ]
+  }
+]

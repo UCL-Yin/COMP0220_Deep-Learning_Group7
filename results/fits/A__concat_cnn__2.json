@@ -1,0 +1,81 @@
+{
+  "part": "A",
+  "model": "concat_cnn",
+  "seed": 2,
+  "classes": [
+    "not_informative",
+    "informative"
+  ],
+  "config": {
+    "embedding_dim": 128,
+    "max_tokens": 64,
+    "min_freq": 2,
+    "max_vocab": 20000,
+    "image_dim": 512,
+    "branch_dim": 96,
+    "head_hidden": 64,
+    "head_dropout": 0.2,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "max_epochs": 20,
+    "patience": 3,
+    "grad_clip": 5.0,
+    "train_drop_text": 0.2,
+    "train_drop_image": 0.2,
+    "C_selection": "equal mean of all five validation-condition macro-F1 scores",
+    "part": "A",
+    "model": "concat_cnn",
+    "seed": 2,
+    "classes": [
+      "not_informative",
+      "informative"
+    ],
+    "vocab_size": 6758,
+    "criterion": "cross-entropy",
+    "class_weights": [
+      1.0,
+      1.0
+    ]
+  },
+  "trainable_params": 989698,
+  "training_seconds": 12.557328300084919,
+  "best_epoch": 1,
+  "epochs_completed": 4,
+  "validation_macro_f1": 0.8482618101847176,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3546023666858673,
+      "val_macro_f1": 0.8482618101847176,
+      "val_by_condition": {
+        "complete": 0.8482618101847176
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1627507209777832,
+      "val_macro_f1": 0.8385691308128361,
+      "val_by_condition": {
+        "complete": 0.8385691308128361
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.061369847506284714,
+      "val_macro_f1": 0.8479031342738685,
+      "val_by_condition": {
+        "complete": 0.8479031342738685
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.024641303345561028,
+      "val_macro_f1": 0.8251596777166901,
+      "val_by_condition": {
+        "complete": 0.8251596777166901
+      }
+    }
+  ],
+  "checkpoint_sha256": "12c84a32d3ffbc0f7225ca4aafe0fc5099c3eb6bce393294627e8d855f7548f8"
+}

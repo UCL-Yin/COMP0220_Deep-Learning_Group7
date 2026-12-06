@@ -1,0 +1,97 @@
+{
+  "part": "A",
+  "model": "concat_lstm",
+  "seed": 0,
+  "classes": [
+    "not_informative",
+    "informative"
+  ],
+  "config": {
+    "embedding_dim": 128,
+    "max_tokens": 64,
+    "min_freq": 2,
+    "max_vocab": 20000,
+    "image_dim": 512,
+    "branch_dim": 96,
+    "head_hidden": 64,
+    "head_dropout": 0.2,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "max_epochs": 20,
+    "patience": 3,
+    "grad_clip": 5.0,
+    "train_drop_text": 0.2,
+    "train_drop_image": 0.2,
+    "C_selection": "equal mean of all five validation-condition macro-F1 scores",
+    "part": "A",
+    "model": "concat_lstm",
+    "seed": 0,
+    "classes": [
+      "not_informative",
+      "informative"
+    ],
+    "vocab_size": 6758,
+    "criterion": "cross-entropy",
+    "class_weights": [
+      1.0,
+      1.0
+    ]
+  },
+  "trainable_params": 996514,
+  "training_seconds": 33.49504619999789,
+  "best_epoch": 3,
+  "epochs_completed": 6,
+  "validation_macro_f1": 0.8486575509926879,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.38039538264274597,
+      "val_macro_f1": 0.8303083970615035,
+      "val_by_condition": {
+        "complete": 0.8303083970615035
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.23182691633701324,
+      "val_macro_f1": 0.8464798741661612,
+      "val_by_condition": {
+        "complete": 0.8464798741661612
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1339007019996643,
+      "val_macro_f1": 0.8486575509926879,
+      "val_by_condition": {
+        "complete": 0.8486575509926879
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.07050056755542755,
+      "val_macro_f1": 0.8484728927810106,
+      "val_by_condition": {
+        "complete": 0.8484728927810106
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.022653914988040924,
+      "val_macro_f1": 0.8342257415786828,
+      "val_by_condition": {
+        "complete": 0.8342257415786828
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.015097185038030148,
+      "val_macro_f1": 0.8440776494137283,
+      "val_by_condition": {
+        "complete": 0.8440776494137283
+      }
+    }
+  ],
+  "checkpoint_sha256": "290a34f96a69a8cfdf6df3350e286a33ac68c94eb226b4abe7fcb98189f29395"
+}

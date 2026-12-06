@@ -1,0 +1,271 @@
+{
+  "part": "B",
+  "model": "concat_weighted",
+  "seed": 1,
+  "classes": [
+    "affected_individuals",
+    "infrastructure_and_utility_damage",
+    "rescue_volunteering_or_donation_effort",
+    "other_relevant_information",
+    "not_humanitarian"
+  ],
+  "config": {
+    "embedding_dim": 128,
+    "max_tokens": 64,
+    "min_freq": 2,
+    "max_vocab": 20000,
+    "image_dim": 512,
+    "branch_dim": 96,
+    "head_hidden": 64,
+    "head_dropout": 0.2,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "max_epochs": 20,
+    "patience": 3,
+    "grad_clip": 5.0,
+    "train_drop_text": 0.2,
+    "train_drop_image": 0.2,
+    "C_selection": "equal mean of all five validation-condition macro-F1 scores",
+    "part": "B",
+    "model": "concat_weighted",
+    "seed": 1,
+    "classes": [
+      "affected_individuals",
+      "infrastructure_and_utility_damage",
+      "rescue_volunteering_or_donation_effort",
+      "other_relevant_information",
+      "not_humanitarian"
+    ],
+    "vocab_size": 5435,
+    "criterion": "inverse-square-root frequency weighted CE",
+    "class_weights": [
+      2.4962635040283203,
+      0.8502445220947266,
+      0.696501612663269,
+      0.588144838809967,
+      0.3688453137874603
+    ]
+  },
+  "trainable_params": 820549,
+  "training_seconds": 12.289300800068304,
+  "best_epoch": 3,
+  "epochs_completed": 6,
+  "validation_macro_f1": 0.6575753082931082,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.8068656921386719,
+      "val_macro_f1": 0.6073384273385016,
+      "val_by_condition": {
+        "complete": 0.6073384273385016
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.32305794954299927,
+      "val_macro_f1": 0.6368917320167198,
+      "val_by_condition": {
+        "complete": 0.6368917320167198
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.11001639813184738,
+      "val_macro_f1": 0.6575753082931082,
+      "val_by_condition": {
+        "complete": 0.6575753082931082
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.034167006611824036,
+      "val_macro_f1": 0.652119599174417,
+      "val_by_condition": {
+        "complete": 0.652119599174417
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.009647348895668983,
+      "val_macro_f1": 0.6539345602904508,
+      "val_by_condition": {
+        "complete": 0.6539345602904508
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0037334722001105547,
+      "val_macro_f1": 0.6515030632017764,
+      "val_by_condition": {
+        "complete": 0.6515030632017764
+      }
+    }
+  ],
+  "checkpoint_sha256": "4e6da8b65cb1553b73ff70d120f1a1d3a3b5f94800eb6b45bd9e60c798a55341",
+  "scores": {
+    "dev": {
+      "complete": {
+        "macro_f1": 0.6575753082931082,
+        "weighted_f1": 0.8121894661453406,
+        "accuracy": 0.8136272545090181,
+        "confusion": [
+          [
+            1,
+            2,
+            4,
+            0,
+            2
+          ],
+          [
+            1,
+            62,
+            1,
+            2,
+            14
+          ],
+          [
+            1,
+            7,
+            111,
+            3,
+            27
+          ],
+          [
+            0,
+            4,
+            5,
+            180,
+            50
+          ],
+          [
+            4,
+            10,
+            24,
+            25,
+            458
+          ]
+        ],
+        "per_class": {
+          "affected_individuals": {
+            "precision": 0.14285714285714285,
+            "recall": 0.1111111111111111,
+            "f1": 0.125,
+            "support": 9,
+            "correct": 1
+          },
+          "infrastructure_and_utility_damage": {
+            "precision": 0.7294117647058823,
+            "recall": 0.775,
+            "f1": 0.7515151515151515,
+            "support": 80,
+            "correct": 62
+          },
+          "rescue_volunteering_or_donation_effort": {
+            "precision": 0.7655172413793103,
+            "recall": 0.7449664429530202,
+            "f1": 0.7551020408163265,
+            "support": 149,
+            "correct": 111
+          },
+          "other_relevant_information": {
+            "precision": 0.8571428571428571,
+            "recall": 0.7531380753138075,
+            "f1": 0.8017817371937639,
+            "support": 239,
+            "correct": 180
+          },
+          "not_humanitarian": {
+            "precision": 0.8312159709618875,
+            "recall": 0.8790786948176583,
+            "f1": 0.8544776119402985,
+            "support": 521,
+            "correct": 458
+          }
+        }
+      }
+    },
+    "test": {
+      "complete": {
+        "macro_f1": 0.7115894392163709,
+        "weighted_f1": 0.8306183917598451,
+        "accuracy": 0.8335078534031414,
+        "confusion": [
+          [
+            2,
+            2,
+            3,
+            0,
+            2
+          ],
+          [
+            0,
+            62,
+            6,
+            3,
+            10
+          ],
+          [
+            0,
+            5,
+            95,
+            5,
+            21
+          ],
+          [
+            0,
+            4,
+            2,
+            180,
+            49
+          ],
+          [
+            1,
+            5,
+            17,
+            24,
+            457
+          ]
+        ],
+        "per_class": {
+          "affected_individuals": {
+            "precision": 0.6666666666666666,
+            "recall": 0.2222222222222222,
+            "f1": 0.3333333333333333,
+            "support": 9,
+            "correct": 2
+          },
+          "infrastructure_and_utility_damage": {
+            "precision": 0.7948717948717948,
+            "recall": 0.7654320987654321,
+            "f1": 0.779874213836478,
+            "support": 81,
+            "correct": 62
+          },
+          "rescue_volunteering_or_donation_effort": {
+            "precision": 0.7723577235772358,
+            "recall": 0.753968253968254,
+            "f1": 0.7630522088353414,
+            "support": 126,
+            "correct": 95
+          },
+          "other_relevant_information": {
+            "precision": 0.8490566037735849,
+            "recall": 0.7659574468085106,
+            "f1": 0.8053691275167785,
+            "support": 235,
+            "correct": 180
+          },
+          "not_humanitarian": {
+            "precision": 0.8478664192949907,
+            "recall": 0.9067460317460317,
+            "f1": 0.8763183125599233,
+            "support": 504,
+            "correct": 457
+          }
+        }
+      }
+    }
+  },
+  "predictions_sha256": "7e4821b828d8f625f5585ba60ee339832588bd3b2747518f45bf5ddfd905a684"
+}

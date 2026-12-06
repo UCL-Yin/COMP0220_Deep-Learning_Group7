@@ -1,0 +1,67 @@
+{
+  "config": {
+    "embedding_dim": 128,
+    "max_tokens": 64,
+    "min_freq": 2,
+    "max_vocab": 20000,
+    "image_dim": 512,
+    "branch_dim": 96,
+    "head_hidden": 64,
+    "head_dropout": 0.2,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "max_epochs": 20,
+    "patience": 3,
+    "grad_clip": 5.0,
+    "train_drop_text": 0.2,
+    "train_drop_image": 0.2,
+    "C_selection": "equal mean of all five validation-condition macro-F1 scores"
+  },
+  "parts": [
+    "A",
+    "B",
+    "C"
+  ],
+  "part_models": {
+    "A": [
+      "majority",
+      "text_cnn",
+      "image",
+      "concat_cnn",
+      "concat_lstm"
+    ],
+    "B": [
+      "text_cnn",
+      "image",
+      "concat_ce",
+      "concat_weighted"
+    ],
+    "C": [
+      "simple",
+      "gate",
+      "gate_dropout"
+    ]
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "device": "cuda",
+  "threads": 4,
+  "torch": "2.9.1+cu128",
+  "numpy": "2.5.4",
+  "masks": "SHA256(rank by split and image_id), half-up counts; shared, nested and label-independent",
+  "trainable_head": "MLP linear to 64, GELU, dropout 0.2, linear to classes",
+  "hypothesis_C": "Training the gate with exclusive whole-modality dropout improves mean macro-F1 on the four incomplete conditions relative to the otherwise identical ordinary gate.",
+  "inputs": {
+    "agreed\\task_humanitarian_text_img_agreed_lab_dev.tsv": "419808df9078bf62d0ca0ef8118e7b983c4366c6afe8ce7bd16556a79f7e29a8",
+    "agreed\\task_humanitarian_text_img_agreed_lab_test.tsv": "9261417c712da9de927ea33e4a361c5647b33ef091dc87284ec905b62fadbfc5",
+    "agreed\\task_humanitarian_text_img_agreed_lab_train.tsv": "d4a1f6acc4a70355a23932c1b5a3ea16d26875a2f22bb12da9888045efd06b61",
+    "agreed\\task_informative_text_img_agreed_lab_dev.tsv": "34f70342ec8d71c9ac39385c05e891cc7fa46f245105bb20263720450987cf77",
+    "agreed\\task_informative_text_img_agreed_lab_test.tsv": "5937b90fc5459fbbb63ea3da7877768d14248d00f5d7b2f9d648cbebe5b21faf",
+    "agreed\\task_informative_text_img_agreed_lab_train.tsv": "e87dae90a02ec96143e52d035346fc0bf0b960dc3560885983fd01b4a961891d",
+    "features_resnet18.npz": "185fbbb3474d3e0385f811b28633f75d261e6d516a0c9921e0f9594b50b08b5e"
+  }
+}

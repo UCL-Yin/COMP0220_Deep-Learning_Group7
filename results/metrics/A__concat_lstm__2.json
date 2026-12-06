@@ -1,0 +1,166 @@
+{
+  "part": "A",
+  "model": "concat_lstm",
+  "seed": 2,
+  "classes": [
+    "not_informative",
+    "informative"
+  ],
+  "config": {
+    "embedding_dim": 128,
+    "max_tokens": 64,
+    "min_freq": 2,
+    "max_vocab": 20000,
+    "image_dim": 512,
+    "branch_dim": 96,
+    "head_hidden": 64,
+    "head_dropout": 0.2,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "max_epochs": 20,
+    "patience": 3,
+    "grad_clip": 5.0,
+    "train_drop_text": 0.2,
+    "train_drop_image": 0.2,
+    "C_selection": "equal mean of all five validation-condition macro-F1 scores",
+    "part": "A",
+    "model": "concat_lstm",
+    "seed": 2,
+    "classes": [
+      "not_informative",
+      "informative"
+    ],
+    "vocab_size": 6758,
+    "criterion": "cross-entropy",
+    "class_weights": [
+      1.0,
+      1.0
+    ]
+  },
+  "trainable_params": 996514,
+  "training_seconds": 18.383691200055182,
+  "best_epoch": 3,
+  "epochs_completed": 6,
+  "validation_macro_f1": 0.8443343465487123,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.38351795077323914,
+      "val_macro_f1": 0.8308056362267398,
+      "val_by_condition": {
+        "complete": 0.8308056362267398
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2287883460521698,
+      "val_macro_f1": 0.8416643703499587,
+      "val_by_condition": {
+        "complete": 0.8416643703499587
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1382543295621872,
+      "val_macro_f1": 0.8443343465487123,
+      "val_by_condition": {
+        "complete": 0.8443343465487123
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.06102149933576584,
+      "val_macro_f1": 0.8325913811045051,
+      "val_by_condition": {
+        "complete": 0.8325913811045051
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0236874558031559,
+      "val_macro_f1": 0.839411795933535,
+      "val_by_condition": {
+        "complete": 0.839411795933535
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.013997933827340603,
+      "val_macro_f1": 0.8270139794967382,
+      "val_by_condition": {
+        "complete": 0.8270139794967382
+      }
+    }
+  ],
+  "checkpoint_sha256": "6c2cb4de41d09a3a7687cb4d62f94b7866d18fdbc887060d8923b4f498a5fb09",
+  "scores": {
+    "dev": {
+      "complete": {
+        "macro_f1": 0.8443343465487123,
+        "weighted_f1": 0.8620013072223079,
+        "accuracy": 0.8614113159567705,
+        "confusion": [
+          [
+            417,
+            100
+          ],
+          [
+            118,
+            938
+          ]
+        ],
+        "per_class": {
+          "not_informative": {
+            "precision": 0.7794392523364486,
+            "recall": 0.8065764023210832,
+            "f1": 0.7927756653992395,
+            "support": 517,
+            "correct": 417
+          },
+          "informative": {
+            "precision": 0.9036608863198459,
+            "recall": 0.8882575757575758,
+            "f1": 0.8958930276981852,
+            "support": 1056,
+            "correct": 938
+          }
+        }
+      }
+    },
+    "test": {
+      "complete": {
+        "macro_f1": 0.8578174688111546,
+        "weighted_f1": 0.8740262904178479,
+        "accuracy": 0.8735332464146024,
+        "confusion": [
+          [
+            415,
+            89
+          ],
+          [
+            105,
+            925
+          ]
+        ],
+        "per_class": {
+          "not_informative": {
+            "precision": 0.7980769230769231,
+            "recall": 0.8234126984126984,
+            "f1": 0.810546875,
+            "support": 504,
+            "correct": 415
+          },
+          "informative": {
+            "precision": 0.9122287968441815,
+            "recall": 0.8980582524271845,
+            "f1": 0.9050880626223092,
+            "support": 1030,
+            "correct": 925
+          }
+        }
+      }
+    }
+  },
+  "predictions_sha256": "156666f5a735fae70c178dabe72e66ed563148f582bed908c2e248fe577f8dc1"
+}

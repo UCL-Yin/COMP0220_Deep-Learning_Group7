@@ -1,0 +1,14 @@
+\section{Limits of the evidence}
+\subsection{Whose posts are represented?}
+CrisisMMD describes seven disasters in 2017. A single post may have several images, and a single image may be shared more than once. Repeated captions do not give independent views of an event. The official splits keep tweet IDs separate, and the analysis resamples tweets together. Reposts with altered crops or compression can survive the exact-byte duplicate check. Neither that check nor an interval within these events establishes performance on a new disaster.
+
+The agreed-label requirement also changes what it means to perform well. Consider a photograph of a collapsed road beside a caption requesting medical help. A class label can describe the visible damage, the stated need or both. The evaluated population favours pairs whose two modalities receive the same label. This removes a source of ambiguity that a real incident room would still face. A positive prediction conveys the dataset's notion of relevance; it cannot establish when the event occurred, whether a claim is accurate or whether anyone is in immediate danger.
+
+\subsection{What the model comparisons identify}
+Using identical examples, masks and seed lists makes a within-study difference interpretable. Image and text branches still differ in what they have learned before training. The image branch inherits ImageNet features, while text embeddings begin from a random initialisation. A larger score for one branch therefore combines the information in that input with the encoder's ability to recover it. The training-loss comparison has a narrower interpretation, since its two models share the same architecture and differ in the weights assigned to errors.
+
+Nine affected-individual pairs impose a separate limit. Even a change of one correct example moves recall by 11.1 percentage points. Rare-class precision can also move sharply when a common-category example is incorrectly routed to that class. Reporting three seeds reveals optimisation variability but leaves the number of distinct rare test cases unchanged. The saved predictions expose both counts.
+
+\subsection{From a held-out score to a workload}
+An operational assessment would need event-level external validation, realistic missingness and human review outcomes. A site might lose imagery only when connectivity fails in the hardest-hit area. In that setting, image availability itself could predict need. The hash masks here answer a controlled question about removing information from otherwise identical pairs. The confidence experiment answers a different question about prioritising a fixed workload. Both can guide a pilot; neither provides evidence that a model should dispatch help, authenticate an image or dismiss a post without review.
+

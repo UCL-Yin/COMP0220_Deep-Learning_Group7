@@ -1,0 +1,504 @@
+1
+00:00:00,000 --> 00:00:04,412
+Imagine a photograph of a flooded street with a caption asking for
+volunteers.
+
+2
+00:00:04,679 --> 00:00:06,929
+The water makes the event visible.
+
+3
+00:00:07,063 --> 00:00:10,247
+The request explains what somebody is trying to do.
+
+4
+00:00:10,380 --> 00:00:14,512
+A reviewer might need both pieces of information to interpret the
+post.
+
+5
+00:00:14,645 --> 00:00:18,172
+This briefing examines that problem on Crisis M M D.
+
+6
+00:00:18,439 --> 00:00:21,579
+The first task asks whether the pair is informative.
+
+7
+00:00:21,712 --> 00:00:25,186
+The second asks which humanitarian category fits it.
+
+8
+00:00:25,319 --> 00:00:31,101
+They are trained separately, so an error on the first task cannot
+filter an example out of the second.
+
+9
+00:00:31,235 --> 00:00:39,788
+The experiments compare separate and combined inputs, change the
+cost of mistakes on rare classes, and remove one input from a
+fixed set of posts.
+
+10
+00:00:40,055 --> 00:00:47,060
+The findings apply to the published agreed-label evaluation, where
+annotators assigned the same category to both modalities.
+
+11
+00:00:47,193 --> 00:00:50,089
+A single tweet can contain several images.
+
+12
+00:00:50,356 --> 00:00:54,772
+Keeping the tweet and image identifiers as strings preserves that
+relationship.
+
+13
+00:00:54,905 --> 00:01:02,600
+There are nine thousand six hundred and one training pairs for
+informativeness and six thousand one hundred and twenty six for
+the humanitarian task.
+
+14
+00:01:02,733 --> 00:01:06,140
+The humanitarian tables retain some finer labels.
+
+15
+00:01:06,407 --> 00:01:10,783
+Injured, dead or missing people are included with affected
+individuals.
+
+16
+00:01:10,917 --> 00:01:14,906
+Vehicle damage is included with infrastructure and utility damage.
+
+17
+00:01:15,040 --> 00:01:20,257
+After these merges, the pair label agrees with both supplied
+modality labels on every row.
+
+18
+00:01:20,390 --> 00:01:24,460
+No tweet or image identifier crosses a split within either task.
+
+19
+00:01:24,727 --> 00:01:31,358
+A byte-level check still finds twenty nine binary test rows and
+ten humanitarian test rows with a picture seen earlier.
+
+20
+00:01:31,492 --> 00:01:35,321
+The report checks how the scores change when those rows are set
+aside.
+
+21
+00:01:35,455 --> 00:01:39,132
+The text network learns word embeddings from the training tweets.
+
+22
+00:01:39,399 --> 00:01:43,464
+A convolutional model can detect a short phrase anywhere in a
+caption.
+
+23
+00:01:43,598 --> 00:01:47,801
+The alternative recurrent model processes a sequence in both
+directions.
+
+24
+00:01:47,934 --> 00:01:51,332
+They each supply a vector of the same length to the fusion head.
+
+25
+00:01:51,466 --> 00:01:55,553
+The visual branch reads a cached vector from a frozen Image Net
+network.
+
+26
+00:01:55,820 --> 00:02:01,846
+For the encoder comparison the image projection and classifier
+begin with identical weights at each matched seed.
+
+27
+00:02:01,980 --> 00:02:07,375
+Both versions train those small components, while the expensive
+feature extraction is shared.
+
+28
+00:02:07,508 --> 00:02:10,759
+The optimiser is Adam with batches of sixty four.
+
+29
+00:02:11,026 --> 00:02:16,288
+Training stops after three epochs without a validation
+improvement, up to twenty epochs.
+
+30
+00:02:16,421 --> 00:02:18,965
+The reported means cover three seeds.
+
+31
+00:02:19,099 --> 00:02:25,032
+The confusion matrix uses the middle validation run, selected
+before test predictions are examined.
+
+32
+00:02:25,165 --> 00:02:28,732
+A majority classifier calls every pair informative.
+
+33
+00:02:28,999 --> 00:02:32,450
+It gets many decisions right because that class is common.
+
+34
+00:02:32,584 --> 00:02:38,789
+Its macro F one is only 0.402, because it never identifies the
+other class.
+
+35
+00:02:38,922 --> 00:02:43,169
+That is why accuracy alone does not explain the effect of either
+modality.
+
+36
+00:02:43,303 --> 00:02:49,352
+Text alone gives 0.773, and the image model gives 0.816.
+
+37
+00:02:49,619 --> 00:02:53,186
+The convolutional fusion gives 0.859.
+
+38
+00:02:53,319 --> 00:02:56,642
+The recurrent fusion gives 0.855.
+
+39
+00:02:56,775 --> 00:03:04,474
+These are held-out macro F one scores from exactly the same test
+examples, using the checkpoint selected for each run on
+validation.
+
+40
+00:03:04,608 --> 00:03:09,509
+Ofli and colleagues reported eighty four point four percent binary
+accuracy for fusion.
+
+41
+00:03:09,776 --> 00:03:14,370
+Here the comparable convolutional fusion reaches 87.5 percent.
+
+42
+00:03:14,504 --> 00:03:18,449
+Their model used pretrained word vectors and a different vision
+network.
+
+43
+00:03:18,582 --> 00:03:22,878
+The difference cannot be attributed to one architectural change in
+isolation.
+
+44
+00:03:23,012 --> 00:03:28,433
+Only seventy one affected-individual examples appear among more
+than six thousand training pairs.
+
+45
+00:03:28,700 --> 00:03:33,130
+The intervention weights each class by the inverse square root of
+its training count.
+
+46
+00:03:33,264 --> 00:03:38,659
+The fusion network, optimiser and maximum training budget stay the
+same for both losses.
+
+47
+00:03:38,792 --> 00:03:45,188
+With ordinary cross entropy the three runs classify 4, 1, and 2 of
+the nine affected individuals correctly.
+
+48
+00:03:45,455 --> 00:03:48,439
+With weighting the counts are 4, 2, and 3.
+
+49
+00:03:48,573 --> 00:03:53,220
+One additional correct case changes recall by more than eleven
+percentage points.
+
+50
+00:03:53,354 --> 00:03:57,201
+A false positive also changes precision and therefore F one.
+
+51
+00:03:57,334 --> 00:04:05,709
+Across all five categories the ordinary fusion reaches 0.709 macro
+F one and the weighted version reaches 0.724.
+
+52
+00:04:05,976 --> 00:04:12,376
+Weighting improves the mean F one for affected individuals, while
+infrastructure and rescue scores fall slightly.
+
+53
+00:04:12,510 --> 00:04:15,894
+The paired interval for the overall difference includes zero.
+
+54
+00:04:16,028 --> 00:04:22,851
+In one earthquake post, the caption describes material losses and
+the photograph shows broken glass outside a shop.
+
+55
+00:04:23,117 --> 00:04:28,802
+The text-only model misses it, but the image and fusion models
+correctly call the pair informative.
+
+56
+00:04:28,935 --> 00:04:35,722
+Inspecting the two separate predictions tells us which part of the
+pair already contained enough evidence for the correct
+classification.
+
+57
+00:04:35,855 --> 00:04:40,370
+It does not identify the internal feature that caused the fusion
+model to switch.
+
+58
+00:04:40,503 --> 00:04:46,321
+In the humanitarian example, the caption says that residents lack
+electricity and drinking water.
+
+59
+00:04:46,588 --> 00:04:49,638
+The picture shows people washing clothes in a river.
+
+60
+00:04:49,772 --> 00:04:52,329
+The reference is affected individuals.
+
+61
+00:04:52,463 --> 00:04:55,216
+Fusion predicts rescue or volunteering.
+
+62
+00:04:55,349 --> 00:05:00,935
+A photograph records objects or people at one moment, while a
+caption can name a different need.
+
+63
+00:05:01,069 --> 00:05:06,450
+Assigning a single category forces a choice between themes that a
+human reviewer could keep together.
+
+64
+00:05:06,584 --> 00:05:10,311
+Fusion can also reverse two correct individual predictions.
+
+65
+00:05:10,578 --> 00:05:16,324
+In a report about a hospital transferring patients, the picture
+shows a hangar and an empty stretcher.
+
+66
+00:05:16,457 --> 00:05:19,615
+Both individual models called the pair informative.
+
+67
+00:05:19,748 --> 00:05:21,669
+The fusion model missed it.
+
+68
+00:05:21,803 --> 00:05:25,988
+The report gives the counts behind these deliberately contrasting
+examples.
+
+69
+00:05:26,121 --> 00:05:30,613
+The extension asks whether practising with missing inputs improves
+robustness.
+
+70
+00:05:30,880 --> 00:05:33,864
+All models receive availability indicators.
+
+71
+00:05:33,998 --> 00:05:36,848
+A missing branch is zeroed after encoding.
+
+72
+00:05:36,982 --> 00:05:42,906
+The gate learns how strongly to weight each branch when both
+arrive and uses the available one when only one arrives.
+
+73
+00:05:43,040 --> 00:05:49,586
+Twenty percent of training pairs lose text and another twenty
+percent lose the image, with both never removed together.
+
+74
+00:05:49,853 --> 00:05:54,893
+At evaluation, a fixed hash of the image identifier selects the
+missing rows.
+
+75
+00:05:55,026 --> 00:05:58,784
+The twenty five percent set is nested in the fifty percent set.
+
+76
+00:05:58,918 --> 00:06:07,311
+At fifty percent missing images the ordinary gate falls to 0.793,
+while the dropout-trained gate reaches 0.816.
+
+77
+00:06:07,578 --> 00:06:12,915
+At fifty percent missing text they reach 0.831 and 0.827.
+
+78
+00:06:13,048 --> 00:06:20,120
+Averaged across all four incomplete conditions, the gain is
+smaller, and its paired uncertainty interval includes zero.
+
+79
+00:06:20,254 --> 00:06:23,985
+A simple reviewer rule can make the errors easier to interpret.
+
+80
+00:06:24,252 --> 00:06:30,345
+For each selected model and seed, set a threshold using the lower
+quartile of validation confidence.
+
+81
+00:06:30,479 --> 00:06:35,540
+Send test examples below it for review, and count the errors
+included in that queue.
+
+82
+00:06:35,674 --> 00:06:40,357
+The binary queue contains 62.7 percent of all binary mistakes.
+
+83
+00:06:40,624 --> 00:06:45,347
+The humanitarian queue contains 64.9 percent of its mistakes.
+
+84
+00:06:45,481 --> 00:06:48,532
+These averages measure what a reviewer could inspect.
+
+85
+00:06:48,665 --> 00:06:54,118
+A reviewer's own accuracy, response time and capacity would
+determine the practical benefit.
+
+86
+00:06:54,251 --> 00:06:57,009
+A softmax value is a model score.
+
+87
+00:06:57,276 --> 00:07:02,652
+Treating it as a probability of factual truth would require
+evidence the experiment cannot supply.
+
+88
+00:07:02,786 --> 00:07:09,662
+A displaced population, a new disaster or a change in the kinds of
+posts being shared could shift the queue substantially.
+
+89
+00:07:09,795 --> 00:07:13,731
+The released models reused a frozen feature cache computed
+locally.
+
+90
+00:07:13,998 --> 00:07:21,306
+Extracting the full image collection took about sixty seconds on
+the GPU and was estimated to use around 2.7 watt hours.
+
+91
+00:07:21,439 --> 00:07:26,976
+The ledger counts this once and retains the earlier experiments
+that used a different release population.
+
+92
+00:07:27,110 --> 00:07:31,339
+Energy follows elapsed time times an assumed active power
+envelope.
+
+93
+00:07:31,606 --> 00:07:37,059
+The central scenario uses two hundred grams of carbon dioxide
+equivalent per kilowatt hour.
+
+94
+00:07:37,193 --> 00:07:41,231
+Lower and upper assumptions change hardware use and carbon
+intensity.
+
+95
+00:07:41,364 --> 00:07:46,017
+These are operational estimates, separate from the manufacture of
+the equipment.
+
+96
+00:07:46,150 --> 00:07:51,625
+A larger dataset means more image decoding, more training batches
+and more predictions.
+
+97
+00:07:51,892 --> 00:07:56,713
+It need not mean ten copies of the same chart or ten model
+initialisations per run.
+
+98
+00:07:56,847 --> 00:08:01,908
+The report keeps these components separate and gives the
+assumptions behind each extrapolation.
+
+99
+00:08:02,042 --> 00:08:09,465
+The repository includes the six official split files, the derived
+features, selected weights and individual predictions.
+
+100
+00:08:09,732 --> 00:08:14,144
+A stored pair identifier is enough to replay one decision on a
+CPU.
+
+101
+00:08:14,277 --> 00:08:18,689
+The original photographs can be obtained separately from the
+dataset authors.
+
+102
+00:08:18,823 --> 00:08:23,858
+To check a confusion cell, use the validation selection file to
+find its seed.
+
+103
+00:08:24,125 --> 00:08:31,138
+Filter the prediction table by its reference and predicted labels,
+then match the image identifier back to the published split.
+
+104
+00:08:31,272 --> 00:08:34,679
+Each step uses files included in the local package.
+
+105
+00:08:34,812 --> 00:08:42,049
+Moodle lists Edwin Redhead, Ethan Louis Pierre Hocquellet, Ian
+Qichen Yin, and Eric Muxin Li in group seven.
+
+106
+00:08:42,316 --> 00:08:44,539
+Eric supplied the formal brief.
+
+107
+00:08:44,673 --> 00:08:48,609
+Individual contributions from the other members await
+confirmation.
+
+108
+00:08:48,742 --> 00:08:54,867
+OpenAI Codex implemented the experiments, analysed the results and
+drafted this synthetic narration.

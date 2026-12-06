@@ -1,0 +1,5 @@
+part,baseline,candidate,delta_f1,delta_carbon_kg,kg_per_point01,candidate_dominated,baseline_dominated
+A,image,concat_cnn,0.043163575001411436,0.00018585450618794708,4.305818185399835e-05,False,False
+A,concat_cnn,concat_lstm,-0.004160761445675787,0.0003098174126460788,,True,False
+B,concat_ce,concat_weighted,0.01557834716480011,-8.530993900118436e-05,-5.4761867930344714e-05,False,True
+C,gate,gate_dropout,-0.004911160717930629,0.00010763555640934576,,True,False

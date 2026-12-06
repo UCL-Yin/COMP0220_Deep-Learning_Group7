@@ -1,0 +1,97 @@
+{
+  "part": "C",
+  "model": "simple",
+  "seed": 1,
+  "classes": [
+    "not_informative",
+    "informative"
+  ],
+  "config": {
+    "embedding_dim": 128,
+    "max_tokens": 64,
+    "min_freq": 2,
+    "max_vocab": 20000,
+    "image_dim": 512,
+    "branch_dim": 96,
+    "head_hidden": 64,
+    "head_dropout": 0.2,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "max_epochs": 20,
+    "patience": 3,
+    "grad_clip": 5.0,
+    "train_drop_text": 0.2,
+    "train_drop_image": 0.2,
+    "C_selection": "equal mean of all five validation-condition macro-F1 scores",
+    "part": "C",
+    "model": "simple",
+    "seed": 1,
+    "classes": [
+      "not_informative",
+      "informative"
+    ],
+    "vocab_size": 6758,
+    "criterion": "cross-entropy",
+    "class_weights": [
+      1.0,
+      1.0
+    ]
+  },
+  "trainable_params": 989826,
+  "training_seconds": 5.650968500063755,
+  "best_epoch": 1,
+  "epochs_completed": 4,
+  "validation_macro_f1": 0.820699762508786,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3460821509361267,
+      "val_macro_f1": 0.820699762508786,
+      "val_by_condition": {
+        "complete": 0.8487795678522556,
+        "image25": 0.8146967479384571,
+        "image50": 0.7842925583300657,
+        "text25": 0.8342741488299878,
+        "text50": 0.8214557895931638
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.16661688685417175,
+      "val_macro_f1": 0.7993005225152825,
+      "val_by_condition": {
+        "complete": 0.8399299567185383,
+        "image25": 0.7773902745087979,
+        "image50": 0.735316863362182,
+        "text25": 0.8285465529353092,
+        "text50": 0.8153189650515854
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.06063244864344597,
+      "val_macro_f1": 0.8127254055785418,
+      "val_by_condition": {
+        "complete": 0.8376908443490562,
+        "image25": 0.80474180734856,
+        "image50": 0.7729928910093741,
+        "text25": 0.8308671733000232,
+        "text50": 0.8173343118856953
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.026354122906923294,
+      "val_macro_f1": 0.8040475720951361,
+      "val_by_condition": {
+        "complete": 0.8343087131012753,
+        "image25": 0.7869470037010788,
+        "image50": 0.759367173269581,
+        "text25": 0.8250083435309823,
+        "text50": 0.8146066268727634
+      }
+    }
+  ],
+  "checkpoint_sha256": "42abc5b2fd61f59fa48eeaa59c91ccc21c6f7da9f9a601d08e8867ea0ff45200"
+}

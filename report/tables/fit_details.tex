@@ -1,0 +1,14 @@
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Part & Model & Parameters & Fit time (s) & Median seed & Best epoch$^{*}$ \\ \midrule
+A & Majority & 0 & 0.002 & 0 & 0 \\
+A & TextCNN & 933,090 & 19.29 $\pm$ 12.73 & 2 & 1 \\
+A & Image & 56,802 & 7.84 $\pm$ 2.15 & 0 & 2 \\
+A & Fusion CNN & 989,698 & 14.64 $\pm$ 2.33 & 1 & 1 \\
+A & Fusion BiLSTM & 996,514 & 26.15 $\pm$ 7.56 & 0 & 3 \\
+B & TextCNN & 763,941 & 13.05 $\pm$ 2.34 & 1 & 4 \\
+B & Image & 56,997 & 4.62 $\pm$ 0.77 & 2 & 3 \\
+B & Fusion CE & 820,549 & 17.29 $\pm$ 3.28 & 0 & 5 \\
+B & Weighted fusion & 820,549 & 14.11 $\pm$ 3.49 & 1 & 3 \\
+\bottomrule
+\end{tabular}

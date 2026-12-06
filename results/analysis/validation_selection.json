@@ -1,0 +1,28 @@
+{
+  "selection": "Median validation macro-F1, breaking ties by seed. Part C averages the five validation conditions.",
+  "representatives": {
+    "A": {
+      "majority": 0,
+      "text_cnn": 2,
+      "image": 0,
+      "concat_cnn": 1,
+      "concat_lstm": 0
+    },
+    "B": {
+      "text_cnn": 1,
+      "image": 2,
+      "concat_ce": 0,
+      "concat_weighted": 1
+    },
+    "C": {
+      "simple": 1,
+      "gate": 2,
+      "gate_dropout": 1
+    }
+  },
+  "case_models": {
+    "A": "concat_cnn",
+    "B": "concat_weighted"
+  },
+  "case_policy": "A: fixed CNN fusion, compared with same-seed branches. Prefer three helps and three failures with different branch patterns. B: fusion loss selected by mean validation macro-F1. Prefer four distinct reference classes, starting with affected individuals. Stable image-ID hash breaks sampling ties."
+}

@@ -1,0 +1,89 @@
+{
+  "part": "A",
+  "model": "image",
+  "seed": 0,
+  "classes": [
+    "not_informative",
+    "informative"
+  ],
+  "config": {
+    "embedding_dim": 128,
+    "max_tokens": 64,
+    "min_freq": 2,
+    "max_vocab": 20000,
+    "image_dim": 512,
+    "branch_dim": 96,
+    "head_hidden": 64,
+    "head_dropout": 0.2,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "max_epochs": 20,
+    "patience": 3,
+    "grad_clip": 5.0,
+    "train_drop_text": 0.2,
+    "train_drop_image": 0.2,
+    "C_selection": "equal mean of all five validation-condition macro-F1 scores",
+    "part": "A",
+    "model": "image",
+    "seed": 0,
+    "classes": [
+      "not_informative",
+      "informative"
+    ],
+    "vocab_size": 6758,
+    "criterion": "cross-entropy",
+    "class_weights": [
+      1.0,
+      1.0
+    ]
+  },
+  "trainable_params": 56802,
+  "training_seconds": 5.423514400026761,
+  "best_epoch": 2,
+  "epochs_completed": 5,
+  "validation_macro_f1": 0.8100276843611229,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4135845899581909,
+      "val_macro_f1": 0.8054421768707483,
+      "val_by_condition": {
+        "complete": 0.8054421768707483
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.32951560616493225,
+      "val_macro_f1": 0.8100276843611229,
+      "val_by_condition": {
+        "complete": 0.8100276843611229
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2896794378757477,
+      "val_macro_f1": 0.7956836235163718,
+      "val_by_condition": {
+        "complete": 0.7956836235163718
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2561819851398468,
+      "val_macro_f1": 0.8083898771016669,
+      "val_by_condition": {
+        "complete": 0.8083898771016669
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.21769465506076813,
+      "val_macro_f1": 0.7953985523879479,
+      "val_by_condition": {
+        "complete": 0.7953985523879479
+      }
+    }
+  ],
+  "checkpoint_sha256": "210f0b7e36cd2bc37de80526d2e6d81109f59834f0f5bc216abaca1d70b33b13"
+}

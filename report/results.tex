@@ -1,0 +1,54 @@
+\section{Informativeness on 1,534 held-out pairs}
+\begin{center}
+{\small\setlength{\tabcolsep}{4pt}\input{tables/a_scores}}
+\end{center}
+\noindent Test metrics are means $\pm$ sample SD over three independently fitted seeds. The positive class for precision and recall is informative. Of the 1,534 reference pairs, 1,030 are informative and 504 are non-informative. Always predicting informative correctly labels roughly two thirds of the pairs and misses every non-informative post.
+
+CNN fusion raises macro-$F_1$ from 0.816 with the stronger individual modality (image) to 0.859. Its paired gain is 0.043, with a 95\% percentile interval of $[0.028,0.059]$. Against text alone, the gain is 0.086 $[0.067,0.106]$. The intervals resample test tweets 2,000 times, carry all their predictions together and average the paired difference over the three fitted seeds.
+
+Replacing the CNN with a BiLSTM produces slightly higher informative recall (0.912 versus 0.907) and lower precision (0.900 versus 0.908). Its macro-$F_1$ difference is $-0.004$ $[-0.014,0.007]$. The observed encoder ranking is much less certain than the gain from including both inputs.
+
+\begin{center}
+\includegraphics[width=.65\linewidth]{figures/confusion_A.pdf}
+\end{center}
+\noindent Rows are references and columns are predictions. Cell counts are shaded by their row fraction. Titles identify the median-validation seeds.
+
+\clearpage
+\section{Humanitarian classification on 955 pairs}
+\begin{center}
+{\small\setlength{\tabcolsep}{5pt}\input{tables/b_scores}}
+\end{center}
+Weighted fusion led validation (0.671 versus 0.647 for ordinary fusion) and reached 0.724 macro-$F_1$ on test. Its difference from the same architecture trained with ordinary CE was $+0.016$, with a paired 95\% interval of $[-0.036,0.063]$. The interval includes appreciable changes in either direction. Weighted $F_1$ and accuracy moved by just 0.004 each because the largest class alone contributes 504 of the 955 pairs.
+
+\subsection{Which classes changed?}
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\input{tables/b_perclass}}
+\end{center}
+\noindent Class scores are means across seeds. P is precision and R is recall. CE and Wt denote ordinary and weighted fusion. People denotes affected individuals, Infra. denotes damage to infrastructure and utilities, and Rescue includes volunteering and donations.
+
+Weighting raises affected-individual $F_1$ from 0.348 to 0.432. Infrastructure recall improves from 0.761 to 0.786, but its precision falls from 0.842 to 0.786. Rescue recall also falls. Common non-humanitarian posts improve slightly on both precision and recall. The small macro-gain combines different directions of change.
+
+\subsection{Nine affected-individual examples}
+\begin{center}
+{\small\setlength{\tabcolsep}{4pt}\input{tables/b_rare}}
+\end{center}
+\noindent Cells give the number correctly classified out of nine and the class $F_1$ in parentheses. Changing one true positive moves recall by $1/9$, or 11.1 percentage points. The three seeds evaluate the same nine posts. They cannot turn this sample into 27 independent observations.
+
+\clearpage
+\section{Comparison with the published baselines}
+\begin{center}
+{\small\setlength{\tabcolsep}{4pt}\input{tables/published}}
+\end{center}
+\noindent Published accuracy and our mean accuracy are percentages. $\Delta$ is our accuracy minus the published value in percentage points. Both fusion comparisons use ordinary cross-entropy~\cite{ofli2020}.
+
+Our fusion accuracy exceeds the published score by 3.1 and 3.9 points. The text model trails by 0.6 and 3.3 points. Ofli et al. use pretrained word vectors and VGG16. Our model learns its embeddings from the task's training vocabulary and uses frozen ResNet18 features. Several design choices differ, and the published aggregate scores provide no paired predictions.
+
+\subsection{Cost and checkpoint selection}
+\begin{center}
+{\small\setlength{\tabcolsep}{5pt}\input{tables/fit_details}}
+\end{center}
+\noindent Counts exclude the frozen ResNet18. Time includes validation and writing the checkpoint. $^{*}$Epoch refers to the median-validation seed. The majority classifier requires only a frequency count.
+
+The binary BiLSTM adds 6,816 parameters and takes 26.15 seconds per fit versus 14.64 for CNN fusion. The CNN also has the higher validation mean (0.849 versus 0.848). Both five-class losses use 820,549 trainable parameters. Different stopping epochs affect their times.
+
+\paragraph{Image reuse.} Requiring unseen test image bytes leaves 1,505 A and 945 B pairs. CNN fusion changes from 0.8588 to 0.8564 macro-$F_1$ (A) and weighted fusion from 0.7243 to 0.7236 (B). This check does not detect near-duplicates.

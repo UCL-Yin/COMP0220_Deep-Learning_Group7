@@ -1,0 +1,15 @@
+\section{C1. When an input is unavailable}
+\textbf{Hypothesis.} With a fixed gate architecture, training with whole-modality dropout improves the mean test macro-$F_1$ over the four incomplete-input conditions. During training each pair has probability 0.20 of losing text and 0.20 of losing its image. These events are mutually exclusive. The remaining 60\% of pairs keep both representations~\cite{neverova2016}.
+
+\textbf{Controls.} Simple fusion concatenates the text and image vectors. The gate learns a separate text weight for each of the 96 features with a sigmoid and assigns the complementary weight to the image. When only one input remains, the gate passes it through. In every condition, missing vectors are zeroed and two availability bits reach the classifier. The ordinary gate has the same dimensions and uses complete training pairs. All methods share the same data, seed sets and stopping rule. The checkpoint metric gives equal weight to all five validation conditions.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{5pt}\input{tables/c_scores}}
+\end{center}
+\noindent Each cell is macro-$F_1$ on all 1,534 test pairs, averaged over three seeds. In each removal condition, 384 or 767 pairs lose the indicated input. The 25\% subset is nested in the 50\% subset. Hashing split name and image identifier fixes the same pairs across models and across image/text removal for each rate.
+
+\textbf{Ablation.} The dropout gate's average over the four incomplete conditions is 0.8316, versus 0.8243 for the ordinary gate and 0.8249 for simple fusion. The primary dropout--gate difference is $+0.0073$ (paired 95\% interval $[-0.0032,0.0172]$). The direction matches the hypothesis but its interval includes zero. Relative to the simple baseline the gain is $+0.0067$ $[-0.0039,0.0161]$.
+
+The clearest benefit arises with half the images missing. Dropout improves the ordinary gate by 0.0237 $[0.0091,0.0378]$ across all pairs. Among the 767 posts that actually lose their image, macro-$F_1$ increases from 0.732 to 0.777. With half the text missing the overall difference is $-0.0045$ $[-0.0159,0.0062]$. With complete inputs it is $-0.0049$ $[-0.0150,0.0050]$. Training without one modality appears most helpful when the surviving branch is the weaker text encoder.
+
+\noindent The masks simulate random input loss. Real missingness can depend on the event, bandwidth, platform moderation or content. A fixed realisation supports a paired comparison but does not estimate sensitivity to a new mask pattern or an unseen disaster.

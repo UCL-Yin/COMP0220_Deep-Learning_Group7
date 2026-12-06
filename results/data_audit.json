@@ -1,0 +1,278 @@
+{
+  "source_tsvs": "https://raw.githubusercontent.com/firojalam/multimodal_social_media/8862149a36f485f980cfd6ac719cba65e296647c/data/task_data/",
+  "agreed_images": 12708,
+  "exact_distinct_images": 12563,
+  "features": [
+    12708,
+    512
+  ],
+  "splits": [
+    "train",
+    "dev",
+    "test"
+  ],
+  "tasks": {
+    "binary": {
+      "splits": {
+        "train": {
+          "pairs": 9601,
+          "unique_tweets": 8293,
+          "unique_image_ids": 9601,
+          "unique_image_sha256": 9516,
+          "rows_with_image_from_earlier_split": 0,
+          "class_counts": {
+            "not_informative": 3256,
+            "informative": 6345
+          },
+          "raw_label_counts": {
+            "informative": 6345,
+            "not_informative": 3256
+          },
+          "events": {
+            "california_wildfires": 863,
+            "hurricane_harvey": 2351,
+            "hurricane_irma": 2116,
+            "hurricane_maria": 2374,
+            "iraq_iran_earthquake": 384,
+            "mexico_earthquake": 839,
+            "srilanka_floods": 674
+          },
+          "truncated_text_pairs": 0,
+          "unknown_token_fraction_among_retained_tokens": 0.050141499165517744
+        },
+        "dev": {
+          "pairs": 1573,
+          "unique_tweets": 1573,
+          "unique_image_ids": 1573,
+          "unique_image_sha256": 1568,
+          "rows_with_image_from_earlier_split": 29,
+          "class_counts": {
+            "not_informative": 517,
+            "informative": 1056
+          },
+          "raw_label_counts": {
+            "informative": 1056,
+            "not_informative": 517
+          },
+          "events": {
+            "california_wildfires": 153,
+            "hurricane_harvey": 413,
+            "hurricane_irma": 342,
+            "hurricane_maria": 368,
+            "iraq_iran_earthquake": 58,
+            "mexico_earthquake": 148,
+            "srilanka_floods": 91
+          },
+          "truncated_text_pairs": 0,
+          "unknown_token_fraction_among_retained_tokens": 0.09512325830653805
+        },
+        "test": {
+          "pairs": 1534,
+          "unique_tweets": 1534,
+          "unique_image_ids": 1534,
+          "unique_image_sha256": 1531,
+          "rows_with_image_from_earlier_split": 29,
+          "class_counts": {
+            "not_informative": 504,
+            "informative": 1030
+          },
+          "raw_label_counts": {
+            "informative": 1030,
+            "not_informative": 504
+          },
+          "events": {
+            "california_wildfires": 179,
+            "hurricane_harvey": 393,
+            "hurricane_irma": 324,
+            "hurricane_maria": 359,
+            "iraq_iran_earthquake": 58,
+            "mexico_earthquake": 127,
+            "srilanka_floods": 94
+          },
+          "truncated_text_pairs": 0,
+          "unknown_token_fraction_among_retained_tokens": 0.09855152181884855
+        }
+      },
+      "intersections": {
+        "train_dev": {
+          "tweet_id": 0,
+          "image_id": 0,
+          "image_sha256": 26
+        },
+        "train_test": {
+          "tweet_id": 0,
+          "image_id": 0,
+          "image_sha256": 25
+        },
+        "dev_test": {
+          "tweet_id": 0,
+          "image_id": 0,
+          "image_sha256": 3
+        }
+      },
+      "train_vocabulary_size": 6758
+    },
+    "five": {
+      "splits": {
+        "train": {
+          "pairs": 6126,
+          "unique_tweets": 5263,
+          "unique_image_ids": 6126,
+          "unique_image_sha256": 6079,
+          "rows_with_image_from_earlier_split": 0,
+          "class_counts": {
+            "affected_individuals": 71,
+            "infrastructure_and_utility_damage": 612,
+            "rescue_volunteering_or_donation_effort": 912,
+            "other_relevant_information": 1279,
+            "not_humanitarian": 3252
+          },
+          "raw_label_counts": {
+            "affected_individuals": 47,
+            "infrastructure_and_utility_damage": 595,
+            "injured_or_dead_people": 22,
+            "missing_or_found_people": 2,
+            "not_humanitarian": 3252,
+            "other_relevant_information": 1279,
+            "rescue_volunteering_or_donation_effort": 912,
+            "vehicle_damage": 17
+          },
+          "events": {
+            "california_wildfires": 362,
+            "hurricane_harvey": 1483,
+            "hurricane_irma": 1392,
+            "hurricane_maria": 1724,
+            "iraq_iran_earthquake": 175,
+            "mexico_earthquake": 428,
+            "srilanka_floods": 562
+          },
+          "truncated_text_pairs": 0,
+          "unknown_token_fraction_among_retained_tokens": 0.06504978583745898
+        },
+        "dev": {
+          "pairs": 998,
+          "unique_tweets": 998,
+          "unique_image_ids": 998,
+          "unique_image_sha256": 996,
+          "rows_with_image_from_earlier_split": 12,
+          "class_counts": {
+            "affected_individuals": 9,
+            "infrastructure_and_utility_damage": 80,
+            "rescue_volunteering_or_donation_effort": 149,
+            "other_relevant_information": 239,
+            "not_humanitarian": 521
+          },
+          "raw_label_counts": {
+            "affected_individuals": 8,
+            "infrastructure_and_utility_damage": 78,
+            "injured_or_dead_people": 1,
+            "not_humanitarian": 521,
+            "other_relevant_information": 239,
+            "rescue_volunteering_or_donation_effort": 149,
+            "vehicle_damage": 2
+          },
+          "events": {
+            "california_wildfires": 71,
+            "hurricane_harvey": 223,
+            "hurricane_irma": 241,
+            "hurricane_maria": 272,
+            "iraq_iran_earthquake": 29,
+            "mexico_earthquake": 78,
+            "srilanka_floods": 84
+          },
+          "truncated_text_pairs": 0,
+          "unknown_token_fraction_among_retained_tokens": 0.12837649679754942
+        },
+        "test": {
+          "pairs": 955,
+          "unique_tweets": 955,
+          "unique_image_ids": 955,
+          "unique_image_sha256": 953,
+          "rows_with_image_from_earlier_split": 10,
+          "class_counts": {
+            "affected_individuals": 9,
+            "infrastructure_and_utility_damage": 81,
+            "rescue_volunteering_or_donation_effort": 126,
+            "other_relevant_information": 235,
+            "not_humanitarian": 504
+          },
+          "raw_label_counts": {
+            "affected_individuals": 7,
+            "infrastructure_and_utility_damage": 78,
+            "injured_or_dead_people": 2,
+            "not_humanitarian": 504,
+            "other_relevant_information": 235,
+            "rescue_volunteering_or_donation_effort": 126,
+            "vehicle_damage": 3
+          },
+          "events": {
+            "california_wildfires": 78,
+            "hurricane_harvey": 248,
+            "hurricane_irma": 215,
+            "hurricane_maria": 232,
+            "iraq_iran_earthquake": 23,
+            "mexico_earthquake": 79,
+            "srilanka_floods": 80
+          },
+          "truncated_text_pairs": 0,
+          "unknown_token_fraction_among_retained_tokens": 0.1293947082276187
+        }
+      },
+      "intersections": {
+        "train_dev": {
+          "tweet_id": 0,
+          "image_id": 0,
+          "image_sha256": 11
+        },
+        "train_test": {
+          "tweet_id": 0,
+          "image_id": 0,
+          "image_sha256": 6
+        },
+        "dev_test": {
+          "tweet_id": 0,
+          "image_id": 0,
+          "image_sha256": 4
+        }
+      },
+      "train_vocabulary_size": 5435
+    }
+  },
+  "cross_task_image_ids": {
+    "train": {
+      "train": 4758,
+      "dev": 718,
+      "test": 664
+    },
+    "dev": {
+      "train": 699,
+      "dev": 145,
+      "test": 142
+    },
+    "test": {
+      "train": 669,
+      "dev": 135,
+      "test": 149
+    }
+  },
+  "raw_feature_spot_check": {
+    "reference": "packaged CUDA-derived vectors",
+    "replay_device": "CPU",
+    "sample_rule": "first, middle, last image ID",
+    "image_ids": [
+      "869918891664977921_0",
+      "910149666515423233_0",
+      "932027639589507072_0"
+    ],
+    "max_absolute_difference": [
+      0.0012521743774414062,
+      0.0010628700256347656,
+      0.0013713836669921875
+    ],
+    "cosine_similarity": [
+      1.0,
+      1.0,
+      0.9999998807907104
+    ]
+  }
+}

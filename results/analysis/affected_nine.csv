@@ -1,0 +1,13 @@
+part,model,seed,split,condition,label,correct,support,precision,recall,f1
+B,text_cnn,0,test,complete,affected_individuals,0,9,0.0,0.0,0.0
+B,text_cnn,1,test,complete,affected_individuals,0,9,0.0,0.0,0.0
+B,text_cnn,2,test,complete,affected_individuals,2,9,0.6666666666666666,0.2222222222222222,0.3333333333333333
+B,image,0,test,complete,affected_individuals,0,9,0.0,0.0,0.0
+B,image,1,test,complete,affected_individuals,3,9,0.42857142857142855,0.3333333333333333,0.375
+B,image,2,test,complete,affected_individuals,3,9,0.6,0.3333333333333333,0.42857142857142855
+B,concat_ce,0,test,complete,affected_individuals,4,9,1.0,0.4444444444444444,0.6153846153846154
+B,concat_ce,1,test,complete,affected_individuals,1,9,0.2,0.1111111111111111,0.14285714285714285
+B,concat_ce,2,test,complete,affected_individuals,2,9,0.4,0.2222222222222222,0.2857142857142857
+B,concat_weighted,0,test,complete,affected_individuals,4,9,0.6666666666666666,0.4444444444444444,0.5333333333333333
+B,concat_weighted,1,test,complete,affected_individuals,2,9,0.6666666666666666,0.2222222222222222,0.3333333333333333
+B,concat_weighted,2,test,complete,affected_individuals,3,9,0.6,0.3333333333333333,0.42857142857142855

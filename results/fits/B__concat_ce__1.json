@@ -1,0 +1,106 @@
+{
+  "part": "B",
+  "model": "concat_ce",
+  "seed": 1,
+  "classes": [
+    "affected_individuals",
+    "infrastructure_and_utility_damage",
+    "rescue_volunteering_or_donation_effort",
+    "other_relevant_information",
+    "not_humanitarian"
+  ],
+  "config": {
+    "embedding_dim": 128,
+    "max_tokens": 64,
+    "min_freq": 2,
+    "max_vocab": 20000,
+    "image_dim": 512,
+    "branch_dim": 96,
+    "head_hidden": 64,
+    "head_dropout": 0.2,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "max_epochs": 20,
+    "patience": 3,
+    "grad_clip": 5.0,
+    "train_drop_text": 0.2,
+    "train_drop_image": 0.2,
+    "C_selection": "equal mean of all five validation-condition macro-F1 scores",
+    "part": "B",
+    "model": "concat_ce",
+    "seed": 1,
+    "classes": [
+      "affected_individuals",
+      "infrastructure_and_utility_damage",
+      "rescue_volunteering_or_donation_effort",
+      "other_relevant_information",
+      "not_humanitarian"
+    ],
+    "vocab_size": 5435,
+    "criterion": "cross-entropy",
+    "class_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "trainable_params": 820549,
+  "training_seconds": 13.691696900059469,
+  "best_epoch": 3,
+  "epochs_completed": 6,
+  "validation_macro_f1": 0.6318356834095742,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6718249320983887,
+      "val_macro_f1": 0.6236524032938708,
+      "val_by_condition": {
+        "complete": 0.6236524032938708
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.27849963307380676,
+      "val_macro_f1": 0.621027669081714,
+      "val_by_condition": {
+        "complete": 0.621027669081714
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.09703820943832397,
+      "val_macro_f1": 0.6318356834095742,
+      "val_by_condition": {
+        "complete": 0.6318356834095742
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.028027566149830818,
+      "val_macro_f1": 0.6269529232385496,
+      "val_by_condition": {
+        "complete": 0.6269529232385496
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.007903523743152618,
+      "val_macro_f1": 0.6280634315330589,
+      "val_by_condition": {
+        "complete": 0.6280634315330589
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.002850232645869255,
+      "val_macro_f1": 0.6309800433274327,
+      "val_by_condition": {
+        "complete": 0.6309800433274327
+      }
+    }
+  ],
+  "checkpoint_sha256": "cb8b8d9a3ead08fa8785569af6f9b6bba29429abdbb3bc8d32f4c5bb4c7ba97f"
+}

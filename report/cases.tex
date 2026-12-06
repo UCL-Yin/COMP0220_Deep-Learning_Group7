@@ -1,0 +1,35 @@
+\section{Six binary decisions in context}
+We inspected paired captions and photographs for the median-validation CNN fusion checkpoint (seed 1) and its same-seed unimodal comparators. We chose three helps and three failures, preferring varied unimodal decisions and events, then breaking ties by image-ID hash. The short hashes link to the archived predictions.
+
+\subsection{Where fusion helped}
+\paragraph{Maria, \texttt{01e481a95a}.} The caption links to commentary about Puerto Rico, colonialism and hurricanes. A painted wall depicts two people sitting together. It gives no location-specific evidence of current storm conditions. Both single-modality classifiers predicted informative. Fusion recovered the non-informative reference label.
+
+\paragraph{Iraq--Iran earthquake, \texttt{012d131b4e}.} A short caption attributes a damage report to a journalist. The image shows a shopfront strewn with broken glass and an overturned stool. The text classifier missed the informative label. The image and fusion models recovered it, consistent with the visible physical damage.
+
+\paragraph{Harvey, \texttt{07cf47bcb7}.} A fan reacts to a television storyline involving a character called Harvey. The attached reaction image shows someone holding a dog. The text model correctly rejected the post as non-informative and fusion agreed, while the image model flagged it. The shared name explains why this off-topic post is a useful test.
+
+\subsection{Where fusion failed}
+\paragraph{Maria, \texttt{03a8d89b35}.} The caption reports that hospitals will receive evacuated patients. Empty stretchers are parked in an aircraft hangar. Each unimodal model predicted the informative reference label, but fusion missed it. The picture contains no visible patient, although the caption explicitly describes the transfer.
+
+\paragraph{Mexico earthquake, \texttt{045365ea68}.} An appeal asks readers to keep Mexico in mind. The flag-colour graphic expresses sympathy. The image model correctly classified the post as non-informative. Text and fusion predicted informative. The event is named clearly, but the post gives no situational update.
+
+\paragraph{Irma, \texttt{02a0648f84}.} A legislative speech discusses a proposed tax break for citrus growers. The screenshot shows a speaker at a lectern and a hurricane caption. Text alone identified the informative policy proposal. Image and fusion assigned non-informative. The specific policy detail appears in the caption.
+
+\noindent On all 1,534 pairs, fusion was correct when at least one unimodal decision failed in 308 cases. It failed when at least one unimodal decision was correct in 121. Fusion corrected two wrong decisions 14 times and overturned two correct ones 28 times.
+
+\clearpage
+\section{Four humanitarian errors}
+Weighted fusion led mean validation macro-$F_1$. From its median seed (1), we sampled four errors from distinct reference categories, preferring different events. References are agreed labels.
+
+\paragraph{Maria, \texttt{0519d0932f}.} The caption reports widespread loss of power and drinking water. A person handles clothing in shallow water beside containers. The reference is affected individuals. Weighted fusion and image alone chose rescue, whereas text chose other relevant information. The picture shows a person coping with deprivation but supplies little evidence of an organised relief effort.
+
+\paragraph{Irma, \texttt{09251be299}.} Residents are reported to be returning to assess damage. High-visibility workers walk through large quantities of building debris. Image alone identified the infrastructure-damage reference. Fusion assigned rescue. The scene contains both damage and workers, so the presence of people does not settle the category.
+
+\paragraph{Mexico earthquake, \texttt{19091f94e6}.} The caption describes a dog freed from rubble. A person lifts the dog above a crowd. Text matched the rescue reference. Image and fusion predicted non-humanitarian. A picture of a dog in someone's arms can be ordinary without the caption's account of its recovery.
+
+\paragraph{Iraq--Iran earthquake, \texttt{1e74922705}.} A caption discusses whether two regional earthquakes were related. The graphic depicts a seismograph trace. The reference is other relevant information. Fusion and image predicted non-humanitarian and text predicted affected individuals. The post offers a scientific claim without showing casualties or visible damage.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{5pt}\input{tables/b_fusion_confusions}}
+\end{center}
+\noindent The first five columns show ordinary fusion (seed 0), the last five weighted fusion (seed 1). Predicted classes in each block are people, infrastructure, rescue, other and non-humanitarian. Each row gives counts for one reference class.

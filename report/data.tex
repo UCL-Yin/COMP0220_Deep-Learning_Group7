@@ -1,0 +1,55 @@
+\section{What enters each decision}
+CrisisMMD pairs tweets with photographs collected during seven disasters in 2017~\cite{alam2018}. A training example is one caption paired with one attached image. A tweet with three annotated images can contribute three decisions with the same caption. We use the original authors' agreed-label files, which retain pairs for which the text and image annotations match. This makes it possible to compare a caption-only and an image-only system against a single reference label. It also selects posts on which the modalities supported the same annotation. Accuracy on these posts has limited scope when a photograph and caption suggest different actions~\cite{ofli2020}.
+
+\subsection{Reference labels and support}
+Part A asks whether a pair is informative for the disaster. Part B distinguishes four categories of humanitarian information and a fifth category for non-humanitarian material. The author tables preserve detailed categories in their joint label column. Following the published aggregation~\cite{ofli2020}, we merge injured/dead people and missing/found people into affected individuals, and vehicle damage into infrastructure/utility damage. After this mapping, the joint label equals each supplied modality label on every row. We retain the original label alongside the five-way target for auditing.
+
+\begin{table}[h]
+\caption{Tweet--image pairs in the official agreed partitions. The unit is a pair, and the denominators differ between tasks. Development denotes the released validation split.}
+\label{tab:agreed-counts}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Task and reference class & Train & Development & Test\\
+\midrule
+A, informative & 6,345 & 1,056 & 1,030\\
+A, not informative & 3,256 & 517 & 504\\
+\textbf{A, all pairs} & \textbf{9,601} & \textbf{1,573} & \textbf{1,534}\\
+\midrule
+B, affected individuals & 71 & 9 & 9\\
+B, infrastructure and utility damage & 612 & 80 & 81\\
+B, rescue, volunteering or donation effort & 912 & 149 & 126\\
+B, other relevant information & 1,279 & 239 & 235\\
+B, not humanitarian & 3,252 & 521 & 504\\
+\textbf{B, all pairs} & \textbf{6,126} & \textbf{998} & \textbf{955}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only 71 of 6,126 Part B training pairs describe affected people (1.16\%). The test set contains nine such cases, so correcting one missed case moves class recall by 11.1 percentage points. Predicting the non-humanitarian category on every test pair would correctly classify 504 of 955 (52.8\%). We therefore report each class's support and errors alongside aggregate performance. Reports of casualties, evacuation or missing people can matter even when this class barely affects total accuracy.
+
+\clearpage
+\subsection{Split integrity and representation}
+All seven events occur in every partition. The three hurricanes (Harvey, Irma and Maria) contribute 1,076 of 1,534 Part A test pairs (70.1\%) and 695 of 955 Part B test pairs (72.8\%). The Iraq--Iran earthquake contributes 58 and 23, respectively. These splits therefore measure performance on new posts drawn from events already represented during training. They provide limited evidence about transfer to a previously unseen disaster.
+
+\begin{table}[h]
+\caption{Integrity checks by task. The first two rows count distinct IDs shared across the named partitions. The last row counts test pairs whose original image bytes occur in either preceding partition, using the publisher's SHA-256 digests.}
+\label{tab:integrity}
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Check & A & B\\
+\midrule
+Train--test tweet IDs in common & 0 & 0\\
+Train--test image IDs in common & 0 & 0\\
+Distinct image hashes in both train and test & 25 & 6\\
+Test pairs with a photograph seen in train or development & 29 & 10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Within each task, tweet IDs and image IDs are disjoint across all three splits. Photographs can reappear under different identifiers, as Table~\ref{tab:integrity} shows. We preserve the official partitions for comparability. The two tasks also assign some of the same pairs to different splits. For example, 669 Part A test image IDs appear in Part B training. Each task therefore fits its own supervised parameters and vocabulary. The reusable image encoder is fixed before either task sees a CrisisMMD label.
+
+\paragraph{Caption inputs.} We normalise Unicode and HTML entities, replace links and account handles with dedicated tokens, retain words inside hashtags, and split camel-case hashtags before case folding. Training words must occur twice to enter the vocabulary. Ordering by frequency and then alphabetically makes indexing reproducible. The resulting vocabularies contain 6,758 tokens for A and 5,435 for B, including padding and unknown-word tokens. Sequences have 64 positions. Every released sequence fits. Unknown words represent 9.86\% of retained A test tokens and 12.94\% of B test tokens. A caption may therefore contain a useful location or organisation name that the model can only represent as unknown.
+
+\paragraph{Image inputs.} We convert images to RGB, resize the shorter edge to 256 pixels, crop the central $224\times224$ square and apply torchvision's ImageNet channel normalisation. With the ResNet18 classifier removed, global average pooling supplies 512 floating-point values per image~\cite{he2016}. The cache aligns 12,708 image IDs by key. Fixed features let all model variants use the same visual representation and avoid repeating image decoding and feature extraction for each seed. Centre cropping can remove peripheral damage or signage, and global pooling loses its location within the scene.

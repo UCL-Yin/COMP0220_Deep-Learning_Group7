@@ -1,0 +1,120 @@
+{
+  "part": "A",
+  "model": "majority",
+  "seed": 0,
+  "classes": [
+    "not_informative",
+    "informative"
+  ],
+  "config": {
+    "embedding_dim": 128,
+    "max_tokens": 64,
+    "min_freq": 2,
+    "max_vocab": 20000,
+    "image_dim": 512,
+    "branch_dim": 96,
+    "head_hidden": 64,
+    "head_dropout": 0.2,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "max_epochs": 20,
+    "patience": 3,
+    "grad_clip": 5.0,
+    "train_drop_text": 0.2,
+    "train_drop_image": 0.2,
+    "C_selection": "equal mean of all five validation-condition macro-F1 scores",
+    "part": "A",
+    "model": "majority",
+    "seed": 0,
+    "classes": [
+      "not_informative",
+      "informative"
+    ],
+    "vocab_size": 6758,
+    "criterion": "majority class of training labels",
+    "class_weights": [
+      1.0,
+      1.0
+    ]
+  },
+  "trainable_params": 0,
+  "training_seconds": 0.0015022000297904015,
+  "best_epoch": 0,
+  "epochs_completed": 0,
+  "validation_macro_f1": 0.401673640167364,
+  "history": [],
+  "training_class_prior": [
+    0.33913135528564453,
+    0.6608686447143555
+  ],
+  "scores": {
+    "dev": {
+      "complete": {
+        "macro_f1": 0.401673640167364,
+        "weighted_f1": 0.5393100623226146,
+        "accuracy": 0.6713286713286714,
+        "confusion": [
+          [
+            0,
+            517
+          ],
+          [
+            0,
+            1056
+          ]
+        ],
+        "per_class": {
+          "not_informative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 517,
+            "correct": 0
+          },
+          "informative": {
+            "precision": 0.6713286713286714,
+            "recall": 1.0,
+            "f1": 0.803347280334728,
+            "support": 1056,
+            "correct": 1056
+          }
+        }
+      }
+    },
+    "test": {
+      "complete": {
+        "macro_f1": 0.4017160686427457,
+        "weighted_f1": 0.5394622564563599,
+        "accuracy": 0.6714471968709257,
+        "confusion": [
+          [
+            0,
+            504
+          ],
+          [
+            0,
+            1030
+          ]
+        ],
+        "per_class": {
+          "not_informative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 504,
+            "correct": 0
+          },
+          "informative": {
+            "precision": 0.6714471968709257,
+            "recall": 1.0,
+            "f1": 0.8034321372854915,
+            "support": 1030,
+            "correct": 1030
+          }
+        }
+      }
+    }
+  },
+  "predictions_sha256": "5fc476048649292fb9351ec7bf50973c8eb3b779cb01ed101ecd3e2b1b6da8b6"
+}

@@ -1,0 +1,131 @@
+{
+  "selection_rule": "Median validation macro-F1; seed breaks ties. Family chosen by mean validation macro-F1.",
+  "validation_definition": {
+    "A": "complete",
+    "B": "complete",
+    "C": "equal mean of all five validation-condition macro-F1 scores"
+  },
+  "parts": {
+    "A": {
+      "selected_model": "concat_cnn",
+      "models": {
+        "majority": {
+          "median_seed": 0,
+          "mean_validation_macro_f1": 0.401673640167364,
+          "seeds": [
+            0
+          ]
+        },
+        "text_cnn": {
+          "median_seed": 2,
+          "mean_validation_macro_f1": 0.7509642070916902,
+          "seeds": [
+            0,
+            2,
+            1
+          ]
+        },
+        "image": {
+          "median_seed": 0,
+          "mean_validation_macro_f1": 0.8097413893716222,
+          "seeds": [
+            1,
+            0,
+            2
+          ]
+        },
+        "concat_cnn": {
+          "median_seed": 1,
+          "mean_validation_macro_f1": 0.8490589252567355,
+          "seeds": [
+            2,
+            1,
+            0
+          ]
+        },
+        "concat_lstm": {
+          "median_seed": 0,
+          "mean_validation_macro_f1": 0.8476561110478666,
+          "seeds": [
+            2,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "B": {
+      "selected_model": "concat_weighted",
+      "models": {
+        "text_cnn": {
+          "median_seed": 1,
+          "mean_validation_macro_f1": 0.49098743162492964,
+          "seeds": [
+            0,
+            1,
+            2
+          ]
+        },
+        "image": {
+          "median_seed": 2,
+          "mean_validation_macro_f1": 0.5908271891879237,
+          "seeds": [
+            0,
+            2,
+            1
+          ]
+        },
+        "concat_ce": {
+          "median_seed": 0,
+          "mean_validation_macro_f1": 0.6466344414045584,
+          "seeds": [
+            1,
+            0,
+            2
+          ]
+        },
+        "concat_weighted": {
+          "median_seed": 1,
+          "mean_validation_macro_f1": 0.6710451320321263,
+          "seeds": [
+            2,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "C": {
+      "selected_model": "gate_dropout",
+      "models": {
+        "simple": {
+          "median_seed": 1,
+          "mean_validation_macro_f1": 0.8217979320586216,
+          "seeds": [
+            2,
+            1,
+            0
+          ]
+        },
+        "gate": {
+          "median_seed": 2,
+          "mean_validation_macro_f1": 0.8206868580734926,
+          "seeds": [
+            0,
+            2,
+            1
+          ]
+        },
+        "gate_dropout": {
+          "median_seed": 1,
+          "mean_validation_macro_f1": 0.8281035980439512,
+          "seeds": [
+            2,
+            1,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+\section{What would reach a human reviewer?}
+An incident room with a limited review budget might prioritise uncertain posts. A model's maximum softmax output is available for every prediction, so this question can be examined using the released probabilities. For each validation-selected family and seed, we calculate the 25th percentile of complete-input validation confidence. We then defer every test pair with a confidence value below its own model's threshold. The threshold and model family are fixed before applying the rule to the test labels.
+
+\begin{table}[h]
+\centering\small
+\caption{Workload and error capture for the quartile policy. Intercepted errors are model mistakes routed to a reviewer. Kept accuracy measures the pairs that would bypass review.}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Task & Seed & Threshold & Reviewed & All errors & Intercepted & Kept accuracy\\\midrule
+A & 0 & .844 & 350/1,534 & 195 & 123 & 93.9\%\\
+A & 1 & .802 & 346/1,534 & 188 & 125 & 94.7\%\\
+A & 2 & .776 & 321/1,534 & 190 & 111 & 93.5\%\\[2pt]
+B & 0 & .948 & 253/955 & 171 & 108 & 91.0\%\\
+B & 1 & .886 & 258/955 & 159 & 102 & 91.8\%\\
+B & 2 & .939 & 255/955 & 166 & 112 & 92.3\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+For A, the average queue receives 22.1\% of test pairs and contains 62.7\% of errors. For B, the corresponding fractions are 26.7\% and 64.9\%. The precise queue size varies even though the same validation rule is used. Across seeds the average accuracy among retained examples reaches 94.0\% for A and 91.7\% for B. A matched random queue of about one quarter of posts would capture roughly one quarter of errors in expectation. Actual review could correct some flagged predictions, confirm others or introduce its own mistakes.
+
+\subsection{Who enters the queue?}
+For B, six, seven and eight of the nine affected-individual posts fall below the three thresholds. These counts include correct and incorrect predictions. A global confidence rule therefore changes the human workload for this small class. In the median seed, 57 of 159 overall errors still sit outside the queue. Raising the threshold would let reviewers inspect more of them at a higher reading cost. We retain the threshold chosen on validation throughout.
+
+This calculation treats each reviewed pair as one unit of effort. A low-resolution image and a long caption in an unfamiliar language could require very different reading times. The saved per-example table would support a later evaluation with measured review times, reviewer agreement and an explicit cost for missed requests.
+

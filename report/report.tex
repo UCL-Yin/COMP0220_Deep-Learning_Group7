@@ -1,0 +1,43 @@
+\documentclass[manuscript,nonacm,10pt]{acmart}
+\settopmatter{printfolios=true,printacmref=false}
+\setcopyright{none}
+\usepackage{tabularx}
+\title{What does a photograph add to a disaster report?}
+\subtitle{Informativeness, humanitarian categories and missing inputs on CrisisMMD}
+\author{COMP0220 coursework study}
+\affiliation{\institution{Deep Learning for Robotics and Artificial Intelligence}\city{London}\country{United Kingdom}}
+\date{}
+\begin{document}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\keywords{CrisisMMD, multimodal classification, disaster response, class imbalance, missing modalities}
+\maketitle
+\section{Two decisions from one post}
+A caption can name a flooded street without saying whether it is passable. A photograph can show water at door level while leaving the street, the time and the need for assistance unclear. Both sources may help a reviewer, and neither alone establishes that a situation is current. This study asks when a model gains from receiving both.
+
+Part A assigns one of two informativeness labels to each tweet--image pair. Part B assigns one of five humanitarian categories, including a non-humanitarian category. Each model is trained directly on its task's agreed labels. A binary filtering stage could discard a rare humanitarian report before Part B sees it, so the two tasks are evaluated independently. Part C asks what happens to the binary decision when a post reaches the classifier with an unavailable image or caption.
+
+We use three comparisons to connect model design to reviewer decisions. First, we hold the image branch and the fusion classifier fixed while swapping the text encoder. Second, we keep the five-class architecture fixed and change the training loss. Third, we fix the identities of posts affected by simulated missing inputs and change how the network learns to combine the surviving evidence. An operational energy ledger accompanies the accuracy and error analyses.
+\clearpage
+\input{data}
+\clearpage
+\input{protocol}
+\clearpage
+\input{results}
+\clearpage
+\input{cases}
+\clearpage
+\input{extension}
+\clearpage
+\input{energy}
+\clearpage
+\input{review}
+\clearpage
+\input{limits}
+\clearpage
+\input{record}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
+

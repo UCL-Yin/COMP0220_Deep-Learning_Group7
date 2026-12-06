@@ -1,0 +1,166 @@
+{
+  "part": "A",
+  "model": "concat_lstm",
+  "seed": 0,
+  "classes": [
+    "not_informative",
+    "informative"
+  ],
+  "config": {
+    "embedding_dim": 128,
+    "max_tokens": 64,
+    "min_freq": 2,
+    "max_vocab": 20000,
+    "image_dim": 512,
+    "branch_dim": 96,
+    "head_hidden": 64,
+    "head_dropout": 0.2,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "max_epochs": 20,
+    "patience": 3,
+    "grad_clip": 5.0,
+    "train_drop_text": 0.2,
+    "train_drop_image": 0.2,
+    "C_selection": "equal mean of all five validation-condition macro-F1 scores",
+    "part": "A",
+    "model": "concat_lstm",
+    "seed": 0,
+    "classes": [
+      "not_informative",
+      "informative"
+    ],
+    "vocab_size": 6758,
+    "criterion": "cross-entropy",
+    "class_weights": [
+      1.0,
+      1.0
+    ]
+  },
+  "trainable_params": 996514,
+  "training_seconds": 33.49504619999789,
+  "best_epoch": 3,
+  "epochs_completed": 6,
+  "validation_macro_f1": 0.8486575509926879,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.38039538264274597,
+      "val_macro_f1": 0.8303083970615035,
+      "val_by_condition": {
+        "complete": 0.8303083970615035
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.23182691633701324,
+      "val_macro_f1": 0.8464798741661612,
+      "val_by_condition": {
+        "complete": 0.8464798741661612
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1339007019996643,
+      "val_macro_f1": 0.8486575509926879,
+      "val_by_condition": {
+        "complete": 0.8486575509926879
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.07050056755542755,
+      "val_macro_f1": 0.8484728927810106,
+      "val_by_condition": {
+        "complete": 0.8484728927810106
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.022653914988040924,
+      "val_macro_f1": 0.8342257415786828,
+      "val_by_condition": {
+        "complete": 0.8342257415786828
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.015097185038030148,
+      "val_macro_f1": 0.8440776494137283,
+      "val_by_condition": {
+        "complete": 0.8440776494137283
+      }
+    }
+  ],
+  "checkpoint_sha256": "290a34f96a69a8cfdf6df3350e286a33ac68c94eb226b4abe7fcb98189f29395",
+  "scores": {
+    "dev": {
+      "complete": {
+        "macro_f1": 0.8486575509926879,
+        "weighted_f1": 0.8682734873167943,
+        "accuracy": 0.870311506675143,
+        "confusion": [
+          [
+            387,
+            130
+          ],
+          [
+            74,
+            982
+          ]
+        ],
+        "per_class": {
+          "not_informative": {
+            "precision": 0.8394793926247288,
+            "recall": 0.7485493230174082,
+            "f1": 0.7914110429447853,
+            "support": 517,
+            "correct": 387
+          },
+          "informative": {
+            "precision": 0.8830935251798561,
+            "recall": 0.9299242424242424,
+            "f1": 0.9059040590405905,
+            "support": 1056,
+            "correct": 982
+          }
+        }
+      }
+    },
+    "test": {
+      "complete": {
+        "macro_f1": 0.8469016937211964,
+        "weighted_f1": 0.8659291267775147,
+        "accuracy": 0.8670143415906127,
+        "confusion": [
+          [
+            387,
+            117
+          ],
+          [
+            87,
+            943
+          ]
+        ],
+        "per_class": {
+          "not_informative": {
+            "precision": 0.8164556962025317,
+            "recall": 0.7678571428571429,
+            "f1": 0.7914110429447853,
+            "support": 504,
+            "correct": 387
+          },
+          "informative": {
+            "precision": 0.8896226415094339,
+            "recall": 0.9155339805825242,
+            "f1": 0.9023923444976076,
+            "support": 1030,
+            "correct": 943
+          }
+        }
+      }
+    }
+  },
+  "predictions_sha256": "e54d0b6beac01095edac383b6fa66b8e202b2d08027b2815102b1d9b810dad54"
+}

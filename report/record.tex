@@ -1,0 +1,8 @@
+\section{Reproducing a reported decision}
+The selected checkpoint for each compulsory task is identified by its model family and median validation seed in \texttt{results/selection.json}. A reader can pick an image ID in a test confusion cell and use \texttt{predict.py} with that ID to recover its class probabilities on CPU. The prediction CSV retains the tweet ID and event, making it possible to trace each row to its source label. All learned models, development curves and paired probabilities are included. The repository README gives the full-run, inference, evaluation and report-build commands.
+
+The data and baseline comparison draw on Alam et al.~\cite{alam2018} and Ofli et al.~\cite{ofli2020}. Image features use torchvision's ImageNet-1K weights for ResNet18~\cite{he2016}. Whole-modality dropout follows the principle of training with unavailable channels~\cite{neverova2016}. Source notices, upstream links and cache verification details accompany the code. The release contains derived features and charts. The source image archive remains a separate upstream resource.
+
+\subsection{Preparation and attribution}
+Moodle allocates Edwin Redhead, Ethan Louis Pierre Hocquellet, Ian Qichen Yin and Eric Muxin Li to Group 7. Eric supplied the official coursework brief. Individual contributions from the other members await confirmation. OpenAI Codex implemented and ran the experiments, prepared the analysis and drafted this manuscript and the video. The technical video uses synthesised English narration.
+

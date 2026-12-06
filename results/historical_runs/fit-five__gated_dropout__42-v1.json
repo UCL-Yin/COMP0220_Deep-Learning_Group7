@@ -1,0 +1,110 @@
+{
+  "maximum_epochs": 12,
+  "patience": 3,
+  "lr": 0.001,
+  "experiment_id": "fit-five__gated_dropout__42-v1",
+  "part": "C",
+  "task": "five",
+  "model": "gated_dropout",
+  "seed": 42,
+  "stage": "part_c",
+  "purpose": "Train and select checkpoint by development macro-F1",
+  "device": "cuda",
+  "planned_type": "final",
+  "run_type": "final",
+  "n_train": 13608,
+  "fraction": 1.0,
+  "batch_size": 192,
+  "cache": "frozen ResNet; train vocabulary",
+  "rerun_reason": null,
+  "reported": true,
+  "activity": "training",
+  "epochs": 5,
+  "examples_processed": 68040,
+  "val_f1": 0.48393368421669597,
+  "test_f1": null,
+  "fixed_seconds": 0.00456919998396188,
+  "status": "early-stopped",
+  "registered_utc": "2026-11-28T11:59:06.595+00:00",
+  "hardware": {
+    "cpu_model": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "gpu_model": "NVIDIA GeForce RTX 5080",
+    "host_logical_cpus": 32,
+    "host_ram_gib": 61.6,
+    "os": "Windows",
+    "device_count": 1
+  },
+  "method": "CrisisMMD coursework engineering estimate v1.0",
+  "region_scenario": "Illustrative UK electricity supply, not a verified location or hourly factor",
+  "intensity_source": "Assumed UK scenario: central 200, sensitivity 100–400 gCO2e/kWh",
+  "power_scenarios": {
+    "low": {
+      "cpu_reference_w": 170.0,
+      "cpu_fraction": 0.06,
+      "gpu_reference_w": 360.0,
+      "gpu_fraction": 0.05,
+      "ram_w": 4,
+      "pue": 1,
+      "intensity_g_per_kwh": 100,
+      "effective_w": 32.2
+    },
+    "central": {
+      "cpu_reference_w": 170.0,
+      "cpu_fraction": 0.18,
+      "gpu_reference_w": 360.0,
+      "gpu_fraction": 0.3,
+      "ram_w": 8,
+      "pue": 1.1,
+      "intensity_g_per_kwh": 200,
+      "effective_w": 161.26000000000002
+    },
+    "high": {
+      "cpu_reference_w": 170.0,
+      "cpu_fraction": 0.45,
+      "gpu_reference_w": 360.0,
+      "gpu_fraction": 0.75,
+      "ram_w": 16,
+      "pue": 1.25,
+      "intensity_g_per_kwh": 400,
+      "effective_w": 453.125
+    }
+  },
+  "started_utc": "2026-11-28T11:59:06.596+00:00",
+  "runtime_seconds": 2.3975729999365285,
+  "energy_low_kwh": 2.1444958499432283e-05,
+  "emissions_low_kg": 2.1444958499432284e-06,
+  "energy_central_kwh": 0.00010739795054715684,
+  "emissions_central_kg": 2.147959010943137e-05,
+  "energy_high_kwh": 0.00030177785155451097,
+  "emissions_high_kg": 0.00012071114062180438,
+  "updated_utc": "2026-11-28T11:59:08.993+00:00",
+  "best_epoch": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.326907748267764,
+      "dev_macro_f1": 0.4633037466408467
+    },
+    {
+      "epoch": 2,
+      "loss": 1.1360906688414343,
+      "dev_macro_f1": 0.48393368421669597
+    },
+    {
+      "epoch": 3,
+      "loss": 0.9780181758828475,
+      "dev_macro_f1": 0.47602490291262267
+    },
+    {
+      "epoch": 4,
+      "loss": 0.8536101758374949,
+      "dev_macro_f1": 0.45898057276389004
+    },
+    {
+      "epoch": 5,
+      "loss": 0.7272397450038365,
+      "dev_macro_f1": 0.4555969702918013
+    }
+  ],
+  "ended_utc": "2026-11-28T11:59:08.993+00:00"
+}

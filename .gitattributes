@@ -1,2 +1,10 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+*.tsv -text
+*.csv -text
+*.json -text
+*.pdf binary
+*.png binary
+*.pt binary
+*.pth binary
+*.npz binary
+*.zip binary
+*.mp4 binary
