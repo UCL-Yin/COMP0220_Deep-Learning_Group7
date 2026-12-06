@@ -1,0 +1,38 @@
+{
+ "experiment_id": "A_debug_image_lr0.001_do0.5_h128_t100_ce_s0",
+ "config": {
+  "task": "informative",
+  "model": "image",
+  "lr": 0.001,
+  "dropout": 0.5,
+  "hidden": 128,
+  "text_size": 100,
+  "loss": "ce"
+ },
+ "seed": 0,
+ "run_type": "debug",
+ "history": {
+  "train_loss": [
+   0.6363921085993449,
+   0.5283701638380687
+  ],
+  "train_macro_f1": [
+   0.5428642906791792,
+   0.7012595202430432
+  ],
+  "val_loss": [
+   0.5395195085912924,
+   0.49047117750885677
+  ],
+  "val_macro_f1": [
+   0.5363241454206961,
+   0.7145849828450779
+  ]
+ },
+ "best_epoch": 2,
+ "epochs_completed": 2,
+ "val_macro_f1": 0.7145849828450779,
+ "trainable_params": 65922,
+ "train_time_s": 0.044,
+ "train_energy_kwh": 6.395e-08
+}
