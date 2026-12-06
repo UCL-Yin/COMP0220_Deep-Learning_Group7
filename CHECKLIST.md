@@ -1,4 +1,4 @@
-# Coursework checklist (status 6 Dec 2026, ~19:10)
+# Coursework checklist (status 6 Dec 2026, ~22:00)
 
 Legend: [x] done · [ ] not done
 
@@ -36,6 +36,8 @@ Legend: [x] done · [ ] not done
 - [x] Modality reliance: one input zeroed at test time (Section 8.3)
 - [x] Results by disaster event (Section 8.4)
 - [x] Part B extra seeds 3 and 4 (Section 8.6)
+- [x] Part B checks (Section 8.7): ReLU after the TextCNN projection and the selected lr are not the cause of the weaker plain-loss / text results
+- [x] Part B discussion notes the ~3-point text cost of the fixed 128-d projection
 
 ## Tokeniser
 - [x] Side-by-side comparison of current vs Ian's tokeniser
@@ -49,7 +51,8 @@ Legend: [x] done · [ ] not done
 - [x] DEVICE_PROFILE switch (laptop / desktop) + sensitivity table
 - [x] Superseded and additional-analysis runs reported as their own stages
 - [x] Tables 1 and 2, wasted-compute ratio, 10×/100× scaling, figures (Section 9)
-- [x] Section 9.8 written report updated to the final log
+- [x] Section 9.8 written report updated to the final log (615 rows, 29.3 Wh, 3.8 gCO2e)
+- [ ] Section 9.8 is ~1,270 words; the brief *suggests* 500–800 (excluding tables) — trim?
 - [ ] Optional: measured CPU power with `measure_power.py` (needs your password)
 - [ ] Decide whether Ian's own logged compute (~5.1 Wh) should be added to the group total (currently reported as excluded)
 
