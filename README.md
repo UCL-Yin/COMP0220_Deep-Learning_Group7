@@ -35,10 +35,12 @@ You can also open the notebook and choose *Run All*. Everything runs on the CPU;
 
 **Measured runtime (Apple M5, CPU only):** a full execution from scratch takes **≈ 90–100 min of compute**: feature extraction ~6 min, hyperparameter searches ~70–80 min, final runs plus evaluation ~11 min, additional analyses ~10 min. A re-execution with all results cached takes **a few minutes**.
 
-Two helper scripts reuse the notebook's code (through `notebook_code.py`) and log their runs in the same experiment log:
+Four helper scripts reuse the notebook's code (through `notebook_code.py`) and log their runs in the same experiment log:
 
 ```bash
 python tokeniser_ablation.py   # Section 8.1: three tokenisers, text-only TextCNN, seeds 0-2 (~8 min); run after the notebook
+python projection_ablation.py  # Section 8.7: Part B TextCNN models without the ReLU after the projection (~4 min)
+python learning_rate_check.py  # Section 8.7: Part B fusion models with lr = 0.001 (~3 min)
 python measure_power.py        # optional: measure CPU power with macOS powermetrics (asks for an admin password)
 ```
 
@@ -55,7 +57,7 @@ python measure_power.py        # optional: measure CPU power with macOS powermet
 | fusion TextCNN | 0.853 ± 0.012 | 0.867 | | fusion (class-weighted CE) | 0.712 ± 0.019 | 0.797 |
 | fusion BiLSTM | 0.858 ± 0.004 | 0.876 | | | | |
 
-Full tables, per-class scores and discussion are in the notebook and in `results/`. Bootstrap intervals (Section 8.2): fusion beats image-only in both parts and class weighting beats plain cross-entropy in Part B; TextCNN and BiLSTM are not reliably different. Environmental footprint of the whole study: **≈ 28 Wh [16–65] and ≈ 3.7 gCO₂e [2.1–8.5]** (Section 9), half of it from a first version that was retrained after a design fix (see Section 4 of the notebook).
+Full tables, per-class scores and discussion are in the notebook and in `results/`. Bootstrap intervals (Section 8.2): fusion beats image-only in both parts and class weighting beats plain cross-entropy in Part B; TextCNN and BiLSTM are not reliably different. Environmental footprint of the whole study: **≈ 29 Wh [17–67] and ≈ 3.8 gCO₂e [2.2–8.8]** (Section 9), half of it from a first version that was retrained after a design fix (see Section 4 of the notebook).
 
 ## 4. Configuration and seeds
 
@@ -84,11 +86,12 @@ The selected hyperparameters are in `results/A_selected_configs.json` and `resul
 | `results/{A,B}_error_analysis_examples.csv` | Examples used in the error analysis |
 | `results/env_*.csv` | Environmental Tables 1 and 2, the scaling scenarios and the device-profile sensitivity |
 | `results/tokeniser_ablation_*.csv` | Tokeniser ablation (Section 8.1) |
+| `results/projection_ablation_*.csv`, `results/learning_rate_check_*.csv` | Part B checks: projection without ReLU, lr = 0.001 (Section 8.7) |
 | `results/bootstrap_*.csv` | Bootstrap intervals and paired comparisons (Section 8.2) |
 | `results/modality_reliance.csv`, `results/{A,B}_per_event.csv` | Fusion with one input zeroed (8.3); results by disaster event (8.4) |
 | `results/A_cross_check_ian.csv`, `results/B_extra_seeds.csv` | Cross-check with an independent implementation (8.5); Part B seeds 3 and 4 (8.6) |
 | `results/excluded_examples.csv` | Rows excluded because their image could not be read |
-| `checkpoints/<final id>.pt` | **Selected checkpoints** for every final model and seed (state dict, config, vocabulary, label names) |
+| `checkpoints/<final id>.pt` | **Selected checkpoints** for every final model and seed (state dict, config, vocabulary, label names). The Section 8.7 check runs are not included (47 MB); their results and predictions are. |
 | `figures/` | Label distribution, search plots, learning curves, confusion matrices, imbalance trade-off, environmental figures |
 
 To load a checkpoint, run the notebook up to Section 4 (it builds `data` and the model classes), then:
