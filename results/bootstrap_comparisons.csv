@@ -1,0 +1,8 @@
+part,comparison,difference (points),95% interval (points),P(not better)
+A,fusion_cnn vs image,3.98289077453595,2.1 to 5.9,0.0
+A,fusion_lstm vs fusion_cnn,0.5828557289781598,-0.4 to 1.6,0.115
+A,image vs text_cnn,2.5056716062788467,-0.1 to 5.0,0.029
+A,text_lstm vs text_cnn,0.048818011151909736,-1.4 to 1.3,0.47
+B,fusion_cnn vs image,3.9297452209322943,1.3 to 6.7,0.002
+B,fusion_cnn_weighted vs fusion_cnn,7.256726707277757,2.0 to 11.8,0.003
+B,image vs text_cnn,7.577186988685673,4.4 to 10.9,0.0
