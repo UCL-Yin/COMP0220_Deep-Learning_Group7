@@ -1,0 +1,38 @@
+{
+ "image": {
+  "task": "humanitarian",
+  "model": "image",
+  "lr": 0.0003,
+  "dropout": 0.4,
+  "hidden": 256,
+  "text_size": 0,
+  "loss": "ce"
+ },
+ "text_cnn": {
+  "task": "humanitarian",
+  "model": "text_cnn",
+  "lr": 0.01,
+  "dropout": 0.1,
+  "hidden": 128,
+  "text_size": 50,
+  "loss": "ce"
+ },
+ "fusion_cnn": {
+  "task": "humanitarian",
+  "model": "fusion_cnn",
+  "lr": 0.001,
+  "dropout": 0.5,
+  "hidden": 128,
+  "text_size": 50,
+  "loss": "ce"
+ },
+ "fusion_cnn_weighted": {
+  "task": "humanitarian",
+  "model": "fusion_cnn",
+  "lr": 0.001,
+  "dropout": 0.5,
+  "hidden": 128,
+  "text_size": 50,
+  "loss": "weighted_ce"
+ }
+}

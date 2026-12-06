@@ -1,0 +1,38 @@
+{
+ "experiment_id": "B_debug_text_cnn_lr0.001_do0.5_h128_t100_ce_s0",
+ "config": {
+  "task": "humanitarian",
+  "model": "text_cnn",
+  "lr": 0.001,
+  "dropout": 0.5,
+  "hidden": 128,
+  "text_size": 100,
+  "loss": "ce"
+ },
+ "seed": 0,
+ "run_type": "debug",
+ "history": {
+  "train_loss": [
+   1.4431204881543427,
+   1.2121402079762975
+  ],
+  "train_macro_f1": [
+   0.15519360925648154,
+   0.18893717728055076
+  ],
+  "val_loss": [
+   1.2237645882165027,
+   1.1994806728764382
+  ],
+  "val_macro_f1": [
+   0.13895256916996046,
+   0.1371955233706386
+  ]
+ },
+ "best_epoch": 1,
+ "epochs_completed": 2,
+ "val_macro_f1": 0.13895256916996046,
+ "trainable_params": 759729,
+ "train_time_s": 1.012,
+ "train_energy_kwh": 2.725e-06
+}
