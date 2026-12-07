@@ -5,7 +5,7 @@ Everything is in one notebook, **`CrisisMMD_Coursework.ipynb`**. It covers the e
 ## 1. Preparation
 
 ```bash
-# from the coursework/ folder
+# from the repository root
 python3.12 -m venv .venv && source .venv/bin/activate      # or: uv venv --python 3.12
 pip install -r requirements.txt
 ```
@@ -43,6 +43,17 @@ python projection_ablation.py  # Section 8.7: Part B TextCNN models without the 
 python learning_rate_check.py  # Section 8.7: Part B fusion models with lr = 0.001 (~3 min)
 python measure_power.py        # optional: measure CPU power with macOS powermetrics (asks for an admin password)
 ```
+
+**Checks (no training, a few seconds):**
+
+```bash
+python verify_data.py                     # SHA-256 and row counts of the six split files, label counts, all 12,708 images present
+python -m unittest discover -s tests -v   # 30 unit tests of the notebook's code (skips the data tests if the data is missing)
+```
+
+The unit tests load only the notebook's functions and classes (`notebook_code.load_definitions_only`), so they load no data, train nothing and never write to the experiment log. They cover the tokeniser and vocabulary, model shapes, the identical fusion classifier for both text encoders, padding, gradients, early stopping, metrics, class and sampling weights, the energy log, the Part C1 masks and modality dropout, the Part C2 event split and, if the data is present, the data protocol. They are adapted from the tests in Ian's pipeline (branch `Ian_work_1129`). His tests of package-specific machinery (checkpoint guards, resumable feature caches) have no counterpart in the notebook and were not ported.
+
+`docs/DATA_PROTOCOL.md` describes the data sources, checks, label mapping, splits and exclusion rules. `docs/UK_CARBON_FACTOR.md` documents the carbon factor.
 
 **Re-running is cheap.** Every training run saves `results/runs/<experiment_id>.json`, and if that file exists the run is reused instead of retrained. The image features are cached in `features/`. To reproduce from scratch, delete `features/`, `results/` and `checkpoints/`.
 
@@ -118,6 +129,8 @@ The selected hyperparameters are in `results/{A,B,C1,C2}_selected_configs.json`.
 | `results/C2_*.csv`, `figures/C2_search_*.png` | Part C2: overlap checks, training mix per sampler, results, bootstrap comparisons, seen vs unseen |
 | `results/excluded_examples.csv` | Rows excluded because their image could not be read |
 | `checkpoints/<final id>.pt` | **Selected checkpoints** for every final model and seed of Parts A, B, C1 and C2 (state dict, config, vocabulary, label names). Checkpoints of the Section 8.6 extra seeds, the Section 8.7 checks and the earlier, smaller search are not included; their results and predictions are. |
+| `docs/` | Data protocol and carbon-factor notes |
+| `tests/`, `verify_data.py` | Unit tests and the data check (see Section 2) |
 | `figures/` | Label distribution, search plots, learning curves, confusion matrices, imbalance trade-off, environmental figures |
 
 To load a checkpoint, run the notebook up to Section 4 (it builds `data` and the model classes), then:
@@ -147,6 +160,7 @@ Part C1 checkpoints are `MissingModalityClassifier` models (Section 9 builds the
 5. COMP0220 lab notebooks (device selection, `run_epoch`/`train_model` pattern, `make_loader`), adapted.
 6. Energy convention for RAM power (0.375 W/GB): CodeCarbon methodology documentation.
 7. UK Department for Energy Security and Net Zero (2026). *Greenhouse gas reporting: conversion factors 2026* (electricity generation, 2025 data, 0.13096 kgCO₂e/kWh): https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
-8. Group member's independent pipeline (branch `Ian_work_1129`): Part A results used for the cross-check in Section 8.5, the tokeniser compared in Section 8.1, the fixed 128-d text-feature design and the desktop power assumptions.
+8. Ian's independent pipeline (branch `Ian_work_1129`): Part A results used for the cross-check in Section 8.5, the tokeniser compared in Section 8.1, the fixed 128-d text-feature design, the desktop power assumptions, the choice of the DESNZ carbon factor, the pinned split-file hashes, and the data protocol, carbon-factor note and unit tests adapted in `docs/` and `tests/`.
+9. Muxin's independent pipeline (branch `Muxin_work_1206`): the Part C1 design (simple fusion vs gated fusion vs gated fusion with modality dropout, fixed hash-based nested masks, availability indicators, selection on the mean of the five validation conditions), re-implemented in Section 9 with our settings and protocol; his class-weighted Part B result is quoted in Section 8.7. No code was copied.
 
 The dataset is used under the CrisisMMD terms of use. The raw image archive is not redistributed.
