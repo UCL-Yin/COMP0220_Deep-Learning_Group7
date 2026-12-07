@@ -15,5 +15,5 @@ We use **130.96 gCO₂e/kWh** (0.13096 kgCO₂e/kWh) for every run. All runs wer
 ## How the notebook applies it
 
 - **Emissions per run:** `emissions_kg = energy_kwh × 130.96 / 1000`, with the same factor at the low, central and high levels (`CARBON_G_PER_KWH` in Section 1). The low–high range therefore comes only from the power assumptions (`POWER_PROFILES`); it is not a DESNZ confidence interval.
-- **Older rows:** early rows of `results/experiment_log.csv` were logged with the previous factor (177 gCO₂e/kWh, UK 2025). The raw log is never edited. Section 11 recomputes emissions for every row from its logged energy and the factor above, and each run is counted once.
-- **Other members' compute:** Ian's logged runs use the same factor. Muxin's branch uses 200 gCO₂e/kWh, so any of its compute added to a group total must be recomputed with 130.96 first.
+- **Older rows:** early rows of `results/experiment_log.csv` were logged with the previous factor (177 gCO₂e/kWh, UK 2025). The raw log is never edited. Section 10 recomputes emissions for every row from its logged energy and the factor above, and each run is counted once.
+- **Other members' compute:** Ian's logged runs (5.1 Wh) are added to the group total in Section 10, recomputed with this factor. Muxin's pipeline is not part of the submission and is not counted; its branch used 200 gCO₂e/kWh.

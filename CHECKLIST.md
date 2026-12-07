@@ -1,4 +1,4 @@
-# Coursework checklist (status 7 Dec 2026, before the group meeting)
+# Coursework checklist (status 7 Dec 2026, after the group meeting)
 
 Legend: [x] done · [ ] not done
 
@@ -27,10 +27,9 @@ Legend: [x] done · [ ] not done
 - [x] Published comparison
 
 ## Part C — extension (15 marks)
-- [x] C1 missing modalities (Section 9): 2 × 2 design, fixed nested masks, availability indicators, equal tuning budgets, bootstrap; hypothesis not supported, discussion written
-- [x] C2 unseen disaster (Section 10): brief's event split, overlap checks + removal rule, source-only vocabulary, own search, event- vs label-balanced sampling, seen-vs-unseen reference; hypothesis not supported, discussion written
-- [x] Muxin credited for the C1 design (notebook Section 9, README references)
-- [ ] Decide with the group which C to present: the brief says "Choose one option" (both are in the notebook)
+- [x] Group decision (7 Dec): submit C2 only. C1 was run, then removed from the submission (kept locally in `coursework_C1_not_submitted/`); its 6.7 Wh stays in the footprint as its own stage
+- [x] C2 unseen disaster (Section 9): brief's event split, overlap checks + removal rule, source-only vocabulary, own search, event- vs label-balanced sampling, seen-vs-unseen reference; hypothesis not supported, discussion written
+- [ ] Muxin's attribution: to agree with him (8 Dec)
 
 ## Evaluation rules / error analysis (15 marks)
 - [x] Seeds 0, 1, 2 with mean ± std
@@ -46,19 +45,19 @@ Legend: [x] done · [ ] not done
 ## Tokeniser
 - [x] Side-by-side comparison of current vs Ian's tokeniser
 - [x] Three-way validation ablation (current / Ian / hybrid) — Section 8.1; Part A within 0.8 points, Part B current clearly best (settings tuned with it)
-- [ ] Confirm decision: keep the current tokeniser (recommended)
-- [ ] Decide vocabulary min. frequency (ours 2 vs Ian's 1) — ask Ian
+- [x] Decision (group, 7 Dec): keep the current tokeniser
+- [x] Decision (group, 7 Dec): keep min. frequency 2
 
 ## Environmental impact (Description 2)
 - [x] Harness logs every run (incl. helper scripts and additional analyses)
 - [x] Carbon intensity: UK DESNZ 2026 factor, 130.96 gCO2e/kWh; recomputed for all rows
 - [x] DEVICE_PROFILE switch (laptop / desktop) + sensitivity table
 - [x] Superseded and additional-analysis runs reported as their own stages
-- [x] Tables 1 and 2, wasted-compute ratio, 10×/100× scaling, figures (Section 11, incl. Part C)
-- [x] Section 11.8 written report updated to the final log (1,599 rows, 69 Wh, 9.1 gCO2e), incl. Part C and the wider search
-- [x] Section 11.8 trimmed to 792 words (excluding tables), within the brief's 500–800
+- [x] Tables 1 and 2, wasted-compute ratio, 10×/100× scaling, figures (Section 10, incl. Part C)
+- [x] Section 10.8 written report updated to the final log (1,613 rows, 69 Wh, 9.1 gCO2e; group total with Ian's pipeline 75 Wh, 9.8 gCO2e), C2 only
+- [x] Section 10.8 is 796 words (excluding tables), within the brief's 500–800
 - [ ] Optional: measured CPU power with `measure_power.py` (needs your password)
-- [ ] Decide whether Ian's own logged compute (~5.1 Wh) should be added to the group total (currently reported as excluded)
+- [x] Ian's logged compute (5.1 Wh) added to the group total as its own line (Section 10.2)
 
 ## Reproducibility (10 marks)
 - [x] Notebook runs end to end without errors; cached re-execution ~1 min
@@ -68,9 +67,9 @@ Legend: [x] done · [ ] not done
 - [x] Cross-check with Ian's independent pipeline (Section 8.5)
 - [x] Data protocol and carbon-factor notes adapted from Ian's (`docs/`)
 - [x] `verify_data.py`: pinned SHA-256 and row counts of the six split files (Part A files identical to Ian's), label counts, all 12,708 images
-- [x] 30 unit tests adapted from Ian's (`python -m unittest discover -s tests`), no data or training needed
+- [x] 27 unit tests adapted from Ian's (`python -m unittest discover -s tests`), no data or training needed
 - [x] Paths in README and scripts refer to the repository root
-- [ ] Decide on one submission structure with Ian (notebook vs his src/ package)
+- [x] Decision (group, 7 Dec): submit this notebook; Ian's docs and tests adapted into it
 
 ## Submission and communication (5 marks)
 - [ ] 8–10 minute group video (design, comparisons, imbalance, extension, limitations, each member's contribution)
@@ -81,4 +80,4 @@ Legend: [x] done · [ ] not done
 - [x] Branch Edwin_work_1206: pre-change results + code-change commit
 - [x] Regenerated results, analyses and write-up pushed
 - [x] Wider search, Part C1 + C2, updated text pushed (7 Dec)
-- [ ] Merge plan with Ian's branch / main
+- [ ] Merge `Edwin_work_1206` into `main` through a pull request
