@@ -20,8 +20,6 @@ CELLS = [
     "def set_seed",              # training loop and early stopping
     "def make_experiment_id",    # experiment IDs, class weights, resampling weights
     "def compute_metrics",       # metrics
-    "def mask_number",           # Part C1 fixed masks
-    "def dropout_availability",  # Part C1 modality dropout
     "def comparable_text",       # Part C2 event split and overlap checks
 ]
 

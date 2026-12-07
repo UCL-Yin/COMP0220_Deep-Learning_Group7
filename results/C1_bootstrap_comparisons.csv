@@ -1,8 +1,0 @@
-comparison,measure,role,difference (points),95% interval (points),P(not better)
-simple fusion + modality dropout vs simple fusion,incomplete mean,hypothesis: gain with a missing input,0.23037427123481588,-0.5 to 1.0,0.279
-simple fusion + modality dropout vs simple fusion,complete,hypothesis: cost with complete inputs,0.10075443391743805,-0.8 to 0.9,0.41
-gated fusion vs simple fusion,incomplete mean,effect of the gate (no dropout),-1.1361032328142573,-2.0 to -0.3,0.997
-gated fusion vs simple fusion,complete,effect of the gate (no dropout),0.48288824777993067,-0.4 to 1.3,0.138
-gated fusion + modality dropout vs gated fusion,incomplete mean,effect of dropout with the gate,1.7037929287456561,0.9 to 2.5,0.0
-gated fusion + modality dropout vs simple fusion + modality dropout,incomplete mean,effect of the gate with dropout,0.33731542469658327,-0.4 to 1.1,0.201
-gated fusion + modality dropout vs simple fusion,incomplete mean,both changes vs baseline,0.5676896959313992,-0.2 to 1.4,0.088

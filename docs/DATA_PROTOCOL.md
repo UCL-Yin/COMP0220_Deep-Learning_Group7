@@ -31,7 +31,7 @@ Part A has 9,601 / 1,573 / 1,534 pairs. The official train/dev/test membership i
 
 `tweet_id` and `image_id` are always read as strings, so long IDs are never turned into floats. One tweet can come with several images. Each tweet–image pair is one example, as in the official files.
 
-**Part C2 is the one exception to the official splits.** The brief asks for Part A to be regrouped by event: training on Harvey, Irma, Maria, Iraq–Iran and Sri Lanka (10,399 pairs), validation on the California wildfires (1,195) and testing on the Mexico earthquake (1,114). Section 10 checks the overlap between the new splits (tweet IDs, image files, identical images and identical text after removing retweet prefixes and links). Under a rule fixed before training, it removes the validation/test pairs whose image or text also appears in training: 2 from California and 2 from Mexico.
+**Part C2 is the one exception to the official splits.** The brief asks for Part A to be regrouped by event: training on Harvey, Irma, Maria, Iraq–Iran and Sri Lanka (10,399 pairs), validation on the California wildfires (1,195) and testing on the Mexico earthquake (1,114). Section 9 checks the overlap between the new splits (tweet IDs, image files, identical images and identical text after removing retweet prefixes and links). Under a rule fixed before training, it removes the validation/test pairs whose image or text also appears in training: 2 from California and 2 from Mexico.
 
 ## Image checks and exclusions
 
