@@ -1,0 +1,7 @@
+comparison,role,difference (points),95% interval (points),P(not better)
+fusion_event_balanced vs fusion_cnn,hypothesis,0.35434776330953266,-1.2 to 1.9,0.324
+fusion_label_balanced vs fusion_cnn,ablation,1.350887254903282,-0.5 to 3.1,0.065
+fusion_event_balanced vs fusion_label_balanced,event vs label balancing,-0.9965394915937495,-2.6 to 0.7,0.885
+fusion_cnn vs image,fusion vs image,-0.9068403070018697,-3.1 to 1.2,0.785
+fusion_cnn vs text_cnn,fusion vs text,10.074111169638872,7.4 to 12.8,0.0
+image vs text_cnn,image vs text,10.98095147664074,7.6 to 14.5,0.0

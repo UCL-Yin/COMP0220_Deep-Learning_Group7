@@ -1,0 +1,4 @@
+model,Mexico pairs,Part A model (saw Mexico),C2 model (unseen),gap (points)
+image,127,0.836 ± 0.008,0.799 ± 0.029,3.6580486658117195
+text_cnn,127,0.698 ± 0.038,0.767 ± 0.016,-6.915179888875356
+fusion_cnn,127,0.803 ± 0.009,0.844 ± 0.060,-4.031944740950511
