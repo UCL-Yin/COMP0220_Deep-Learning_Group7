@@ -1,4 +1,4 @@
-# Coursework checklist (status 7 Dec 2026, ~05:00)
+# Coursework checklist (status 7 Dec 2026, before the group meeting)
 
 Legend: [x] done · [ ] not done
 
@@ -9,7 +9,7 @@ Legend: [x] done · [ ] not done
 - [x] 128-d embeddings, TextCNN and one-layer BiLSTM, training-only vocabulary, 64-token limit
 - [x] Adam, batch 64, max 20 epochs, early stopping on validation macro-F1 (patience 3)
 - [x] Fusion classifier identical across text encoders (fixed 128-d text features, 640-d input, same initial weights)
-- [x] All text/fusion models retrained with the fixed width; superseded files moved to `../coursework_superseded_v1/`
+- [x] All text/fusion models retrained with the fixed width; superseded files moved out of the submission (kept locally)
 
 ## Part A — binary (30 marks)
 - [x] Majority-class baseline
@@ -29,7 +29,8 @@ Legend: [x] done · [ ] not done
 ## Part C — extension (15 marks)
 - [x] C1 missing modalities (Section 9): 2 × 2 design, fixed nested masks, availability indicators, equal tuning budgets, bootstrap; hypothesis not supported, discussion written
 - [x] C2 unseen disaster (Section 10): brief's event split, overlap checks + removal rule, source-only vocabulary, own search, event- vs label-balanced sampling, seen-vs-unseen reference; hypothesis not supported, discussion written
-- [ ] Decide with the group: which C to present (both are in), and Muxin's C1 (cross-check only, or drop)
+- [x] Muxin credited for the C1 design (notebook Section 9, README references)
+- [ ] Decide with the group which C to present: the brief says "Choose one option" (both are in the notebook)
 
 ## Evaluation rules / error analysis (15 marks)
 - [x] Seeds 0, 1, 2 with mean ± std
@@ -55,7 +56,7 @@ Legend: [x] done · [ ] not done
 - [x] Superseded and additional-analysis runs reported as their own stages
 - [x] Tables 1 and 2, wasted-compute ratio, 10×/100× scaling, figures (Section 11, incl. Part C)
 - [x] Section 11.8 written report updated to the final log (1,599 rows, 69 Wh, 9.1 gCO2e), incl. Part C and the wider search
-- [ ] Section 11.8 is ~1,170 words; the brief *suggests* 500–800 (excluding tables) — trim further?
+- [x] Section 11.8 trimmed to 792 words (excluding tables), within the brief's 500–800
 - [ ] Optional: measured CPU power with `measure_power.py` (needs your password)
 - [ ] Decide whether Ian's own logged compute (~5.1 Wh) should be added to the group total (currently reported as excluded)
 
@@ -65,6 +66,10 @@ Legend: [x] done · [ ] not done
 - [x] Selected checkpoints for every final model and seed
 - [x] README updated (results, configuration, carbon factor, device profile, outputs, references)
 - [x] Cross-check with Ian's independent pipeline (Section 8.5)
+- [x] Data protocol and carbon-factor notes adapted from Ian's (`docs/`)
+- [x] `verify_data.py`: pinned SHA-256 and row counts of the six split files (Part A files identical to Ian's), label counts, all 12,708 images
+- [x] 30 unit tests adapted from Ian's (`python -m unittest discover -s tests`), no data or training needed
+- [x] Paths in README and scripts refer to the repository root
 - [ ] Decide on one submission structure with Ian (notebook vs his src/ package)
 
 ## Submission and communication (5 marks)

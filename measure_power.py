@@ -4,9 +4,9 @@ The notebook estimates energy with an assumed CPU power (20 W at full use on the
 the measured CPU utilisation. Here macOS's `powermetrics` measures the real CPU power, once at rest
 and once during one representative training run, so the assumption can be compared with a measurement.
 
-powermetrics needs administrator rights: run this in a terminal and type your password when asked.
-    cd coursework
-    ../.venv/bin/python measure_power.py
+powermetrics needs administrator rights: run this in a terminal from the repository root, with the
+virtual environment active (README, Section 1), and type your password when asked.
+    python measure_power.py
 
 Plug the laptop in and close other apps first. Output: results/power_measurement.json
 The training run is logged in results/experiment_log.csv like every other run.
