@@ -1,0 +1,52 @@
+{
+ "image": {
+  "task": "informative",
+  "model": "image",
+  "lr": 0.001,
+  "dropout": 0.2,
+  "hidden": 256,
+  "text_size": 0,
+  "loss": "ce",
+  "depth": 1
+ },
+ "text_cnn": {
+  "task": "informative",
+  "model": "text_cnn",
+  "lr": 0.01,
+  "dropout": 0.2,
+  "hidden": 128,
+  "text_size": 50,
+  "loss": "ce",
+  "depth": 1
+ },
+ "text_lstm": {
+  "task": "informative",
+  "model": "text_lstm",
+  "lr": 0.005,
+  "dropout": 0.6,
+  "hidden": 256,
+  "text_size": 64,
+  "loss": "ce",
+  "depth": 2
+ },
+ "fusion_cnn": {
+  "task": "informative",
+  "model": "fusion_cnn",
+  "lr": 0.003,
+  "dropout": 0.1,
+  "hidden": 512,
+  "text_size": 50,
+  "loss": "ce",
+  "depth": 1
+ },
+ "fusion_lstm": {
+  "task": "informative",
+  "model": "fusion_lstm",
+  "lr": 0.003,
+  "dropout": 0.1,
+  "hidden": 512,
+  "text_size": 64,
+  "loss": "ce",
+  "depth": 1
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "experiment_id": "B_final_text_cnn_lr0.01_do0.1_h128_t50_d128_ce_s1_linearproj",
+ "config": {
+  "task": "humanitarian",
+  "model": "text_cnn",
+  "lr": 0.01,
+  "dropout": 0.1,
+  "hidden": 128,
+  "text_size": 50,
+  "loss": "ce"
+ },
+ "seed": 1,
+ "run_type": "final",
+ "history": {
+  "train_loss": [
+   1.0403341882337047,
+   0.5843508140425101,
+   0.3715106304509944,
+   0.27308587153441294,
+   0.31165071281291595,
+   0.37512378859200823,
+   0.4099915995439828
+  ],
+  "train_macro_f1": [
+   0.39718679138193735,
+   0.6188672241720693,
+   0.6975931623443719,
+   0.7294115267975876,
+   0.7254238518349305,
+   0.7203962142941347,
+   0.6624456983274363
+  ],
+  "val_loss": [
+   0.8105794948661973,
+   0.785175821943608,
+   1.0748144837324032,
+   1.2311640464232299,
+   1.6013957321763277,
+   2.4175220792422554,
+   2.105445309726891
+  ],
+  "val_macro_f1": [
+   0.49471431998848114,
+   0.4935700053184554,
+   0.5029635261197714,
+   0.5398797900549026,
+   0.5118193487068454,
+   0.44016712589869245,
+   0.4886286467156033
+  ]
+ },
+ "best_epoch": 4,
+ "epochs_completed": 7,
+ "val_macro_f1": 0.5398797900549026,
+ "trainable_params": 680091,
+ "train_time_s": 16.671,
+ "train_energy_kwh": 4.136e-05,
+ "val": {
+  "accuracy": 0.7314629258517034,
+  "macro_f1": 0.5398797900549026,
+  "weighted_f1": 0.7245969722767596,
+  "per_class": {
+   "affected_individuals": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 9,
+    "correct": 0
+   },
+   "infrastructure_and_utility_damage": {
+    "precision": 0.6610169491525424,
+    "recall": 0.4875,
+    "f1": 0.5611510791366906,
+    "support": 80,
+    "correct": 39
+   },
+   "rescue_volunteering_or_donation_effort": {
+    "precision": 0.7456140350877193,
+    "recall": 0.5704697986577181,
+    "f1": 0.6463878326996197,
+    "support": 149,
+    "correct": 85
+   },
+   "other_relevant_information": {
+    "precision": 0.6472727272727272,
+    "recall": 0.7447698744769874,
+    "f1": 0.6926070038910506,
+    "support": 239,
+    "correct": 178
+   },
+   "not_humanitarian": {
+    "precision": 0.7781818181818182,
+    "recall": 0.8214971209213052,
+    "f1": 0.7992530345471522,
+    "support": 521,
+    "correct": 428
+   }
+  },
+  "confusion_matrix": [
+   [
+    0,
+    1,
+    1,
+    2,
+    5
+   ],
+   [
+    0,
+    39,
+    1,
+    15,
+    25
+   ],
+   [
+    0,
+    5,
+    85,
+    13,
+    46
+   ],
+   [
+    0,
+    9,
+    6,
+    178,
+    46
+   ],
+   [
+    0,
+    5,
+    21,
+    67,
+    428
+   ]
+  ]
+ },
+ "test": {
+  "accuracy": 0.6994764397905759,
+  "macro_f1": 0.5148995515259437,
+  "weighted_f1": 0.6950304812203278,
+  "per_class": {
+   "affected_individuals": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 9,
+    "correct": 0
+   },
+   "infrastructure_and_utility_damage": {
+    "precision": 0.5873015873015873,
+    "recall": 0.4567901234567901,
+    "f1": 0.5138888888888888,
+    "support": 81,
+    "correct": 37
+   },
+   "rescue_volunteering_or_donation_effort": {
+    "precision": 0.6581196581196581,
+    "recall": 0.6111111111111112,
+    "f1": 0.6337448559670782,
+    "support": 126,
+    "correct": 77
+   },
+   "other_relevant_information": {
+    "precision": 0.6117216117216118,
+    "recall": 0.7106382978723405,
+    "f1": 0.65748031496063,
+    "support": 235,
+    "correct": 167
+   },
+   "not_humanitarian": {
+    "precision": 0.7709163346613546,
+    "recall": 0.7678571428571429,
+    "f1": 0.7693836978131213,
+    "support": 504,
+    "correct": 387
+   }
+  },
+  "confusion_matrix": [
+   [
+    0,
+    1,
+    2,
+    2,
+    4
+   ],
+   [
+    0,
+    37,
+    1,
+    18,
+    25
+   ],
+   [
+    0,
+    1,
+    77,
+    11,
+    37
+   ],
+   [
+    0,
+    10,
+    9,
+    167,
+    49
+   ],
+   [
+    0,
+    14,
+    28,
+    75,
+    387
+   ]
+  ]
+ }
+}

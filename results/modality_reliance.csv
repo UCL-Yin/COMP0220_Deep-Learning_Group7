@@ -1,0 +1,5 @@
+part,model,both inputs,image zeroed,text zeroed
+A,fusion_cnn,0.851 ± 0.013,0.592 ± 0.242,0.754 ± 0.051
+A,fusion_lstm,0.857 ± 0.009,0.762 ± 0.011,0.789 ± 0.005
+B,fusion_cnn,0.652 ± 0.003,0.392 ± 0.019,0.470 ± 0.039
+B,fusion_cnn_weighted,0.710 ± 0.009,0.394 ± 0.090,0.499 ± 0.056

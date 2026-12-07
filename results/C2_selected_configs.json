@@ -1,0 +1,54 @@
+{
+ "image": {
+  "task": "informative_by_event",
+  "model": "image",
+  "lr": 0.0015,
+  "dropout": 0.6,
+  "hidden": 512,
+  "text_size": 0,
+  "loss": "ce",
+  "depth": 2
+ },
+ "text_cnn": {
+  "task": "informative_by_event",
+  "model": "text_cnn",
+  "lr": 0.003,
+  "dropout": 0.3,
+  "hidden": 512,
+  "text_size": 200,
+  "loss": "ce",
+  "depth": 1
+ },
+ "fusion_cnn": {
+  "task": "informative_by_event",
+  "model": "fusion_cnn",
+  "lr": 0.01,
+  "dropout": 0.0,
+  "hidden": 512,
+  "text_size": 100,
+  "loss": "ce",
+  "depth": 1
+ },
+ "fusion_event_balanced": {
+  "task": "informative_by_event",
+  "model": "fusion_cnn",
+  "lr": 0.01,
+  "dropout": 0.0,
+  "hidden": 512,
+  "text_size": 100,
+  "loss": "ce",
+  "depth": 1,
+  "sampler": "event"
+ },
+ "fusion_label_balanced": {
+  "task": "informative_by_event",
+  "model": "fusion_cnn",
+  "lr": 0.01,
+  "dropout": 0.0,
+  "hidden": 512,
+  "text_size": 100,
+  "loss": "ce",
+  "depth": 1,
+  "sampler": "label"
+ }
+}

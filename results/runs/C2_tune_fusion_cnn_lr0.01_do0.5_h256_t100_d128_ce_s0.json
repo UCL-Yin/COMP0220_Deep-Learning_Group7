@@ -1,0 +1,47 @@
+{
+ "experiment_id": "C2_tune_fusion_cnn_lr0.01_do0.5_h256_t100_d128_ce_s0",
+ "config": {
+  "task": "informative_by_event",
+  "model": "fusion_cnn",
+  "lr": 0.01,
+  "dropout": 0.5,
+  "hidden": 256,
+  "text_size": 100,
+  "loss": "ce",
+  "depth": 1
+ },
+ "seed": 0,
+ "run_type": "exploratory",
+ "history": {
+  "train_loss": [
+   0.5334908710797138,
+   0.40894406012232826,
+   0.3850478144698056,
+   0.36899568847663494
+  ],
+  "train_macro_f1": [
+   0.7321042222295204,
+   0.8029414485865152,
+   0.8151799268784253,
+   0.8190608442260539
+  ],
+  "val_loss": [
+   0.48931283578089274,
+   0.49087747404381493,
+   0.6438063028372343,
+   0.4511038828875373
+  ],
+  "val_macro_f1": [
+   0.736776430452034,
+   0.6851978217755219,
+   0.702543961606239,
+   0.7062139163269214
+  ]
+ },
+ "best_epoch": 1,
+ "epochs_completed": 4,
+ "val_macro_f1": 0.736776430452034,
+ "trainable_params": 1142318,
+ "train_time_s": 19.841,
+ "train_energy_kwh": 5.051e-05
+}

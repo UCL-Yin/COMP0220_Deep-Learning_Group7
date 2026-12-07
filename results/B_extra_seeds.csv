@@ -1,0 +1,5 @@
+model,seeds,test macro-F1,affected_individuals correct (of 9)
+fusion_cnn,seeds 0-2,0.652 ± 0.003,1.667 ± 0.471
+fusion_cnn,seeds 0-4,0.650 ± 0.014,1.800 ± 1.327
+fusion_cnn_weighted,seeds 0-2,0.710 ± 0.009,4.667 ± 0.471
+fusion_cnn_weighted,seeds 0-4,0.708 ± 0.023,4.800 ± 0.400
