@@ -3,36 +3,40 @@
   "task": "humanitarian",
   "model": "image",
   "lr": 0.0003,
-  "dropout": 0.4,
-  "hidden": 256,
+  "dropout": 0.0,
+  "hidden": 512,
   "text_size": 0,
-  "loss": "ce"
+  "loss": "ce",
+  "depth": 2
  },
  "text_cnn": {
   "task": "humanitarian",
   "model": "text_cnn",
-  "lr": 0.01,
+  "lr": 0.002,
   "dropout": 0.1,
   "hidden": 128,
-  "text_size": 50,
-  "loss": "ce"
+  "text_size": 200,
+  "loss": "ce",
+  "depth": 2
  },
  "fusion_cnn": {
   "task": "humanitarian",
   "model": "fusion_cnn",
   "lr": 0.003,
-  "dropout": 0.3,
-  "hidden": 256,
+  "dropout": 0.1,
+  "hidden": 128,
   "text_size": 50,
-  "loss": "ce"
+  "loss": "ce",
+  "depth": 2
  },
  "fusion_cnn_weighted": {
   "task": "humanitarian",
   "model": "fusion_cnn",
   "lr": 0.003,
-  "dropout": 0.3,
-  "hidden": 256,
+  "dropout": 0.1,
+  "hidden": 128,
   "text_size": 50,
-  "loss": "weighted_ce"
+  "loss": "weighted_ce",
+  "depth": 2
  }
 }

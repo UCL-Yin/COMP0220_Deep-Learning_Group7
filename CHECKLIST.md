@@ -1,4 +1,4 @@
-# Coursework checklist (status 6 Dec 2026, ~22:00)
+# Coursework checklist (status 7 Dec 2026, ~05:00)
 
 Legend: [x] done · [ ] not done
 
@@ -14,6 +14,7 @@ Legend: [x] done · [ ] not done
 ## Part A — binary (30 marks)
 - [x] Majority-class baseline
 - [x] Text-only (TextCNN, BiLSTM), image-only, fusion, TextCNN→BiLSTM swap; tuned on validation; seeds 0/1/2
+- [x] Wider two-pass search (72 configurations, or 48 sampled of 216 for TextCNN models, then 9 × 2 seeds), incl. classifier depth; results moved ≤ 1 point in Part A
 - [x] Macro-F1, accuracy, informative precision/recall, confusion matrix, trainable params, training time
 - [x] Six examples where fusion helps or fails, with discussion (rewritten for the new runs)
 - [x] Comparison with Ofli et al. (accuracy), discussion of differences
@@ -26,7 +27,9 @@ Legend: [x] done · [ ] not done
 - [x] Published comparison
 
 ## Part C — extension (15 marks)
-- [ ] Not started. C1 (missing modalities) planned in part_c_considerations.md; Section 8.3 motivates it
+- [x] C1 missing modalities (Section 9): 2 × 2 design, fixed nested masks, availability indicators, equal tuning budgets, bootstrap; hypothesis not supported, discussion written
+- [x] C2 unseen disaster (Section 10): brief's event split, overlap checks + removal rule, source-only vocabulary, own search, event- vs label-balanced sampling, seen-vs-unseen reference; hypothesis not supported, discussion written
+- [ ] Decide with the group: which C to present (both are in), and Muxin's C1 (cross-check only, or drop)
 
 ## Evaluation rules / error analysis (15 marks)
 - [x] Seeds 0, 1, 2 with mean ± std
@@ -37,11 +40,11 @@ Legend: [x] done · [ ] not done
 - [x] Results by disaster event (Section 8.4)
 - [x] Part B extra seeds 3 and 4 (Section 8.6)
 - [x] Part B checks (Section 8.7): ReLU after the TextCNN projection and the selected lr are not the cause of the weaker plain-loss / text results
-- [x] Part B discussion notes the ~3-point text cost of the fixed 128-d projection
+- [x] Part B discussion notes the text cost of the fixed 128-d projection (now < 2 points on validation, none on test)
 
 ## Tokeniser
 - [x] Side-by-side comparison of current vs Ian's tokeniser
-- [x] Three-way validation ablation (current / Ian / hybrid) — Section 8.1; all within 0.5 points
+- [x] Three-way validation ablation (current / Ian / hybrid) — Section 8.1; Part A within 0.8 points, Part B current clearly best (settings tuned with it)
 - [ ] Confirm decision: keep the current tokeniser (recommended)
 - [ ] Decide vocabulary min. frequency (ours 2 vs Ian's 1) — ask Ian
 
@@ -50,9 +53,9 @@ Legend: [x] done · [ ] not done
 - [x] Carbon intensity: UK DESNZ 2026 factor, 130.96 gCO2e/kWh; recomputed for all rows
 - [x] DEVICE_PROFILE switch (laptop / desktop) + sensitivity table
 - [x] Superseded and additional-analysis runs reported as their own stages
-- [x] Tables 1 and 2, wasted-compute ratio, 10×/100× scaling, figures (Section 9)
-- [x] Section 9.8 written report updated to the final log (615 rows, 29.3 Wh, 3.8 gCO2e)
-- [ ] Section 9.8 is ~1,270 words; the brief *suggests* 500–800 (excluding tables) — trim?
+- [x] Tables 1 and 2, wasted-compute ratio, 10×/100× scaling, figures (Section 11, incl. Part C)
+- [x] Section 11.8 written report updated to the final log (1,599 rows, 69 Wh, 9.1 gCO2e), incl. Part C and the wider search
+- [ ] Section 11.8 is ~1,170 words; the brief *suggests* 500–800 (excluding tables) — trim further?
 - [ ] Optional: measured CPU power with `measure_power.py` (needs your password)
 - [ ] Decide whether Ian's own logged compute (~5.1 Wh) should be added to the group total (currently reported as excluded)
 
@@ -71,5 +74,6 @@ Legend: [x] done · [ ] not done
 
 ## Git
 - [x] Branch Edwin_work_1206: pre-change results + code-change commit
-- [x] Regenerated results, analyses and write-up pushed (this commit)
+- [x] Regenerated results, analyses and write-up pushed
+- [x] Wider search, Part C1 + C2, updated text pushed (7 Dec)
 - [ ] Merge plan with Ian's branch / main

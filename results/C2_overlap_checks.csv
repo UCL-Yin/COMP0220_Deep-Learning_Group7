@@ -1,0 +1,4 @@
+splits,tweet ID,image file,identical image,identical text
+train / dev,0,0,1,0
+train / test,0,0,1,0
+dev / test,0,0,0,0

@@ -1,4 +1,4 @@
 model,Ofli et al. (2020) accuracy,our model,our accuracy (mean ± std)
-Text CNN,70.4%,text_cnn,0.718 ± 0.016
-Image VGG16,76.8%,image,0.778 ± 0.001
-Text and image fusion,78.4%,fusion_cnn,0.808 ± 0.012
+Text CNN,70.4%,text_cnn,0.710 ± 0.003
+Image VGG16,76.8%,image,0.768 ± 0.004
+Text and image fusion,78.4%,fusion_cnn,0.803 ± 0.011
