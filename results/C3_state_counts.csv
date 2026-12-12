@@ -1,0 +1,5 @@
+state,train,dev,test,train share
+neither,3256,517,504,0.239
+image_only,714,108,121,0.052
+text_only,3293,556,582,0.242
+both,6345,1056,1030,0.466
