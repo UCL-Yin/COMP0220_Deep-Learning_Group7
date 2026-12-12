@@ -16,6 +16,7 @@ class DataProtocolTests(unittest.TestCase):
         import verify_data
         verify_data.SPLIT_DIR = ROOT / "data/raw/crisismmd_datasplit_agreed_label"
         verify_data.IMAGE_ROOT = ROOT / "data/raw/CrisisMMD_v2.0"
+        verify_data.ALL_LABEL_SPLIT_DIR = ROOT / "data/raw/crisismmd_datasplit_all"
         verify_data.main()   # raises SystemExit if anything differs
 
     def test_ids_stay_strings(self):
@@ -34,6 +35,14 @@ class DataProtocolTests(unittest.TestCase):
         pairs = pd.concat([nb["load_split"]("informative", split) for split in nb["SPLITS"]])
         sizes = {split: int(pairs["event_name"].isin(events).sum()) for split, events in nb["C2_EVENTS"].items()}
         self.assertEqual(sizes, {"train": 10399, "dev": 1195, "test": 1114})
+
+    def test_part_c3_state_counts(self):
+        import csv
+        import pandas as pd
+        frame = pd.read_csv(ROOT / "data/raw/crisismmd_datasplit_all/task_informative_text_img_train.tsv", sep="\t",
+                            quoting=csv.QUOTE_NONE, dtype={"tweet_id": str, "image_id": str})
+        states = frame.pipe(nb["state_index"]).map(lambda s: nb["C3_STATE_NAMES"][s]).value_counts().to_dict()
+        self.assertEqual(states, {"both": 6345, "text_only": 3293, "neither": 3256, "image_only": 714})
 
 
 if __name__ == "__main__":

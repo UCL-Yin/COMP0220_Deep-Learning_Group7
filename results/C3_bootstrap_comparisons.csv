@@ -1,0 +1,13 @@
+metric,comparison,role,difference (points),95% interval (points),P(not better)
+four-state macro-F1,two_heads vs four_class,hypothesis,-1.1852863000161311,-2.7 to 0.3,0.944
+four-state macro-F1,four_class_weighted vs four_class,ablation,0.16717319180751375,-1.4 to 1.6,0.396
+four-state macro-F1,two_heads vs four_class_weighted,two heads vs reweighting,-1.352459491823645,-3.0 to 0.1,0.957
+four-state macro-F1,two_heads vs independent_fusion,one network vs two,-1.5903635375284335,-3.2 to 0.0,0.973
+four-state macro-F1,independent_fusion vs independent_unimodal,fusion vs one input per label,-1.1829902128724918,-2.6 to 0.3,0.948
+four-state macro-F1,four_class vs independent_unimodal,four-class fusion vs independent,-1.5880674503847942,-3.3 to 0.2,0.963
+joint correctness,two_heads vs four_class,hypothesis,0.6135747280584114,-0.4 to 1.7,0.121
+joint correctness,four_class_weighted vs four_class,ablation,-2.225137833407838,-3.4 to -1.1,1.0
+joint correctness,two_heads vs four_class_weighted,two heads vs reweighting,2.838712561466249,1.6 to 4.1,0.0
+joint correctness,two_heads vs independent_fusion,one network vs two,0.17274623752048865,-0.9 to 1.2,0.38
+joint correctness,independent_fusion vs independent_unimodal,fusion vs one input per label,0.7120399344360007,-0.5 to 2.0,0.112
+joint correctness,four_class vs independent_unimodal,four-class fusion vs independent,0.2712114438980779,-1.1 to 1.4,0.339

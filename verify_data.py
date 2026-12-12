@@ -1,6 +1,6 @@
 """Check that the downloaded data is exactly the data the results were produced with (docs/DATA_PROTOCOL.md).
 
-Checks the SHA-256 and row count of the six split files, the label counts, and that every image the
+Checks the SHA-256 and row count of the nine split files (six agreed-label, three all-label for Part C3), the label counts, and that every image the
 splits refer to is on disk. Reads files only: no training, a few seconds of CPU.
 Usage (from the repository root, after the notebook has downloaded the data):  python verify_data.py
 """
@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 SPLIT_DIR = Path("data/raw/crisismmd_datasplit_agreed_label")
+ALL_LABEL_SPLIT_DIR = Path("data/raw/crisismmd_datasplit_all")   # Part C3
 IMAGE_ROOT = Path("data/raw/CrisisMMD_v2.0")
 
 # file name -> (rows without the header, SHA-256).
@@ -23,6 +24,13 @@ EXPECTED_FILES = {
     "task_humanitarian_text_img_agreed_lab_train.tsv": (6126, "c45357a5d3de16a20255b12922f713bc7c6db10ec162783beaae0f015cb1f4d9"),
     "task_humanitarian_text_img_agreed_lab_dev.tsv": (998, "825ac004c5caa8dd1eebd5643f2a3bf4c73b7b4e14887fe3700cf2874f9c9c00"),
     "task_humanitarian_text_img_agreed_lab_test.tsv": (955, "bf2ea367ed48e91e68525daa1ace8fd49535d170bcad116e0214e468b958f6a3"),
+}
+
+# Part C3: the official all-label informativeness files, with separate text and image labels
+EXPECTED_ALL_LABEL_FILES = {
+    "task_informative_text_img_train.tsv": (13608, "abb8180a6825d07cff02793aaf958b734079088da0872e348e76a4d59015a43c"),
+    "task_informative_text_img_dev.tsv": (2237, "552fb3441fcccffd9d93c341b91ef785c22c082080f82c8359574354a3a98e9a"),
+    "task_informative_text_img_test.tsv": (2237, "52856ece4ba8ddfebbb103906b030966634f014cc2e894e8344fd42f7c11a3d4"),
 }
 
 # Part B label counts (train, dev, test); they match Ian's counts after his eight-to-five mapping
@@ -51,8 +59,10 @@ def read_rows(path):
 def main():
     problems = []
 
-    for name, (expected_rows, expected_hash) in EXPECTED_FILES.items():
-        path = SPLIT_DIR / name
+    split_files = [(SPLIT_DIR / name, rows, digest) for name, (rows, digest) in EXPECTED_FILES.items()]
+    split_files += [(ALL_LABEL_SPLIT_DIR / name, rows, digest) for name, (rows, digest) in EXPECTED_ALL_LABEL_FILES.items()]
+    for path, expected_rows, expected_hash in split_files:
+        name = path.name
         if not path.exists():
             problems.append(f"missing: {path}")
             continue
@@ -71,13 +81,14 @@ def main():
                 problems.append(f"Part B {split} label counts differ: {dict(counts)}")
 
     image_paths = set()
-    for path in SPLIT_DIR.glob("task_*_agreed_lab_*.tsv"):
-        image_paths.update(row["image"] for row in read_rows(path))
+    for path, _, _ in split_files:
+        if path.exists():
+            image_paths.update(row["image"] for row in read_rows(path))
     missing_images = [p for p in sorted(image_paths) if not (IMAGE_ROOT / p).exists()]
     if missing_images:
         problems.append(f"{len(missing_images)} of {len(image_paths)} images are missing, e.g. {missing_images[0]}")
 
-    print(f"Checked 6 split files and {len(image_paths):,} image files.")
+    print(f"Checked {len(split_files)} split files and {len(image_paths):,} image files.")
     if problems:
         print("PROBLEMS:")
         for problem in problems:

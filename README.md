@@ -1,10 +1,6 @@
 # COMP0220 Coursework: CrisisMMD multimodal classification (Parts A, B and C)
 
-Everything is in one notebook, **`CrisisMMD_Coursework.ipynb`**. It covers the environmental-impact harness (Description 2), Part A (binary informativeness), Part B (five-class humanitarian), additional analyses (Section 8), Part C2 (generalisation to an unseen disaster, Section 9) and the environmental report (Section 10). `part_c_considerations.md` is the planning note that compared the Part C options.
-
-The written report is **`report/main.pdf`** (ACM single-column format, LaTeX source in `report/`; build with `cd report && latexmk -pdf main.tex`). It uses the figures in `figures/`.
-
-`part_c1_not_submitted/` holds a second extension (C1, missing modalities) that was run but not submitted. It is kept, without checkpoints, because its compute is part of the environmental footprint; see its README and Appendix A of the report.
+Everything is in one notebook, **`CrisisMMD_Coursework.ipynb`**. It covers the environmental-impact harness (Description 2), Part A (binary informativeness), Part B (five-class humanitarian), additional analyses (Section 8), all three Part C extensions (C1 missing modalities, Section 9; C2 generalisation to an unseen disaster, Section 10; C3 separate text and image labels, Section 11) and the environmental report (Section 12). `part_c_considerations.md` is the planning note that compared the Part C options.
 
 ## 1. Preparation
 
@@ -16,7 +12,8 @@ pip install -r requirements.txt
 
 The notebook downloads the data itself if it is missing (about 1.9 GB of images, plus the split TSVs):
 
-- `data/raw/crisismmd_datasplit_agreed_label/` (official task-specific agreed-label splits [1, 2])
+- `data/raw/crisismmd_datasplit_agreed_label/` (official task-specific agreed-label splits [1, 2]; Parts A, B, C1, C2)
+- `data/raw/crisismmd_datasplit_all/` (official all-label splits with separate text and image labels; Part C3)
 - `data/raw/CrisisMMD_v2.0/data_image/` (images; **not** included in the submission)
 
 To fetch them by hand instead:
@@ -24,6 +21,7 @@ To fetch them by hand instead:
 ```bash
 mkdir -p data/raw && cd data/raw
 curl -LO https://crisisnlp.qcri.org/data/crisismmd/crisismmd_datasplit_agreed_label.zip && unzip crisismmd_datasplit_agreed_label.zip
+curl -LO https://crisisnlp.qcri.org/data/crisismmd/crisismmd_datasplit_all.zip && unzip crisismmd_datasplit_all.zip
 curl -LO https://crisisnlp.qcri.org/data/crisismmd/CrisisMMD_v2.0.tar.gz && tar -xzf CrisisMMD_v2.0.tar.gz
 ```
 
@@ -37,7 +35,7 @@ jupyter nbconvert --to notebook --execute --inplace CrisisMMD_Coursework.ipynb -
 
 You can also open the notebook and choose *Run All*. Everything runs on the CPU; a GPU is used automatically if CUDA is available, but it isn't needed.
 
-**Measured runtime (Apple M5, CPU only):** a full execution from scratch takes **≈ 5¼ hours of compute**: feature extraction ~6 min, Part A/B hyperparameter searches ~3.2 h (part of it measured in macOS Low Power Mode, which is slower), Part A/B final runs plus evaluation ~30 min, Part C2 ~70 min, additional analyses and helper scripts ~30 min. A re-execution with all results cached takes **a few minutes**.
+**Measured runtime (Apple M5, CPU only):** a full execution from scratch takes **≈ 8 hours of compute**: feature extraction ~10 min, Part A/B hyperparameter searches ~3.2 h (part of it measured in macOS Low Power Mode, which is slower), Part A/B final runs plus evaluation ~30 min, Part C1 ~45 min, Part C2 ~75 min, Part C3 ~1.8 h, additional analyses and helper scripts ~30 min. A re-execution with all results cached takes **a few minutes**.
 
 Four helper scripts reuse the notebook's code (through `notebook_code.py`) and log their runs in the same experiment log:
 
@@ -51,11 +49,11 @@ python measure_power.py        # optional: measure CPU power with macOS powermet
 **Checks (no training, a few seconds):**
 
 ```bash
-python verify_data.py                     # SHA-256 and row counts of the six split files, label counts, all 12,708 images present
-python -m unittest discover -s tests -v   # 27 unit tests of the notebook's code (skips the data tests if the data is missing)
+python verify_data.py                     # SHA-256 and row counts of the nine split files, label counts, all 18,082 images present
+python -m unittest discover -s tests -v   # 33 unit tests of the notebook's code (skips the data tests if the data is missing)
 ```
 
-The unit tests load only the notebook's functions and classes (`notebook_code.load_definitions_only`), so they load no data, train nothing and never write to the experiment log. They cover the tokeniser and vocabulary, model shapes, the identical fusion classifier for both text encoders, padding, gradients, early stopping, metrics, class and sampling weights, the energy log, the Part C2 event split and, if the data is present, the data protocol. They are adapted from the tests in Ian's pipeline (branch `Ian_work_1129`). His tests of package-specific machinery (checkpoint guards, resumable feature caches) have no counterpart in the notebook and were not ported.
+The unit tests load only the notebook's functions and classes (`notebook_code.load_definitions_only`), so they load no data, train nothing and never write to the experiment log. They cover the tokeniser and vocabulary, model shapes, the identical fusion classifier for both text encoders, padding, gradients, early stopping, metrics, class and sampling weights, the energy log, the Part C2 event split, the Part C3 states and two-head loss and, if the data is present, the data protocol (including the C3 state counts). They are adapted from the tests in Ian's pipeline (branch `Ian_work_1129`). His tests of package-specific machinery (checkpoint guards, resumable feature caches) have no counterpart in the notebook and were not ported.
 
 `docs/DATA_PROTOCOL.md` describes the data sources, checks, label mapping, splits and exclusion rules. `docs/UK_CARBON_FACTOR.md` documents the carbon factor.
 
@@ -72,9 +70,18 @@ The unit tests load only the notebook's functions and classes (`notebook_code.lo
 | fusion TextCNN | 0.851 ± 0.013 | 0.867 | | fusion (class-weighted CE) | 0.710 ± 0.009 | 0.817 |
 | fusion BiLSTM | 0.857 ± 0.009 | 0.874 | | | | |
 
-Full tables, per-class scores and discussion are in the notebook and in `results/`. Bootstrap intervals (Section 8.2): fusion beats image-only in both parts and class weighting beats plain cross-entropy in Part B; TextCNN and BiLSTM are not reliably different. Environmental footprint of the whole study: **≈ 69 Wh [39–160] and ≈ 9.1 gCO₂e [5.2–20.9]** (Section 10): hyperparameter searches 42%, Part C2 16%, a missing-modality extension (C1) that was run but not submitted 10%, and 20% from a first version that was retrained after a design fix (see Section 4 of the notebook). With Ian's cross-check pipeline (5.1 Wh) the group total is ≈ 75 Wh and 9.8 gCO₂e.
+Full tables, per-class scores and discussion are in the notebook and in `results/`. Bootstrap intervals (Section 8.2): fusion beats image-only in both parts and class weighting beats plain cross-entropy in Part B; TextCNN and BiLSTM are not reliably different. Environmental footprint of the whole study: **≈ 87 Wh [49–199] and ≈ 11.3 gCO₂e [6.4–26.0]** (Section 12): Part A/B hyperparameter searches 34%, Part C3 19%, Part C2 13%, Part C1 8%, and 16% from a first version that was retrained after a design fix (see Section 4 of the notebook). With Ian's cross-check pipeline (5.1 Wh) the group total is ≈ 92 Wh and 12.0 gCO₂e.
 
-**Part C2: generalisation to an unseen disaster (test macro-F1, mean ± std over seeds 0, 1, 2).** The hypothesis was stated before training and is not supported.
+**Part C (test, mean ± std over seeds 0, 1, 2).** Each hypothesis was stated before training, and none is supported.
+
+| C1: missing modalities (Part A splits), macro-F1 | complete | mean of 4 incomplete conditions |
+|---|---|---|
+| simple fusion (baseline) | 0.855 ± 0.010 | 0.827 ± 0.008 |
+| simple fusion + modality dropout (hypothesis) | 0.856 ± 0.008 | 0.829 ± 0.008 |
+| gated fusion | 0.860 ± 0.005 | 0.816 ± 0.016 |
+| gated fusion + modality dropout | 0.859 ± 0.007 | 0.833 ± 0.007 |
+
+Modality dropout: +0.2 points with a missing input for simple fusion (interval −0.5 to +1.0), but +1.7 (+0.9 to +2.5) for gated fusion, which without it is the least robust arm.
 
 | C2: unseen disaster (train 5 events, validate California, test Mexico) | macro-F1 |
 |---|---|
@@ -86,6 +93,17 @@ Full tables, per-class scores and discussion are in the notebook and in `results
 | fusion, label-balanced sampling (ablation) | 0.773 ± 0.010 |
 
 Neither sampler is a reliable improvement (+0.4 and +1.4 points, intervals include zero, both worse on validation). On the unseen earthquake, image features transfer and learned text features do not: image-only ≥ fusion, both ~10 points above text-only.
+
+| C3: separate text and image labels (all-label splits) | four-state macro-F1 | joint correctness |
+|---|---|---|
+| majority (`both`) | 0.158 | 0.460 |
+| independent text-only TextCNN + image-only | 0.562 ± 0.010 | 0.653 ± 0.007 |
+| independent fusion models (one per label) | 0.551 ± 0.008 | 0.660 ± 0.007 |
+| fusion, four-class head (baseline) | 0.547 ± 0.014 | 0.656 ± 0.007 |
+| fusion, four-class head, class-weighted (ablation) | 0.548 ± 0.005 | 0.633 ± 0.013 |
+| fusion, two binary heads (hypothesis) | 0.535 ± 0.006 | 0.662 ± 0.004 |
+
+Two heads are −1.2 points on four-state macro-F1 (interval −2.7 to +0.3); class weighting reliably lowers joint correctness (−2.2, −3.4 to −1.1). Networks that see both inputs pull text-only and image-only pairs towards `both`, so the independent single-input models score highest on four-state macro-F1 (not reliably).
 
 ## 4. Configuration and seeds
 
@@ -99,9 +117,11 @@ Neither sampler is a reliable improvement (+0.4 and +1.4 points, intervals inclu
 | Tuning | wide pass (seed 0): lr {3e-4, 1e-3, 3e-3, 1e-2} × dropout {0, 0.2, 0.5} × classifier width {128, 256, 512} × hidden layers {1, 2} = 72 configurations, plus TextCNN filters {50, 100, 200} for TextCNN-based models (random sample of 48 of the 216). Fine pass around the winner (lr × 0.5/1/2, dropout ± 0.1; seeds 0 and 1 averaged, 9 configurations). Fusion BiLSTM reuses the tuned fusion TextCNN settings (controlled swap) |
 | Final runs | seeds 0, 1, 2; mean ± std reported; confusion matrices and error analysis use the median-validation-macro-F1 seed |
 | Part B imbalance | class-weighted cross-entropy, w_c = N / (K n_c) from training labels; same architecture, hyperparameters and budget as the cross-entropy fusion model |
+| Part C1 | Part A fusion (TextCNN) with missing inputs as zero vectors plus two availability indicators; 2 × 2 design (concatenation / gate × with / without modality dropout); fixed hash-based masks (25% within 50%, same pairs for image and text); tuning and early stopping on the mean validation macro-F1 over five conditions; equal budget per arm (9 configurations × 2 seeds) |
 | Part C2 | event split from the brief (10,399 / 1,195 / 1,114 pairs; 2 + 2 duplicate-image pairs removed from validation and test); vocabulary from training events only; same two-pass search on California; event- and label-balanced sampling with `WeightedRandomSampler` (one epoch = as many draws as training pairs) |
+| Part C3 | official all-label splits (13,608 / 2,237 / 2,237 pairs), four states from the text and image labels; vocabulary from C3 training tweets (7,077 words); features of the 5,374 extra images cached in a second file; every model gets the fine pass only (lr × 0.5/1/2, dropout ± 0.1, seeds 0 and 1, 18 runs) around the Part A setting of its type; two-head model = same network and initial weights as the four-class head, loss = sum of the two binary cross-entropies (`TwoHeadClassifier`) |
 
-The selected hyperparameters are in `results/{A,B,C2}_selected_configs.json`.
+The selected hyperparameters are in `results/{A,B,C1,C2,C3}_selected_configs.json`.
 
 ## 5. Outputs
 
@@ -119,11 +139,11 @@ The selected hyperparameters are in `results/{A,B,C2}_selected_configs.json`.
 | `results/bootstrap_*.csv` | Bootstrap intervals and paired comparisons (Section 8.2) |
 | `results/modality_reliance.csv`, `results/{A,B}_per_event.csv` | Fusion with one input zeroed (8.3); results by disaster event (8.4) |
 | `results/A_cross_check_ian.csv`, `results/B_extra_seeds.csv` | Cross-check with an independent implementation (8.5); Part B seeds 3 and 4 (8.6) |
+| `results/C1_*.csv`, `figures/C1_missing_modalities.png` | Part C1: masks, search, per-seed and summary results, bootstrap comparisons, affected-pairs scores |
 | `results/C2_*.csv`, `figures/C2_search_*.png` | Part C2: overlap checks, training mix per sampler, results, bootstrap comparisons, seen vs unseen |
+| `results/C3_*.csv`, `figures/C3_*.png` | Part C3: state counts, overlap checks, disagreement examples, search, per-seed and summary results, per-state F1, bootstrap comparisons, confusion matrices, learning curves |
 | `results/excluded_examples.csv` | Rows excluded because their image could not be read |
-| `checkpoints/<final id>.pt` | **Selected checkpoints** for every final model and seed of Parts A, B and C2 (state dict, config, vocabulary, label names). Checkpoints of the Section 8.6 extra seeds, the Section 8.7 checks and the earlier, smaller search are not included; their results and predictions are. |
-| `report/` | The written report (`main.pdf`) and its LaTeX source |
-| `part_c1_not_submitted/` | Part C1 snapshot, results and figure (run, not submitted) |
+| `checkpoints/<final id>.pt` | **Selected checkpoints** for every final model and seed of Parts A, B, C1, C2 and C3 (state dict, config, vocabulary, label names). Checkpoints of the Section 8.6 extra seeds, the Section 8.7 checks and the earlier, smaller search are not included; their results and predictions are. |
 | `docs/` | Data protocol and carbon-factor notes |
 | `tests/`, `verify_data.py` | Unit tests and the data check (see Section 2) |
 | `figures/` | Label distribution, search plots, learning curves, confusion matrices, imbalance trade-off, environmental figures |
@@ -136,13 +156,13 @@ model = build_model(ckpt["config"], ckpt["config"]["task"])
 model.load_state_dict(ckpt["model_state"])
 ```
 
-Part C2 checkpoints load with `build_model` like Parts A and B, after running Section 9's data cell (it builds the event-split vocabulary).
+Part C1 checkpoints are `MissingModalityClassifier` models (Section 9 builds them from the saved config). Part C2 and C3 checkpoints load with `build_model` like Parts A and B, after running the data cell of Section 10 or 11 (it builds that part's vocabulary; C3 also adds the extra image features).
 
 ## 6. Hardware and measurement
 
 - Hardware: see the `hardware` column of the log (development machine: Apple M5, 10 logical cores, 24 GB RAM, CPU only).
-- Energy: engineering estimate (Description 2, Section 5.2). Runtime and CPU utilisation are **measured** per run, while CPU/RAM power and PUE are **assumed**, each with a low/central/high value. `DEVICE_PROFILE` in Section 1 selects the power assumptions (`laptop`: Apple M5, used for every logged run; `desktop`: 65 W CPU / 5 W RAM, ±50%). Carbon intensity: **130.96 gCO₂e/kWh**, UK DESNZ 2026 conversion factor for electricity generation (2025 data), annual average, used for low/central/high. Section 10 recomputes every row's emissions from its energy, so older rows logged with another factor are corrected in the tables (the raw log is not edited).
-- Runtime is **awake** time (`time.monotonic()`, harness v1.1+). Rows logged with v1.0 used wall-clock time: six Part B tuning runs that overlapped laptop sleep are flagged and reconstructed in Section 10, and the raw log is left unchanged. Some runs ran on battery and some with macOS Low Power Mode on (`power_source` column).
+- Energy: engineering estimate (Description 2, Section 5.2). Runtime and CPU utilisation are **measured** per run, while CPU/RAM power and PUE are **assumed**, each with a low/central/high value. `DEVICE_PROFILE` in Section 1 selects the power assumptions (`laptop`: Apple M5, used for every logged run; `desktop`: 65 W CPU / 5 W RAM, ±50%). Carbon intensity: **130.96 gCO₂e/kWh**, UK DESNZ 2026 conversion factor for electricity generation (2025 data), annual average, used for low/central/high. Section 12 recomputes every row's emissions from its energy, so older rows logged with another factor are corrected in the tables (the raw log is not edited).
+- Runtime is **awake** time (`time.monotonic()`, harness v1.1+). Rows logged with v1.0 used wall-clock time: six Part B tuning runs that overlapped laptop sleep are flagged and reconstructed in Section 12, and the raw log is left unchanged. Some runs ran on battery and some with macOS Low Power Mode on (`power_source` column).
 - Superseded runs: the first version of the text and fusion models (variable text width) stays in the log and is reported as its own stage; the current runs have `_d128` in their IDs.
 - Exclusions: dataset download, Python start-up, embodied carbon, monitors and other peripherals, report writing, and the group member's independent pipeline used only for the cross-check (logged in his own branch).
 
@@ -156,6 +176,6 @@ Part C2 checkpoints load with `build_model` like Parts A and B, after running Se
 6. Energy convention for RAM power (0.375 W/GB): CodeCarbon methodology documentation.
 7. UK Department for Energy Security and Net Zero (2026). *Greenhouse gas reporting: conversion factors 2026* (electricity generation, 2025 data, 0.13096 kgCO₂e/kWh): https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
 8. Ian's independent pipeline (branch `Ian_work_1129`): Part A results used for the cross-check in Section 8.5, the tokeniser compared in Section 8.1, the fixed 128-d text-feature design, the desktop power assumptions, the choice of the DESNZ carbon factor, the pinned split-file hashes, and the data protocol, carbon-factor note and unit tests adapted in `docs/` and `tests/`.
-9. Muxin's independent pipeline (branch `Muxin_work_1206`): his class-weighted Part B result is quoted in Section 8.7. No code was copied.
+9. Muxin's independent pipeline (branch `Muxin_work_1206`): the Part C1 design (simple fusion vs gated fusion vs gated fusion with modality dropout, fixed hash-based nested masks, availability indicators, selection on the mean of the five validation conditions), re-implemented in Section 9 with our settings and protocol; his class-weighted Part B result is quoted in Section 8.7. No code was copied.
 
 The dataset is used under the CrisisMMD terms of use. The raw image archive is not redistributed.

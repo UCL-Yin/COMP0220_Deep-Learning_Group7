@@ -1,4 +1,4 @@
-# Coursework checklist (status 12 Dec 2026, after the module leads' answers)
+# Coursework checklist (status 7 Dec 2026, after the group meeting)
 
 Legend: [x] done · [ ] not done
 
@@ -27,8 +27,10 @@ Legend: [x] done · [ ] not done
 - [x] Published comparison
 
 ## Part C — extension (15 marks)
-- [x] Group decision (7 Dec): submit C2 only. C1 was run, then removed from the submission ; its 6.7 Wh stays in the footprint as its own stage. Module leads (11 Dec): mention C1 briefly, so a snapshot, results and figure are in `part_c1_not_submitted/` and the report has a short Appendix A
-- [x] C2 unseen disaster (Section 9): brief's event split, overlap checks + removal rule, source-only vocabulary, own search, event- vs label-balanced sampling, seen-vs-unseen reference; hypothesis not supported, discussion written
+- [x] Module leads (11 Dec): include all of Part C. C1, C2 and C3 are all in the notebook and the report
+- [x] C1 missing modalities (Section 9): restored from cache, 2 × 2 design (concatenation / gate × modality dropout), fixed nested masks; hypothesis not supported
+- [x] C2 unseen disaster (Section 10): brief's event split, overlap checks + removal rule, source-only vocabulary, own search, event- vs label-balanced sampling, seen-vs-unseen reference; hypothesis not supported, discussion written
+- [x] C3 separate labels (Section 11): official all-label splits (pinned in `verify_data.py`), four states, independent / independent fusion / four-class / two heads / weighted ablation, equal reduced search (fine pass only, 18 runs per model), bootstrap; hypothesis not supported, discussion written
 - [ ] Muxin's attribution: to agree with him (8 Dec)
 
 ## Evaluation rules / error analysis (15 marks)
@@ -53,27 +55,23 @@ Legend: [x] done · [ ] not done
 - [x] Carbon intensity: UK DESNZ 2026 factor, 130.96 gCO2e/kWh; recomputed for all rows
 - [x] DEVICE_PROFILE switch (laptop / desktop) + sensitivity table
 - [x] Superseded and additional-analysis runs reported as their own stages
-- [x] Tables 1 and 2, wasted-compute ratio, 10×/100× scaling, figures (Section 10, incl. Part C)
-- [x] Section 10.8 written report updated to the final log (1,613 rows, 69 Wh, 9.1 gCO2e; group total with Ian's pipeline 75 Wh, 9.8 gCO2e), C2 only
-- [x] Section 10.8 is 796 words (excluding tables), within the brief's 500–800
+- [x] Tables 1 and 2, wasted-compute ratio, 10×/100× scaling, figures (Section 12, incl. Parts C1, C2 and C3 as separate stages)
+- [x] Section 12.8 written report updated to the final log (1,820 rows, 87 Wh, 11.3 gCO2e; group total with Ian's pipeline 92 Wh, 12.0 gCO2e), all of Part C
+- [x] Section 12.8 is 796 words (excluding tables), within the brief's 500–800
 - [ ] Optional: measured CPU power with `measure_power.py` (needs your password)
-- [x] Ian's logged compute (5.1 Wh) added to the group total as its own line (Section 10.2)
+- [x] Ian's logged compute (5.1 Wh) added to the group total as its own line (Section 12.2)
 
 ## Reproducibility (10 marks)
-- [x] Notebook runs end to end without errors; cached re-execution ~1 min
+- [x] Notebook runs end to end without errors; cached re-execution a few minutes
 - [x] Pinned requirements.txt
 - [x] Selected checkpoints for every final model and seed
 - [x] README updated (results, configuration, carbon factor, device profile, outputs, references)
 - [x] Cross-check with Ian's independent pipeline (Section 8.5)
 - [x] Data protocol and carbon-factor notes adapted from Ian's (`docs/`)
-- [x] `verify_data.py`: pinned SHA-256 and row counts of the six split files (Part A files identical to Ian's), label counts, all 12,708 images
-- [x] 27 unit tests adapted from Ian's (`python -m unittest discover -s tests`), no data or training needed
+- [x] `verify_data.py`: pinned SHA-256 and row counts of the nine split files (Part A files identical to Ian's), label counts, all 18,082 images
+- [x] 33 unit tests adapted from Ian's (`python -m unittest discover -s tests`), no data or training needed
 - [x] Paths in README and scripts refer to the repository root
 - [x] Decision (group, 7 Dec): submit this notebook; Ian's docs and tests adapted into it
-
-## Report (Moodle: 15 pages, ACM single column, refs and appendices excluded)
-- [x] Draft in `report/` (`main.pdf`, ~11 pages of body text): Parts A, B, C2, further analyses, environmental section (7.1–7.6), limitations, reproducibility, GenAI statement; Appendix A: C1 (run, not submitted)
-- [ ] Group: fill in surnames, each member's GenAI entry and the contributions appendix; read and edit the text
 
 ## Submission and communication (5 marks)
 - [ ] 8–10 minute group video (design, comparisons, imbalance, extension, limitations, each member's contribution)
@@ -84,4 +82,5 @@ Legend: [x] done · [ ] not done
 - [x] Branch Edwin_work_1206: pre-change results + code-change commit
 - [x] Regenerated results, analyses and write-up pushed
 - [x] Wider search, Part C1 + C2, updated text pushed (7 Dec)
+- [x] C1 restored and C3 added after the module leads' answer (12 Dec)
 - [ ] Merge `Edwin_work_1206` into `main` through a pull request
