@@ -1,0 +1,5 @@
+arm,pairs,image_50: affected pairs only,text_50: affected pairs only,"same pairs, complete"
+simple fusion,762,0.780 ± 0.008,0.787 ± 0.002,0.861 ± 0.009
+simple fusion + modality dropout,762,0.784 ± 0.016,0.789 ± 0.005,0.862 ± 0.010
+gated fusion,762,0.746 ± 0.045,0.754 ± 0.040,0.868 ± 0.007
+gated fusion + modality dropout,762,0.785 ± 0.003,0.788 ± 0.004,0.862 ± 0.007

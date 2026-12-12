@@ -1,4 +1,4 @@
-# Coursework checklist (status 7 Dec 2026, after the group meeting)
+# Coursework checklist (status 12 Dec 2026, after the module leads' answers)
 
 Legend: [x] done · [ ] not done
 
@@ -27,7 +27,7 @@ Legend: [x] done · [ ] not done
 - [x] Published comparison
 
 ## Part C — extension (15 marks)
-- [x] Group decision (7 Dec): submit C2 only. C1 was run, then removed from the submission (kept locally in `coursework_C1_not_submitted/`); its 6.7 Wh stays in the footprint as its own stage
+- [x] Group decision (7 Dec): submit C2 only. C1 was run, then removed from the submission ; its 6.7 Wh stays in the footprint as its own stage. Module leads (11 Dec): mention C1 briefly, so a snapshot, results and figure are in `part_c1_not_submitted/` and the report has a short Appendix A
 - [x] C2 unseen disaster (Section 9): brief's event split, overlap checks + removal rule, source-only vocabulary, own search, event- vs label-balanced sampling, seen-vs-unseen reference; hypothesis not supported, discussion written
 - [ ] Muxin's attribution: to agree with him (8 Dec)
 
@@ -70,6 +70,10 @@ Legend: [x] done · [ ] not done
 - [x] 27 unit tests adapted from Ian's (`python -m unittest discover -s tests`), no data or training needed
 - [x] Paths in README and scripts refer to the repository root
 - [x] Decision (group, 7 Dec): submit this notebook; Ian's docs and tests adapted into it
+
+## Report (Moodle: 15 pages, ACM single column, refs and appendices excluded)
+- [x] Draft in `report/` (`main.pdf`, ~11 pages of body text): Parts A, B, C2, further analyses, environmental section (7.1–7.6), limitations, reproducibility, GenAI statement; Appendix A: C1 (run, not submitted)
+- [ ] Group: fill in surnames, each member's GenAI entry and the contributions appendix; read and edit the text
 
 ## Submission and communication (5 marks)
 - [ ] 8–10 minute group video (design, comparisons, imbalance, extension, limitations, each member's contribution)

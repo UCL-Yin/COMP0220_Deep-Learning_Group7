@@ -2,6 +2,10 @@
 
 Everything is in one notebook, **`CrisisMMD_Coursework.ipynb`**. It covers the environmental-impact harness (Description 2), Part A (binary informativeness), Part B (five-class humanitarian), additional analyses (Section 8), Part C2 (generalisation to an unseen disaster, Section 9) and the environmental report (Section 10). `part_c_considerations.md` is the planning note that compared the Part C options.
 
+The written report is **`report/main.pdf`** (ACM single-column format, LaTeX source in `report/`; build with `cd report && latexmk -pdf main.tex`). It uses the figures in `figures/`.
+
+`part_c1_not_submitted/` holds a second extension (C1, missing modalities) that was run but not submitted. It is kept, without checkpoints, because its compute is part of the environmental footprint; see its README and Appendix A of the report.
+
 ## 1. Preparation
 
 ```bash
@@ -118,6 +122,8 @@ The selected hyperparameters are in `results/{A,B,C2}_selected_configs.json`.
 | `results/C2_*.csv`, `figures/C2_search_*.png` | Part C2: overlap checks, training mix per sampler, results, bootstrap comparisons, seen vs unseen |
 | `results/excluded_examples.csv` | Rows excluded because their image could not be read |
 | `checkpoints/<final id>.pt` | **Selected checkpoints** for every final model and seed of Parts A, B and C2 (state dict, config, vocabulary, label names). Checkpoints of the Section 8.6 extra seeds, the Section 8.7 checks and the earlier, smaller search are not included; their results and predictions are. |
+| `report/` | The written report (`main.pdf`) and its LaTeX source |
+| `part_c1_not_submitted/` | Part C1 snapshot, results and figure (run, not submitted) |
 | `docs/` | Data protocol and carbon-factor notes |
 | `tests/`, `verify_data.py` | Unit tests and the data check (see Section 2) |
 | `figures/` | Label distribution, search plots, learning curves, confusion matrices, imbalance trade-off, environmental figures |
