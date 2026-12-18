@@ -2,7 +2,7 @@
 
 Adapted from Ian's `docs/UK_CARBON_FACTOR.md` (branch `Ian_work_1129`), which chose this factor for the group.
 
-We use **130.96 gCO₂e/kWh** (0.13096 kgCO₂e/kWh) for every run. All runs were executed in the UK. It is the DESNZ annual factor for UK electricity generation published in 2026 (2025 data). It is an annual average, not the grid intensity at the time of a run. [DESNZ methodology report, Table 9, pages 34–35, Section 3.8](https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf#page=35)
+We use **130.96 gCO₂e/kWh** (0.13096 kgCO₂e/kWh) for every run, since all runs were executed in the UK. This is the DESNZ annual factor for UK electricity generation published in 2026 (2025 data). It is an annual average, not the grid intensity at the time of a run. [DESNZ methodology report, Table 9, pages 34–35, Section 3.8](https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf#page=35)
 
 | Data year | Component | Factor |
 |---|---|---|
