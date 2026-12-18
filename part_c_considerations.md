@@ -1,16 +1,16 @@
-# Part C — what each research extension entails
+# Part C: what each research extension involves
 
-Part C is optional (15 marks). Choose **one** option. Each one needs a hypothesis, a comparison with a baseline, and a controlled ablation. Credit depends on the quality of the experiment, so a change that fails to help can still earn full marks if the experiment and conclusions are sound. Final comparisons use seeds 0, 1, 2 (mean ± std), and the baseline, improved model and ablation should all get comparable budgets.
+Planning note written before any Part C experiment. The brief asks for **one** option; after the module leads asked for all of Part C (11 Dec), all three were run and are reported in notebook Sections 9 to 11.
 
-Everything below plugs into the existing notebook:
+Part C is optional (15 marks). Each option needs a hypothesis, a comparison with a baseline, and a controlled ablation. Credit depends on the quality of the experiment, so a change that fails to help can still earn full marks if the experiment and conclusions are sound. Final comparisons use seeds 0, 1, 2 (mean ± std), and the baseline, improved model and ablation should all get comparable budgets.
+
+Everything below fits into the existing notebook:
 
 - `run_experiment` and `evaluate_final` already log every run. For Part C runs, pass `stage="part_c"` in `start_run`. The environmental tables already have a `part_c` row and fill it in automatically.
-- The cached ResNet18 features, the tokenizer/vocabulary code and `CrisisClassifier` can be reused as they are.
+- The cached ResNet18 features, the tokeniser/vocabulary code and `CrisisClassifier` can be reused as they are.
 - Use a new `PART`/task key (e.g. `"C1"`) so experiment IDs and result files don't collide with Parts A and B.
 
----
-
-## C1 — Missing modalities
+## C1: missing modalities
 
 **Question.** How badly does simple fusion degrade when the image or the text is missing at test time, and does a robustness mechanism help?
 
@@ -33,9 +33,7 @@ Everything below plugs into the existing notebook:
 
 **Cost**: low. The extra conditions are evaluation-only (no retraining), so a new model is roughly one more Part A model family.
 
----
-
-## C2 — Generalisation to a new disaster
+## C2: generalisation to a new disaster
 
 **Question.** Do models trained on some disasters transfer to a disaster they have never seen, and does a domain-aware training change (e.g. event-balanced sampling) help?
 
@@ -55,9 +53,7 @@ Everything below plugs into the existing notebook:
 
 **Cost**: medium. It needs new searches for each modality on a new split (similar to Part A).
 
----
-
-## C3 — Separate text and image labels
+## C3: separate text and image labels
 
 **Question.** Can one model predict whether the *text* and the *image* are informative separately, and is a joint four-class head or two binary heads better?
 
@@ -79,8 +75,6 @@ Everything below plugs into the existing notebook:
 **Risks / pitfalls**: the four states are imbalanced (the "image only" and "text only" states are rare), so per-state scores matter. There is also a larger dataset to cache.
 
 **Cost**: medium to high. It needs new features for extra images and three model variants on a larger training set.
-
----
 
 ## Quick comparison
 

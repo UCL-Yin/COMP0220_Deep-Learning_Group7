@@ -42,7 +42,7 @@ Each image is opened with Pillow, converted to RGB and passed through the ResNet
 
 ## Overlap between official splits
 
-Section 2 of the notebook checks tweet-ID and image-ID overlap between the official train, dev and test files. There is none in either task. Identical image *content* under different IDs is checked in Part C2 (above), where it was found for 4 pairs, and in Part C3, where 42 training images reappear in the test split and 48 in validation (all reported, none removed, so the official splits stay as they are). The official splits are kept as they are, because the brief requires them.
+Section 2 of the notebook checks tweet-ID and image-ID overlap between the official train, dev and test files. There is none in either task. Identical image *content* under different IDs is checked in Part C2 (above), where it was found for 4 pairs, and in Part C3, where 42 training images reappear in the test split and 48 in validation. These are reported but not removed, because the brief requires the official splits as they are.
 
 ## Vocabulary and image features
 

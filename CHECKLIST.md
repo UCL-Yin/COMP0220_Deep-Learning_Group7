@@ -11,7 +11,7 @@ Legend: [x] done · [ ] not done
 - [x] Fusion classifier identical across text encoders (fixed 128-d text features, 640-d input, same initial weights)
 - [x] All text/fusion models retrained with the fixed width; superseded files moved out of the submission (kept locally)
 
-## Part A — binary (30 marks)
+## Part A: binary (30 marks)
 - [x] Majority-class baseline
 - [x] Text-only (TextCNN, BiLSTM), image-only, fusion, TextCNN→BiLSTM swap; tuned on validation; seeds 0/1/2
 - [x] Wider two-pass search (72 configurations, or 48 sampled of 216 for TextCNN models, then 9 × 2 seeds), incl. classifier depth; results moved ≤ 1 point in Part A
@@ -19,14 +19,14 @@ Legend: [x] done · [ ] not done
 - [x] Six examples where fusion helps or fails, with discussion (rewritten for the new runs)
 - [x] Comparison with Ofli et al. (accuracy), discussion of differences
 
-## Part B — five-class (25 marks)
+## Part B: five-class (25 marks)
 - [x] Majority-class baseline
 - [x] Text-only, image-only, fusion; cross-entropy vs class-weighted CE (weights from training labels, same budget)
 - [x] Macro-F1, weighted-F1, accuracy, per-class scores, confusion matrices, affected_individuals correct (of 9)
 - [x] Four errors analysed; common vs rare class trade-off (rewritten for the new runs)
 - [x] Published comparison
 
-## Part C — extension (15 marks)
+## Part C: extensions (15 marks)
 - [x] Module leads (11 Dec): include all of Part C. C1, C2 and C3 are all in the notebook and the report
 - [x] C1 missing modalities (Section 9): restored from cache, 2 × 2 design (concatenation / gate × modality dropout), fixed nested masks; hypothesis not supported
 - [x] C2 unseen disaster (Section 10): brief's event split, overlap checks + removal rule, source-only vocabulary, own search, event- vs label-balanced sampling, seen-vs-unseen reference; hypothesis not supported, discussion written
@@ -46,7 +46,7 @@ Legend: [x] done · [ ] not done
 
 ## Tokeniser
 - [x] Side-by-side comparison of current vs Ian's tokeniser
-- [x] Three-way validation ablation (current / Ian / hybrid) — Section 8.1; Part A within 0.8 points, Part B current clearly best (settings tuned with it)
+- [x] Three-way validation ablation (current / Ian / hybrid), Section 8.1: Part A within 0.8 points, Part B current best (settings tuned with it)
 - [x] Decision (group, 7 Dec): keep the current tokeniser
 - [x] Decision (group, 7 Dec): keep min. frequency 2
 
