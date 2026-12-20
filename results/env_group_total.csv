@@ -1,4 +1,4 @@
 ,Runs,Energy (Wh) [range],Emissions (gCO2e) [range]
-This notebook (all stages above),1839,86.77 [49.18–199.39],11.36 [6.44–26.11]
+This notebook (all stages above),1858,86.85 [49.22–199.61],11.37 [6.45–26.14]
 Ian's pipeline (cross-check),43,5.06 [2.53–7.59],0.66 [0.33–0.99]
-Group total,1882,91.83 [51.71–206.98],12.03 [6.77–27.11]
+Group total,1901,91.91 [51.75–207.20],12.04 [6.78–27.13]

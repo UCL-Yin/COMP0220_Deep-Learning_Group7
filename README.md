@@ -171,7 +171,7 @@ Part C1 checkpoints are `MissingModalityClassifier` models (Section 9 builds the
 1. Alam, Ofli, Imran (2018). *CrisisMMD: Multimodal Twitter Datasets from Natural Disasters*. ICWSM. Dataset: https://crisisnlp.qcri.org/crisismmd
 2. Ofli, Alam, Imran (2020). *Analysis of Social Media Data using Multimodal Deep Learning for Disaster Response*. ISCRAM. Author code (reference only, Python 2.7): https://github.com/firojalam/multimodal_social_media
 3. torchvision ResNet18 weights and preprocessing: https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html (BSD-3-Clause; weights from He et al. 2016)
-4. Kim (2014). *Convolutional Neural Networks for Sentence Classification* (TextCNN design).
+4. Kim (2014). *Convolutional Neural Networks for Sentence Classification*. EMNLP, pp. 1746–1751 (TextCNN design).
 5. COMP0220 lab notebooks (device selection, `run_epoch`/`train_model` pattern, `make_loader`), adapted.
 6. Energy convention for RAM power (0.375 W/GB): CodeCarbon methodology documentation.
 7. UK Department for Energy Security and Net Zero (2026). *Greenhouse gas reporting: conversion factors 2026* (electricity generation, 2025 data, 0.13096 kgCO₂e/kWh): https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026

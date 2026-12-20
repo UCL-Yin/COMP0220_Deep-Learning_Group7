@@ -46,7 +46,7 @@ Section 2 of the notebook checks tweet-ID and image-ID overlap between the offic
 
 ## Vocabulary and image features
 
-- **Vocabulary:** built separately for each task, from the **training** examples only. Each tweet is counted once, even if it has several images. A word enters the vocabulary if it appears in at least two training tweets (`MIN_FREQ = 2`; Ian's pipeline uses 1 with a 20,000-word cap). Index 0 is padding and index 1 is the unknown-word token. Tweets are cut or padded to 64 tokens; no tweet in these splits is longer.
+- **Vocabulary:** built separately for each task, from the **training** examples only. Each tweet is counted once, even if it has several images. A word enters the vocabulary if it occurs at least twice in the training tweets (`MIN_FREQ = 2`; Ian's pipeline uses 1 with a 20,000-word cap). Index 0 is padding and index 1 is the unknown-word token. Tweets are cut or padded to 64 tokens; no tweet in these splits is longer.
 - **Shared vocabulary:** all text and fusion models of a task, with either text encoder, use the same vocabulary. Part C2 builds its own vocabulary from the five training events only (6,135 tokens), and Part C3 one from the all-label training split (7,077 tokens), shared by all its models.
 - **Class weights** (Part B) are computed from training labels only.
 - **Image features:** `ResNet18_Weights.IMAGENET1K_V1`, its official preprocessing, encoder frozen in evaluation mode, final layer removed. This gives 512-d float32 features, computed once per image and cached in `features/` (the 5,374 images used only by Part C3 in a second file). Every model reads the same cached feature by image path.
