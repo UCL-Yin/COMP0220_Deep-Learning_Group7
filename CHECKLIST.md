@@ -56,7 +56,7 @@ Legend: [x] done · [ ] not done
 - [x] DEVICE_PROFILE switch (laptop / desktop) + sensitivity table
 - [x] Superseded and additional-analysis runs reported as their own stages
 - [x] Tables 1 and 2, wasted-compute ratio, 10×/100× scaling, figures (Section 12, incl. Parts C1, C2 and C3 as separate stages)
-- [x] Section 12.8 written report updated to the final log (1,820 rows, 87 Wh, 11.3 gCO2e; group total with Ian's pipeline 92 Wh, 12.0 gCO2e), all of Part C
+- [x] Section 12.8 written report updated to the final log (1,839 rows, 87 Wh, 11.4 gCO2e; group total with Ian's pipeline 92 Wh, 12.0 gCO2e), all of Part C
 - [x] Section 12.8 is 796 words (excluding tables), within the brief's 500–800
 - [ ] Optional: measured CPU power with `measure_power.py` (needs your password)
 - [x] Ian's logged compute (5.1 Wh) added to the group total as its own line (Section 12.2)
