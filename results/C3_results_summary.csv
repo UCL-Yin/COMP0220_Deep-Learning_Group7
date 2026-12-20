@@ -1,0 +1,7 @@
+model,val four-state macro-F1,test four-state macro-F1,test text-head macro-F1,test image-head macro-F1,test joint correctness,trainable params,train time per seed (s)
+majority,0.160 ± 0.000,0.158 ± 0.000,0.419 ± 0.000,0.340 ± 0.000,0.460 ± 0.000,0,0
+independent_unimodal,0.558 ± 0.011,0.562 ± 0.010,0.737 ± 0.007,0.821 ± 0.005,0.653 ± 0.007,"1,150,746",46
+independent_fusion,0.548 ± 0.009,0.551 ± 0.008,0.748 ± 0.008,0.811 ± 0.006,0.660 ± 0.007,"2,662,704",112
+four_class,0.547 ± 0.007,0.547 ± 0.014,0.740 ± 0.007,0.811 ± 0.010,0.656 ± 0.007,"1,332,378",62
+four_class_weighted,0.535 ± 0.009,0.548 ± 0.005,0.742 ± 0.003,0.793 ± 0.008,0.633 ± 0.013,"1,332,378",55
+two_heads,0.540 ± 0.001,0.535 ± 0.006,0.754 ± 0.003,0.803 ± 0.007,0.662 ± 0.004,"1,332,378",50

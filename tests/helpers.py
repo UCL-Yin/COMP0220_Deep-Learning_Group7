@@ -21,6 +21,7 @@ CELLS = [
     "def make_experiment_id",    # experiment IDs, class weights, resampling weights
     "def compute_metrics",       # metrics
     "def comparable_text",       # Part C2 event split and overlap checks
+    "def state_index",           # Part C3 states and metrics
 ]
 
 nb = load_definitions_only(CELLS, ROOT / "CrisisMMD_Coursework.ipynb",

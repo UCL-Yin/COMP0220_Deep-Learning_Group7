@@ -1,0 +1,37 @@
+arm,lr,dropout,modality dropout p,val mean macro-F1
+simple fusion,0.0015,0.0,0.0,0.8100556870948368
+simple fusion,0.0015,0.1,0.0,0.8087233672625891
+simple fusion,0.0015,0.2,0.0,0.8185941010323561
+simple fusion,0.003,0.0,0.0,0.8088100581412785
+simple fusion,0.003,0.1,0.0,0.8218749464790391
+simple fusion,0.003,0.2,0.0,0.8038284959731608
+simple fusion,0.006,0.0,0.0,0.8212583619862309
+simple fusion,0.006,0.1,0.0,0.82383791516626
+simple fusion,0.006,0.2,0.0,0.8183863949748066
+simple fusion + modality dropout,0.0015,0.1,0.1,0.8277113771308102
+simple fusion + modality dropout,0.0015,0.1,0.2,0.8200385234265304
+simple fusion + modality dropout,0.0015,0.1,0.3,0.8144878202452153
+simple fusion + modality dropout,0.003,0.1,0.1,0.8290214007862806
+simple fusion + modality dropout,0.003,0.1,0.2,0.8157654592085337
+simple fusion + modality dropout,0.003,0.1,0.3,0.8205002949555289
+simple fusion + modality dropout,0.006,0.1,0.1,0.8271412919725598
+simple fusion + modality dropout,0.006,0.1,0.2,0.8369003550456535
+simple fusion + modality dropout,0.006,0.1,0.3,0.8242254680343628
+gated fusion,0.0015,0.0,0.0,0.8160075366108972
+gated fusion,0.0015,0.1,0.0,0.8214075776587837
+gated fusion,0.0015,0.2,0.0,0.8217294634443499
+gated fusion,0.003,0.0,0.0,0.8193988000383479
+gated fusion,0.003,0.1,0.0,0.8108889216587265
+gated fusion,0.003,0.2,0.0,0.8178335266483122
+gated fusion,0.006,0.0,0.0,0.8074027519879896
+gated fusion,0.006,0.1,0.0,0.7813850931880555
+gated fusion,0.006,0.2,0.0,0.8290923651963416
+gated fusion + modality dropout,0.0015,0.1,0.1,0.8171813040903857
+gated fusion + modality dropout,0.0015,0.1,0.2,0.8230242492860806
+gated fusion + modality dropout,0.0015,0.1,0.3,0.8243375161732212
+gated fusion + modality dropout,0.003,0.1,0.1,0.8226293670935635
+gated fusion + modality dropout,0.003,0.1,0.2,0.8263342487227343
+gated fusion + modality dropout,0.003,0.1,0.3,0.8287776645138802
+gated fusion + modality dropout,0.006,0.1,0.1,0.8337607690455231
+gated fusion + modality dropout,0.006,0.1,0.2,0.8244812483846503
+gated fusion + modality dropout,0.006,0.1,0.3,0.8282031437824124

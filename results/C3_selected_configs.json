@@ -1,0 +1,73 @@
+{
+ "text_cnn": {
+  "task": "c3_text",
+  "model": "text_cnn",
+  "lr": 0.005,
+  "dropout": 0.3,
+  "hidden": 128,
+  "text_size": 50,
+  "loss": "ce",
+  "depth": 1
+ },
+ "image": {
+  "task": "c3_image",
+  "model": "image",
+  "lr": 0.0005,
+  "dropout": 0.1,
+  "hidden": 256,
+  "text_size": 0,
+  "loss": "ce",
+  "depth": 1
+ },
+ "fusion_text": {
+  "task": "c3_text",
+  "model": "fusion_cnn",
+  "lr": 0.003,
+  "dropout": 0.1,
+  "hidden": 512,
+  "text_size": 50,
+  "loss": "ce",
+  "depth": 1
+ },
+ "fusion_image": {
+  "task": "c3_image",
+  "model": "fusion_cnn",
+  "lr": 0.006,
+  "dropout": 0.0,
+  "hidden": 512,
+  "text_size": 50,
+  "loss": "ce",
+  "depth": 1
+ },
+ "four_class": {
+  "task": "c3_state",
+  "model": "fusion_cnn",
+  "lr": 0.003,
+  "dropout": 0.0,
+  "hidden": 512,
+  "text_size": 50,
+  "loss": "ce",
+  "depth": 1
+ },
+ "two_heads": {
+  "task": "c3_state",
+  "model": "fusion_cnn",
+  "lr": 0.003,
+  "dropout": 0.1,
+  "hidden": 512,
+  "text_size": 50,
+  "loss": "ce",
+  "depth": 1,
+  "output": "two_heads"
+ },
+ "four_class_weighted": {
+  "task": "c3_state",
+  "model": "fusion_cnn",
+  "lr": 0.003,
+  "dropout": 0.0,
+  "hidden": 512,
+  "text_size": 50,
+  "loss": "weighted_ce",
+  "depth": 1
+ }
+}
