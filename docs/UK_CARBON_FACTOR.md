@@ -8,7 +8,7 @@ We use **130.96 gCO₂e/kWh** (0.13096 kgCO₂e/kWh) for every run, since all ru
 |---|---|---|
 | 2025 | Electricity generation, including imports | 0.13096 kgCO₂e/kWh |
 
-**What it covers:**
+**Scope and publication:**
 - The factor covers generation only. Transmission and distribution losses and upstream fuel supply have separate factors and are excluded, as is the manufacture of the hardware. It is therefore an operational footprint, not a full life-cycle one. [Sections 3.1 and 3.23](https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf#page=25)
 - Published 11 June 2026. The landing page was last updated on 31 July 2026, with corrections to the flat-format spreadsheet. Checked by Ian on 22 November 2026. [Publication page](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026)
 

@@ -3,7 +3,17 @@
 **Group 7:** Ethan Hocquellet, Eric (Muxin) Li, Edwin Redhead, Ian (Qichen) Yin  
 **Repository:** https://github.com/UCL-Yin/COMP0220_Deep-Learning_Group7
 
-Everything is in one notebook, **`CrisisMMD_Coursework.ipynb`**. It covers the environmental-impact harness (Description 2), Part A (binary informativeness), Part B (five-class humanitarian), additional analyses (Section 8), Part C and the environmental report (Section 12). For Part C, C2 (generalisation to an unseen disaster, Section 10) is our submitted extension; C1 (missing modalities, Section 9) and C3 (separate text and image labels, Section 11) were also run and are kept because their runs are part of the logged compute.
+**The main code body is the notebook, `CrisisMMD_Coursework.ipynb`.** It holds the whole pipeline: data download and loading, preprocessing, the frozen image features, the models, training and evaluation, the environmental-impact harness (Description 2), Part A (binary informativeness), Part B (five-class humanitarian), the additional analyses (Section 8), Part C and the environmental report (Section 12). Running it from top to bottom reproduces every result, table and figure. For Part C, C2 (generalisation to an unseen disaster, Section 10) is our submitted extension; C1 (missing modalities, Section 9) and C3 (separate text and image labels, Section 11) were also run and are kept because their runs are part of the logged compute.
+
+| Path | What it is |
+|---|---|
+| `CrisisMMD_Coursework.ipynb` | Main code body: the full pipeline, every experiment, results, figures and discussion |
+| `notebook_code.py` | Loads the notebook's definition cells, so the scripts and tests below reuse its code instead of copying it |
+| `tokeniser_ablation.py`, `projection_ablation.py`, `learning_rate_check.py` | Helper scripts for the checks in notebook Sections 8.1 and 8.7 |
+| `measure_power.py` | Optional check of the CPU power assumption |
+| `verify_data.py`, `tests/` | Data check and unit tests of the notebook's code |
+| `docs/` | Data protocol and carbon-factor notes |
+| `results/`, `checkpoints/`, `figures/` | Outputs (see Section 5) |
 
 ## 1. Preparation
 
@@ -38,7 +48,7 @@ jupyter nbconvert --to notebook --execute --inplace CrisisMMD_Coursework.ipynb -
 
 You can also open the notebook and choose *Run All*. Everything runs on the CPU; a GPU is used automatically if CUDA is available, but it isn't needed.
 
-**Measured runtime (Apple M5, CPU only):** a full execution from scratch takes **≈ 8 hours of compute**: feature extraction ~10 min, Part A/B hyperparameter searches ~3.2 h (part of it measured in macOS Low Power Mode, which is slower), Part A/B final runs plus evaluation ~30 min, Part C1 ~45 min, Part C2 ~75 min, Part C3 ~1.8 h, additional analyses and helper scripts ~30 min. A re-execution with all results cached takes **a few minutes**.
+**Measured runtime (Apple M5, CPU only):** a full execution from scratch takes ≈ 8 hours of compute: feature extraction ~10 min, Part A/B hyperparameter searches ~3.2 h (part of it measured in macOS Low Power Mode, which is slower), Part A/B final runs plus evaluation ~30 min, Part C1 ~45 min, Part C2 ~75 min, Part C3 ~1.8 h, additional analyses and helper scripts ~30 min. A re-execution with all results cached takes a few minutes.
 
 Four helper scripts reuse the notebook's code (through `notebook_code.py`) and log their runs in the same experiment log:
 
@@ -60,7 +70,7 @@ The unit tests load only the notebook's functions and classes (`notebook_code.lo
 
 `docs/DATA_PROTOCOL.md` describes the data sources, checks, label mapping, splits and exclusion rules. `docs/UK_CARBON_FACTOR.md` documents the carbon factor.
 
-**Re-running is cheap.** Every training run saves `results/runs/<experiment_id>.json`, and if that file exists the run is reused instead of retrained. The image features are cached in `features/`. To reproduce from scratch, delete `features/`, `results/` and `checkpoints/`.
+Re-running is cheap: every training run saves `results/runs/<experiment_id>.json`, and if that file exists the run is reused, not retrained. The image features are cached in `features/`. To reproduce from scratch, delete `features/`, `results/` and `checkpoints/`.
 
 ## 3. Results at a glance (test set, mean ± std over seeds 0, 1, 2)
 
@@ -130,7 +140,7 @@ The selected hyperparameters are in `results/{A,B,C1,C2,C3}_selected_configs.jso
 
 | Path | Content |
 |---|---|
-| `results/experiment_log.csv` | **One row per run** (Description 2, Section 3): ID, part, task, run type, stage, model, seed, config, examples, epochs, hardware, runtime, CPU use, energy (low/central/high), carbon intensity, emissions, val/test macro-F1, status, cache use, rerun reason |
+| `results/experiment_log.csv` | One row per run (Description 2, Section 3): ID, part, task, run type, stage, model, seed, config, examples, epochs, hardware, runtime, CPU use, energy (low/central/high), carbon intensity, emissions, val/test macro-F1, status, cache use, rerun reason |
 | `results/runs/<id>.json` | Config, per-epoch history (learning curves), selected epoch, val macro-F1, trainable parameters, training time; for final runs, also all val/test metrics and confusion matrices |
 | `results/predictions/<id>_{dev,test}.csv` | Per-example predictions and class probabilities (tweet_id and image_id kept as strings) |
 | `results/{A,B}_results_summary.csv`, `*_per_seed.csv`, `B_per_class.csv` | Result tables |
@@ -146,7 +156,7 @@ The selected hyperparameters are in `results/{A,B,C1,C2,C3}_selected_configs.jso
 | `results/C2_*.csv`, `figures/C2_search_*.png` | Part C2: overlap checks, training mix per sampler, results, bootstrap comparisons, seen vs unseen |
 | `results/C3_*.csv`, `figures/C3_*.png` | Part C3: state counts, overlap checks, disagreement examples, search, per-seed and summary results, per-state F1, bootstrap comparisons, confusion matrices, learning curves |
 | `results/excluded_examples.csv` | Rows excluded because their image could not be read |
-| `checkpoints/<final id>.pt` | **Selected checkpoints** for every final model and seed of Parts A, B, C1, C2 and C3 (state dict, config, vocabulary, label names). Checkpoints of the Section 8.6 extra seeds, the Section 8.7 checks and the earlier, smaller search are not included; their results and predictions are. |
+| `checkpoints/<final id>.pt` | Selected checkpoints for every final model and seed of Parts A, B, C1, C2 and C3 (state dict, config, vocabulary, label names). Checkpoints of the Section 8.6 extra seeds, the Section 8.7 checks and the earlier, smaller search are not included; their results and predictions are. |
 | `docs/` | Data protocol and carbon-factor notes |
 | `tests/`, `verify_data.py` | Unit tests and the data check (see Section 2) |
 | `figures/` | Label distribution, search plots, learning curves, confusion matrices, imbalance trade-off, environmental figures |
@@ -163,8 +173,8 @@ Part C1 checkpoints are `MissingModalityClassifier` models (Section 9 builds the
 
 ## 6. Hardware and measurement
 
-- Hardware: see the `hardware` column of the log (development machine: Apple M5, 10 logical cores, 24 GB RAM, CPU only).
-- Energy: engineering estimate (Description 2, Section 5.2). Runtime and CPU utilisation are **measured** per run, while CPU/RAM power and PUE are **assumed**, each with a low/central/high value. `DEVICE_PROFILE` in Section 1 selects the power assumptions (`laptop`: Apple M5, used for every logged run; `desktop`: 65 W CPU / 5 W RAM, ±50%). Carbon intensity: **130.96 gCO₂e/kWh**, UK DESNZ 2026 conversion factor for electricity generation (2025 data), annual average, used for low/central/high. Section 12 recomputes every row's emissions from its energy, so older rows logged with another factor are corrected in the tables (the raw log is not edited).
+- Hardware: see the `hardware` column of the log (development machine: Apple M5, 10 logical cores, 24 GB unified memory, shown as 26 GB in the log because it is printed in decimal units; CPU only).
+- Energy: engineering estimate (Description 2, Section 5.2). Runtime and CPU utilisation are **measured** per run, while CPU/RAM power and PUE are **assumed**, each with a low/central/high value. `DEVICE_PROFILE` in Section 1 selects the power assumptions (`laptop`: Apple M5, used for every logged run; `desktop`: 65 W CPU / 5 W RAM, ±50%). Carbon intensity: 130.96 gCO₂e/kWh, UK DESNZ 2026 conversion factor for electricity generation (2025 data), annual average, used for low/central/high. Section 12 recomputes every row's emissions from its energy, so older rows logged with another factor are corrected in the tables (the raw log is not edited).
 - Runtime is **awake** time (`time.monotonic()`, harness v1.1+). Rows logged with v1.0 used wall-clock time: six Part B tuning runs that overlapped laptop sleep are flagged and reconstructed in Section 12, and the raw log is left unchanged. Some runs ran on battery and some with macOS Low Power Mode on (`power_source` column).
 - Superseded runs: the first version of the text and fusion models (variable text width) stays in the log and is reported as its own stage; the current runs have `_d128` in their IDs. Part A/B final runs of configurations that the wider search replaced are also counted as superseded, so Table 1's final training and Table 2 cover only the selected models.
 - Exclusions: dataset download, Python start-up, embodied carbon, monitors and other peripherals, report writing, and the group member's independent pipeline used only for the cross-check (logged in their own branch).
