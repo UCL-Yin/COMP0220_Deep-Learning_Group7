@@ -1,4 +1,4 @@
-"""Model shapes, the fixed fusion classifier, padding and gradients (adapted from Ian's tests/test_models.py, ModelTests)."""
+"""test_models.py - model shapes, the fixed fusion classifier, padding and gradients (adapted from Ian's tests/test_models.py, ModelTests)."""
 import unittest
 
 import torch

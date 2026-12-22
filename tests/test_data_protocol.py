@@ -1,4 +1,4 @@
-"""The data matches docs/DATA_PROTOCOL.md (adapted from Ian's tests/test_preparation.py).
+"""test_data_protocol.py - the data matches docs/DATA_PROTOCOL.md (adapted from Ian's tests/test_preparation.py).
 Skipped when the data has not been downloaded yet."""
 import unittest
 

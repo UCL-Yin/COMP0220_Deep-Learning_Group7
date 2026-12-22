@@ -1,4 +1,4 @@
-"""Tokeniser, vocabulary and encoding (adapted from Ian's tests/test_models.py, VocabularyTests)."""
+"""test_text.py - tokeniser, vocabulary and encoding (adapted from Ian's tests/test_models.py, VocabularyTests)."""
 import unittest
 
 import pandas as pd

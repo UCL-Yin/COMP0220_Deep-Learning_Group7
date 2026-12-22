@@ -1,4 +1,4 @@
-"""The experiment log and energy arithmetic (adapted from Ian's tests/test_tracking.py).
+"""test_energy_log.py - the experiment log and energy arithmetic (adapted from Ian's tests/test_tracking.py).
 The tests write to a temporary log, never to results/experiment_log.csv."""
 import tempfile
 import unittest

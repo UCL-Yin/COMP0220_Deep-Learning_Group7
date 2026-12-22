@@ -1,4 +1,4 @@
-"""Tokeniser ablation: does the choice of tokeniser change text-only TextCNN results?
+"""tokeniser_ablation.py - does the choice of tokeniser change text-only TextCNN results? (Notebook Section 8.1.)
 
 Three tokenisers are compared. Everything else stays the same: the selected TextCNN settings,
 the vocabulary rule (MIN_FREQ), the 64-token limit, the training budget and seeds 0, 1, 2.
@@ -27,15 +27,11 @@ import pandas as pd
 from notebook_code import load_notebook_code
 
 
-# ---------------------------------------------------------------------------
 # 1. Load the notebook's code (data, model, training loop, energy logger)
-# ---------------------------------------------------------------------------
 nb = load_notebook_code()
 
 
-# ---------------------------------------------------------------------------
 # 2. The two alternative tokenisers
-# ---------------------------------------------------------------------------
 def ian_tokenize(text):
     """Ian's tokeniser (src/crisismmd/dataset.py): keeps every punctuation mark and symbol."""
     text = html.unescape(str(text)).lower()
@@ -83,9 +79,7 @@ def hybrid_tokenize(text):
 TOKENISERS = {"current": nb["tokenize"], "ian": ian_tokenize, "hybrid": hybrid_tokenize}
 
 
-# ---------------------------------------------------------------------------
 # 3. Run the comparison
-# ---------------------------------------------------------------------------
 selected_text_cnn = {
     "informative": json.load(open("results/A_selected_configs.json"))["text_cnn"],
     "humanitarian": json.load(open("results/B_selected_configs.json"))["text_cnn"],
@@ -96,9 +90,8 @@ vocabulary_stats = []
 
 for name, tokenize in TOKENISERS.items():
 
-    # run_experiment names its result files with make_experiment_id. For the new tokenisers we add
-    # the tokeniser name, so these runs get their own IDs and files.
     def make_experiment_id_with_tokeniser(config, seed, run_type):
+        """The notebook's run ID plus the tokeniser name, so these runs get their own IDs and result files."""
         return notebook_make_experiment_id(config, seed, run_type) + f"_tok-{name}"
 
     for task in nb["TASKS"]:
@@ -143,13 +136,13 @@ for name, tokenize in TOKENISERS.items():
     nb["make_experiment_id"] = notebook_make_experiment_id
 
 
-# ---------------------------------------------------------------------------
 # 4. Save and print the results
-# ---------------------------------------------------------------------------
 per_seed = pd.DataFrame(results)
+# CSV: part, tokeniser, seed, val_macro_f1, best_epoch, train_time_s, experiment_id
 per_seed.to_csv("results/tokeniser_ablation_per_seed.csv", index=False)
 
 summary = per_seed.groupby(["part", "tokeniser"])["val_macro_f1"].agg(["mean", "std"])
 summary = summary.join(pd.DataFrame(vocabulary_stats).set_index(["part", "tokeniser"]))
+# CSV: part, tokeniser, mean, std (of val_macro_f1), vocab_size, mean_tokens_per_tweet, dev_unknown_token_share
 summary.to_csv("results/tokeniser_ablation_summary.csv")
 print(summary.round(4).to_string())

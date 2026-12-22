@@ -1,4 +1,4 @@
-"""One-off check of the energy assumption: measure the laptop's CPU power while a model trains.
+"""measure_power.py - one-off check of the energy assumption: measure the laptop's CPU power while a model trains.
 
 The notebook estimates energy with an assumed CPU power (20 W at full use on the laptop) multiplied by
 the measured CPU utilisation. Here macOS's `powermetrics` measures the real CPU power, once at rest
@@ -21,8 +21,8 @@ import torch
 
 from notebook_code import load_notebook_code
 
-IDLE_SECONDS = 30
-SAMPLES_FILE = "results/powermetrics_samples.txt"
+IDLE_SECONDS = 30                                   # s: length of the at-rest measurement
+SAMPLES_FILE = "results/powermetrics_samples.txt"   # raw powermetrics output, parsed by read_samples
 
 nb = load_notebook_code()
 config = json.load(open("results/A_selected_configs.json"))["fusion_cnn"]   # representative Part A model
@@ -43,6 +43,7 @@ def read_samples():
 
 
 def mean_power(samples, start, end):
+    """Mean CPU watts of the samples between start and end, and how many samples that was."""
     values = [watts for t, watts in samples if start <= t <= end]
     return sum(values) / len(values), len(values)
 
@@ -92,5 +93,7 @@ result = {
     "assumed_vs_measured_ratio": round(assumed_watts / train_watts, 2),
     "note": "powermetrics 'CPU Power' covers the CPU cores only (not memory, GPU or the rest of the laptop)",
 }
+# JSON: idle and training CPU watts (with sample counts), extra watts over idle, measured utilisation,
+# assumed watts at that utilisation, assumed/measured ratio, and a note on what powermetrics covers
 json.dump(result, open("results/power_measurement.json", "w"), indent=1)
 print(json.dumps(result, indent=1))

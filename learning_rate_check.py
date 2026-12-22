@@ -1,4 +1,4 @@
-"""Learning-rate check: does the selected Part B fusion learning rate explain the plain cross-entropy result?
+"""learning_rate_check.py - does the selected Part B fusion learning rate explain the plain cross-entropy result?
 
 The grid search selected lr = 0.003 for Part B fusion. With plain cross-entropy this model almost
 never predicts affected_individuals. Muxin's independent pipeline uses lr = 0.001 throughout and
@@ -41,9 +41,11 @@ for name in ["fusion_cnn", "fusion_cnn_weighted"]:
                          "experiment_id": result["experiment_id"]})
 
 per_seed = pd.DataFrame(rows)
+# CSV: model, lr, seed, val_macro_f1, test_macro_f1, test_accuracy, affected_individuals_correct, best_epoch, experiment_id
 per_seed.to_csv("results/learning_rate_check_per_seed.csv", index=False)
 
 columns = ["val_macro_f1", "test_macro_f1", "test_accuracy", "affected_individuals_correct", "best_epoch"]
 summary = per_seed.groupby(["model", "lr"])[columns].agg(["mean", "std"])
+# CSV: model, lr, then mean and std of each column in `columns`
 summary.to_csv("results/learning_rate_check_summary.csv")
 print(summary.round(4).to_string())

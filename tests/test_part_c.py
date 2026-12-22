@@ -1,4 +1,4 @@
-"""The Part C2 event split and the Part C3 states, metrics and two-head model."""
+"""test_part_c.py - the Part C2 event split and the Part C3 states, metrics and two-head model."""
 import unittest
 
 import numpy as np

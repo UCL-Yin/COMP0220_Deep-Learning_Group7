@@ -1,8 +1,9 @@
-"""Projection ablation: does the ReLU after the TextCNN projection cost Part B accuracy?
+"""projection_ablation.py - does the ReLU after the TextCNN projection cost Part B accuracy?
 
-To give both text encoders 128 features, the TextCNN output (3 x 50 = 150 pooled filters in Part B)
-is passed through a linear projection to 128 features followed by a ReLU. With the same settings,
-text-only TextCNN in Part B dropped from 0.553 to 0.521 test macro-F1 after this change.
+To give both text encoders 128 features, the pooled TextCNN output (3 x the number of filters) is
+passed through a linear projection to 128 features followed by a ReLU. Text-only TextCNN is the
+weakest learned Part B model; could the ReLU, which sets negative features to zero, explain this?
+(Notebook Section 8.7.)
 
 This script retrains the three Part B TextCNN models (text-only, fusion, fusion with class weights)
 with one change: the ReLU after the projection is removed, so the projection is purely linear.
@@ -23,34 +24,31 @@ from torch import nn
 from notebook_code import load_notebook_code
 
 
-# ---------------------------------------------------------------------------
 # 1. Load the notebook's code (data, model, training loop, energy logger)
-# ---------------------------------------------------------------------------
 nb = load_notebook_code()
 
 
-# ---------------------------------------------------------------------------
 # 2. TextCNN without the ReLU after the projection (otherwise identical to the notebook's)
-# ---------------------------------------------------------------------------
 NotebookTextCNN = nb["TextCNN"]
 
 
 class TextCNNLinearProjection(NotebookTextCNN):
+    """The notebook's TextCNN with a purely linear projection; only forward changes, so the weights are built identically."""
+
     def forward(self, tokens):
         x = self.embedding(tokens).unsqueeze(1)
         pooled = [torch.relu(conv(x)).squeeze(3).max(dim=2).values for conv in self.convs]
         return self.projection(torch.cat(pooled, dim=1))         # no ReLU here
 
 
-# ---------------------------------------------------------------------------
 # 3. Run the comparison
-# ---------------------------------------------------------------------------
 selected = json.load(open("results/B_selected_configs.json"))
 MODELS = ["text_cnn", "fusion_cnn", "fusion_cnn_weighted"]
 notebook_make_experiment_id = nb["make_experiment_id"]
 
 
 def make_experiment_id_linear(config, seed, run_type):
+    """The notebook's run ID plus "_linearproj", so the linear runs never reuse the ReLU runs' cached results."""
     return notebook_make_experiment_id(config, seed, run_type) + "_linearproj"
 
 
@@ -82,13 +80,13 @@ nb["TextCNN"] = NotebookTextCNN
 nb["make_experiment_id"] = notebook_make_experiment_id
 
 
-# ---------------------------------------------------------------------------
 # 4. Save and print the results
-# ---------------------------------------------------------------------------
 per_seed = pd.DataFrame(rows)
+# CSV: model, projection, seed, val_macro_f1, test_macro_f1, test_accuracy, affected_individuals_correct, best_epoch, experiment_id
 per_seed.to_csv("results/projection_ablation_per_seed.csv", index=False)
 
 columns = ["val_macro_f1", "test_macro_f1", "test_accuracy", "affected_individuals_correct"]
 summary = per_seed.groupby(["model", "projection"])[columns].agg(["mean", "std"])
+# CSV: model, projection, then mean and std of each column above
 summary.to_csv("results/projection_ablation_summary.csv")
 print(summary.round(4).to_string())

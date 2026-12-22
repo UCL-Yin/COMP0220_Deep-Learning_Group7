@@ -1,4 +1,4 @@
-"""Check that the downloaded data is exactly the data the results were produced with (docs/DATA_PROTOCOL.md).
+"""verify_data.py - check that the downloaded data is exactly the data the results were produced with (docs/DATA_PROTOCOL.md).
 
 Checks the SHA-256 and row count of the nine split files (six agreed-label, three all-label for Part C3), the label counts, and that every image the
 splits refer to is on disk. Reads files only: no training, a few seconds of CPU.
@@ -44,6 +44,7 @@ EXPECTED_HUMANITARIAN_LABELS = {
 
 
 def sha256(path):
+    """SHA-256 of a file, read in 1 MB blocks so large files never sit in memory whole."""
     digest = hashlib.sha256()
     with open(path, "rb") as f:
         for block in iter(lambda: f.read(1 << 20), b""):
@@ -52,11 +53,13 @@ def sha256(path):
 
 
 def read_rows(path):
+    """Rows of a split TSV as dictionaries, read with QUOTE_NONE like the notebook's load_split, so the counts match."""
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
 
 
 def main():
+    """Run every check, list all problems rather than stopping at the first, and exit with 1 if any."""
     problems = []
 
     split_files = [(SPLIT_DIR / name, rows, digest) for name, (rows, digest) in EXPECTED_FILES.items()]

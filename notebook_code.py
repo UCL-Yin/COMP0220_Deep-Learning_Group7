@@ -1,4 +1,4 @@
-"""Reuse the notebook's code (data, models, training loop, energy logger) from a plain Python script.
+"""notebook_code.py - reuse the notebook's code (data, models, training loop, energy logger) from a plain Python script.
 
 Only the notebook cells that define things are run, not the experiments. Each cell is found by a
 line it contains, so the scripts keep working if cells are added or moved.
@@ -24,12 +24,14 @@ DEFINITION_CELLS = [
 
 
 def find_cell(code_cells, marker):
+    """The one code cell containing marker; fails loudly if a notebook edit made it missing or ambiguous."""
     matching = [source for source in code_cells if marker in source]
     assert len(matching) == 1, f"expected exactly one notebook cell containing {marker!r}"
     return matching[0]
 
 
 def read_code_cells(notebook_path):
+    """Source of every code cell, in notebook order."""
     return [cell.source for cell in nbformat.read(notebook_path, as_version=4).cells if cell.cell_type == "code"]
 
 

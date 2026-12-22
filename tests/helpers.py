@@ -1,4 +1,4 @@
-"""Load the notebook's functions and classes once for all tests, without loading data or training anything."""
+"""helpers.py - load the notebook's functions and classes once for all tests, without loading data or training anything."""
 import sys
 from pathlib import Path
 

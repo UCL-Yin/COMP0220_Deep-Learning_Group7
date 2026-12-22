@@ -1,4 +1,4 @@
-"""Early stopping, metrics, class weights, resampling and experiment IDs
+"""test_training.py - early stopping, metrics, class weights, resampling and experiment IDs
 (adapted from Ian's tests/test_training.py: MetricTests and TrainingWeightTests)."""
 import unittest
 
