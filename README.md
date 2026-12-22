@@ -1,6 +1,6 @@
 # COMP0220 Coursework: CrisisMMD multimodal classification (Parts A, B and C)
 
-Everything is in one notebook, **`CrisisMMD_Coursework.ipynb`**. It covers the environmental-impact harness (Description 2), Part A (binary informativeness), Part B (five-class humanitarian), additional analyses (Section 8), all three Part C extensions (C1 missing modalities, Section 9; C2 generalisation to an unseen disaster, Section 10; C3 separate text and image labels, Section 11) and the environmental report (Section 12). `part_c_considerations.md` is the planning note that compared the Part C options.
+Everything is in one notebook, **`CrisisMMD_Coursework.ipynb`**. It covers the environmental-impact harness (Description 2), Part A (binary informativeness), Part B (five-class humanitarian), additional analyses (Section 8), Part C: C2, generalisation to an unseen disaster (Section 10), is our submitted extension; C1 missing modalities (Section 9) and C3 separate text and image labels (Section 11) were also run and are kept because their runs are part of the logged compute and the environmental report (Section 12). `part_c_considerations.md` is the planning note that compared the Part C options.
 
 ## 1. Preparation
 
@@ -53,7 +53,7 @@ python verify_data.py                     # SHA-256 and row counts of the nine s
 python -m unittest discover -s tests -v   # 33 unit tests of the notebook's code (skips the data tests if the data is missing)
 ```
 
-The unit tests load only the notebook's functions and classes (`notebook_code.load_definitions_only`), so they load no data, train nothing and never write to the experiment log. They cover the tokeniser and vocabulary, model shapes, the identical fusion classifier for both text encoders, padding, gradients, early stopping, metrics, class and sampling weights, the energy log, the Part C2 event split, the Part C3 states and two-head loss and, if the data is present, the data protocol (including the C3 state counts). They are adapted from the tests in Ian's pipeline (branch `Ian_work_1129`). His tests of package-specific machinery (checkpoint guards, resumable feature caches) have no counterpart in the notebook and were not ported.
+The unit tests load only the notebook's functions and classes (`notebook_code.load_definitions_only`), so they load no data, train nothing and never write to the experiment log. They cover the tokeniser and vocabulary, model shapes, the identical fusion classifier for both text encoders, padding, gradients, early stopping, metrics, class and sampling weights, the energy log, the Part C2 event split, the Part C3 states and two-head loss and, if the data is present, the data protocol (including the C3 state counts). They are adapted from the tests in Ian's pipeline (branch `Ian_work_1129`). Their tests of package-specific machinery (checkpoint guards, resumable feature caches) have no counterpart in the notebook and were not ported.
 
 `docs/DATA_PROTOCOL.md` describes the data sources, checks, label mapping, splits and exclusion rules. `docs/UK_CARBON_FACTOR.md` documents the carbon factor.
 
@@ -164,7 +164,7 @@ Part C1 checkpoints are `MissingModalityClassifier` models (Section 9 builds the
 - Energy: engineering estimate (Description 2, Section 5.2). Runtime and CPU utilisation are **measured** per run, while CPU/RAM power and PUE are **assumed**, each with a low/central/high value. `DEVICE_PROFILE` in Section 1 selects the power assumptions (`laptop`: Apple M5, used for every logged run; `desktop`: 65 W CPU / 5 W RAM, ±50%). Carbon intensity: **130.96 gCO₂e/kWh**, UK DESNZ 2026 conversion factor for electricity generation (2025 data), annual average, used for low/central/high. Section 12 recomputes every row's emissions from its energy, so older rows logged with another factor are corrected in the tables (the raw log is not edited).
 - Runtime is **awake** time (`time.monotonic()`, harness v1.1+). Rows logged with v1.0 used wall-clock time: six Part B tuning runs that overlapped laptop sleep are flagged and reconstructed in Section 12, and the raw log is left unchanged. Some runs ran on battery and some with macOS Low Power Mode on (`power_source` column).
 - Superseded runs: the first version of the text and fusion models (variable text width) stays in the log and is reported as its own stage; the current runs have `_d128` in their IDs. Part A/B final runs of configurations that the wider search replaced are also counted as superseded, so Table 1's final training and Table 2 cover only the selected models.
-- Exclusions: dataset download, Python start-up, embodied carbon, monitors and other peripherals, report writing, and the group member's independent pipeline used only for the cross-check (logged in his own branch).
+- Exclusions: dataset download, Python start-up, embodied carbon, monitors and other peripherals, report writing, and the group member's independent pipeline used only for the cross-check (logged in their own branch).
 
 ## 7. References and reused code
 
@@ -176,6 +176,6 @@ Part C1 checkpoints are `MissingModalityClassifier` models (Section 9 builds the
 6. Energy convention for RAM power (0.375 W/GB): CodeCarbon methodology documentation.
 7. UK Department for Energy Security and Net Zero (2026). *Greenhouse gas reporting: conversion factors 2026* (electricity generation, 2025 data, 0.13096 kgCO₂e/kWh): https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
 8. Ian's independent pipeline (branch `Ian_work_1129`): Part A results used for the cross-check in Section 8.5, the tokeniser compared in Section 8.1, the fixed 128-d text-feature design, the desktop power assumptions, the choice of the DESNZ carbon factor, the pinned split-file hashes, and the data protocol, carbon-factor note and unit tests adapted in `docs/` and `tests/`.
-9. Muxin's independent pipeline (branch `Muxin_work_1206`): the Part C1 design (simple fusion vs gated fusion vs gated fusion with modality dropout, fixed hash-based nested masks, availability indicators, selection on the mean of the five validation conditions), re-implemented in Section 9 with our settings and protocol; his class-weighted Part B result is quoted in Section 8.7. No code was copied.
+9. Muxin's independent pipeline (branch `Muxin_work_1206`): the Part C1 design (simple fusion vs gated fusion vs gated fusion with modality dropout, fixed hash-based nested masks, availability indicators, selection on the mean of the five validation conditions), re-implemented in Section 9 with our settings and protocol; their class-weighted Part B result is quoted in Section 8.7. No code was copied.
 
 The dataset is used under the CrisisMMD terms of use. The raw image archive is not redistributed.
