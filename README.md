@@ -1,6 +1,6 @@
 # COMP0220 Coursework: CrisisMMD multimodal classification (Parts A, B and C)
 
-**Group 7:** Edwin Redhead, Ethan Hocquellet, Ian (Qichen) Yin, Eric (Muxin) Li  
+**Group 7:** Ethan Hocquellet, Eric (Muxin) Li, Edwin Redhead, Ian (Qichen) Yin  
 **Repository:** https://github.com/UCL-Yin/COMP0220_Deep-Learning_Group7
 
 Everything is in one notebook, **`CrisisMMD_Coursework.ipynb`**. It covers the environmental-impact harness (Description 2), Part A (binary informativeness), Part B (five-class humanitarian), additional analyses (Section 8), Part C and the environmental report (Section 12). For Part C, C2 (generalisation to an unseen disaster, Section 10) is our submitted extension; C1 (missing modalities, Section 9) and C3 (separate text and image labels, Section 11) were also run and are kept because their runs are part of the logged compute.
