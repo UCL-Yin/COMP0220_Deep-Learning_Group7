@@ -73,7 +73,7 @@ The unit tests load only the notebook's functions and classes (`notebook_code.lo
 | fusion TextCNN | 0.851 ± 0.013 | 0.867 | | fusion (class-weighted CE) | 0.710 ± 0.009 | 0.817 |
 | fusion BiLSTM | 0.857 ± 0.009 | 0.874 | | | | |
 
-Full tables, per-class scores and discussion are in the notebook and in `results/`. Bootstrap intervals (Section 8.2): fusion beats image-only in both parts and class weighting beats plain cross-entropy in Part B; TextCNN and BiLSTM are not reliably different. Environmental footprint of the whole study: **≈ 87 Wh [49–199] and ≈ 11.4 gCO₂e [6.4–26.1]** (Section 12): Part A/B hyperparameter searches 34%, Part C3 19%, Part C2 13%, Part C1 8%, and 16% from a first version that was retrained after a design fix (see Section 4 of the notebook). With Ian's cross-check pipeline (5.1 Wh) the group total is ≈ 92 Wh and 12.0 gCO₂e.
+Full tables, per-class scores and discussion are in the notebook and in `results/`. Bootstrap intervals (Section 8.2): fusion beats image-only in both parts and class weighting beats plain cross-entropy in Part B; TextCNN and BiLSTM are not reliably different. Environmental footprint of the whole study: **≈ 87 Wh [49–200] and ≈ 11.4 gCO₂e [6.4–26.1]** (Section 12): Part A/B hyperparameter searches 34%, Part C3 19%, Part C2 13%, Part C1 8%, and 16% from a first version that was retrained after a design fix (see Section 4 of the notebook). With Ian's cross-check pipeline (5.1 Wh) the group total is ≈ 92 Wh and 12.0 gCO₂e.
 
 **Part C (test, mean ± std over seeds 0, 1, 2).** Each hypothesis was stated before training, and none is supported.
 
