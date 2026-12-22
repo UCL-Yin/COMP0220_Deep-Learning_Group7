@@ -24,11 +24,11 @@ from torch import nn
 from notebook_code import load_notebook_code
 
 
-# 1. Load the notebook's code (data, model, training loop, energy logger)
+# 1) Load the notebook's code (data, model, training loop, energy logger)
 nb = load_notebook_code()
 
 
-# 2. TextCNN without the ReLU after the projection (otherwise identical to the notebook's)
+# 2) TextCNN without the ReLU after the projection (otherwise identical to the notebook's)
 NotebookTextCNN = nb["TextCNN"]
 
 
@@ -41,7 +41,7 @@ class TextCNNLinearProjection(NotebookTextCNN):
         return self.projection(torch.cat(pooled, dim=1))         # no ReLU here
 
 
-# 3. Run the comparison
+# 3) Run the comparison
 selected = json.load(open("results/B_selected_configs.json"))
 MODELS = ["text_cnn", "fusion_cnn", "fusion_cnn_weighted"]
 notebook_make_experiment_id = nb["make_experiment_id"]
@@ -80,7 +80,7 @@ nb["TextCNN"] = NotebookTextCNN
 nb["make_experiment_id"] = notebook_make_experiment_id
 
 
-# 4. Save and print the results
+# 4) Save and print the results
 per_seed = pd.DataFrame(rows)
 # CSV: model, projection, seed, val_macro_f1, test_macro_f1, test_accuracy, affected_individuals_correct, best_epoch, experiment_id
 per_seed.to_csv("results/projection_ablation_per_seed.csv", index=False)

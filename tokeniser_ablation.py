@@ -27,11 +27,11 @@ import pandas as pd
 from notebook_code import load_notebook_code
 
 
-# 1. Load the notebook's code (data, model, training loop, energy logger)
+# 1) Load the notebook's code (data, model, training loop, energy logger)
 nb = load_notebook_code()
 
 
-# 2. The two alternative tokenisers
+# 2) The two alternative tokenisers
 def ian_tokenize(text):
     """Ian's tokeniser (src/crisismmd/dataset.py): keeps every punctuation mark and symbol."""
     text = html.unescape(str(text)).lower()
@@ -79,7 +79,7 @@ def hybrid_tokenize(text):
 TOKENISERS = {"current": nb["tokenize"], "ian": ian_tokenize, "hybrid": hybrid_tokenize}
 
 
-# 3. Run the comparison
+# 3) Run the comparison
 selected_text_cnn = {
     "informative": json.load(open("results/A_selected_configs.json"))["text_cnn"],
     "humanitarian": json.load(open("results/B_selected_configs.json"))["text_cnn"],
@@ -136,7 +136,7 @@ for name, tokenize in TOKENISERS.items():
     nb["make_experiment_id"] = notebook_make_experiment_id
 
 
-# 4. Save and print the results
+# 4) Save and print the results
 per_seed = pd.DataFrame(results)
 # CSV: part, tokeniser, seed, val_macro_f1, best_epoch, train_time_s, experiment_id
 per_seed.to_csv("results/tokeniser_ablation_per_seed.csv", index=False)

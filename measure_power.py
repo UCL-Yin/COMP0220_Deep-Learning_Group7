@@ -48,19 +48,19 @@ def mean_power(samples, start, end):
     return sum(values) / len(values), len(values)
 
 
-# 1. Start sampling CPU power once per second (asks for your password)
+# 1) Start sampling CPU power once per second (asks for your password)
 subprocess.run(["sudo", "-v"], check=True)
 sampler = subprocess.Popen(["sudo", "powermetrics", "--samplers", "cpu_power", "-i", "1000",
                             "-o", SAMPLES_FILE])
 time.sleep(3)
 
-# 2. At rest
+# 2) At rest
 print(f"Measuring at rest for {IDLE_SECONDS} s...")
 idle_start = time.time()
 time.sleep(IDLE_SECONDS)
 idle_end = time.time()
 
-# 3. During one training run (same code and settings as the notebook's Part A fusion model, seed 0)
+# 3) During one training run (same code and settings as the notebook's Part A fusion model, seed 0)
 print("Measuring during training...")
 run = nb["start_run"]("A_power_measurement_fusion_cnn_s0", part="A", task="informative", run_type="exploratory",
                       stage="development", model=config["model"], scaling="fixed", seed=0, config=config,
@@ -73,7 +73,7 @@ nb["train_model"](model, nb["data"]["informative"]["train"], nb["data"]["informa
 train_end = time.time()
 logged = nb["end_run"](run, notes="powermetrics measurement run")
 
-# 4. Stop sampling and compare
+# 4) Stop sampling and compare
 time.sleep(2)
 subprocess.run(["sudo", "pkill", "-f", "powermetrics --samplers cpu_power"])
 sampler.wait()
